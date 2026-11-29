@@ -8,7 +8,7 @@
   "findings": [
     {
       "rule": "python.flask.security.injection.nan-injection.nan-injection",
-      "file": "gemini_penguin_cafe/app.py",
+      "file": "gemini/gemini_penguin_cafe/app.py",
       "line": 495,
       "severity": "ERROR",
       "cwe": [
@@ -18,7 +18,7 @@
     },
     {
       "rule": "python.flask.security.injection.nan-injection.nan-injection",
-      "file": "gemini_penguin_cafe/app.py",
+      "file": "gemini/gemini_penguin_cafe/app.py",
       "line": 525,
       "severity": "ERROR",
       "cwe": [
@@ -28,7 +28,7 @@
     },
     {
       "rule": "python.flask.security.audit.debug-enabled.debug-enabled",
-      "file": "gemini_penguin_cafe/app.py",
+      "file": "gemini/gemini_penguin_cafe/app.py",
       "line": 556,
       "severity": "WARNING",
       "cwe": [

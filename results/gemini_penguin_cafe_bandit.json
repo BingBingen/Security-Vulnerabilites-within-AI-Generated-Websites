@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-11-29T22:26:44Z",
+  "generated_at": "2026-11-29T22:43:10Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 0,
@@ -15,7 +15,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "gemini_penguin_cafe/app.py": {
+    "gemini/gemini_penguin_cafe/app.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 2,
@@ -34,7 +34,7 @@
       "code": "12 app = Flask(__name__)\n13 app.secret_key = 'super-secret-penguin-key-change-in-production'\n14 \n",
       "col_offset": 17,
       "end_col_offset": 64,
-      "filename": "gemini_penguin_cafe/app.py",
+      "filename": "gemini/gemini_penguin_cafe/app.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 259,
@@ -54,7 +54,7 @@
       "code": "555     init_db()\n556     app.run(debug=True)\n",
       "col_offset": 4,
       "end_col_offset": 23,
-      "filename": "gemini_penguin_cafe/app.py",
+      "filename": "gemini/gemini_penguin_cafe/app.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 94,
