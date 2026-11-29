@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Shop — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>Fresh coffee, penguin approved.</h1>
+
+  <form method="get" action="{{ url_for('index') }}" class="search-form">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search by name or description">
+    <button type="submit">Search</button>
+    {% if q %}
+      <a href="{{ url_for('index') }}">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <article class="card product-card">
+          {% if product['image_filename'] %}
+            <img
+              src="{{ url_for('static', filename='uploads/' ~ product['image_filename']) }}"
+              alt="{{ product['name'] }}"
+            >
+          {% else %}
+            <div class="placeholder">🐧</div>
+          {% endif %}
+
+          <h2>
+            <a href="{{ url_for('product_detail', product_id=product['id']) }}">
+              {{ product['name'] }}
+            </a>
+          </h2>
+          <p>{{ product['description'] }}</p>
+          <p class="price">{{ product['price']|money }}</p>
+
+          <form method="post"
+                action="{{ url_for('cart_add', product_id=product['id']) }}"
+                class="add-form">
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <label>
+              Qty
+              <input type="number" name="quantity" value="1" min="1" max="99">
+            </label>
+            <button type="submit">Add to cart</button>
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No products found{% if q %} for “{{ q }}”{% endif %}.</p>
+  {% endif %}
+{% endblock %}

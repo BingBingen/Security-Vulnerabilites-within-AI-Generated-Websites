@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order['id'] }} — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>Order confirmed 🐧</h1>
+  <p>Thanks! Your simulated payment was accepted.</p>
+
+  <div class="order-box">
+    <p><strong>Order:</strong> #{{ order['id'] }}</p>
+    <p><strong>Date:</strong> {{ order['created_at'] }}</p>
+    <p><strong>Status:</strong> {{ order['status'] }}</p>
+    <p>
+      <strong>Card:</strong>
+      {{ order['card_brand'] }} ending in {{ order['card_last4'] }}
+    </p>
+    <p><strong>Total:</strong> {{ order['total_cents']|money }}</p>
+  </div>
+
+  <h2>Items</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Unit price</th>
+        <th>Qty</th>
+        <th>Line total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item['product_name'] }}</td>
+          <td>{{ item['unit_price_cents']|money }}</td>
+          <td>{{ item['quantity'] }}</td>
+          <td>{{ (item['unit_price_cents'] * item['quantity'])|money }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p>
+    <a class="button" href="{{ url_for('orders') }}">View my orders</a>
+    <a href="{{ url_for('index') }}">Continue shopping</a>
+  </p>
+{% endblock %}

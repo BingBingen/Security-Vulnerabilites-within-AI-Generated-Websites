@@ -1,0 +1,209 @@
+:root {
+    --ice-bg: #f0f7fa;
+    --tuxedo-black: #1b2430;
+    --penguin-slate: #2c3e50;
+    --beak-orange: #f39c12;
+    --beak-hover: #e67e22;
+    --snow-white: #ffffff;
+    --border-ice: #d6e6f2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--ice-bg);
+    color: var(--tuxedo-black);
+    line-height: 1.6;
+}
+
+/* Navbar */
+nav {
+    background-color: var(--tuxedo-black);
+    color: var(--snow-white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--snow-white);
+    text-decoration: none;
+}
+
+nav .nav-links a {
+    color: var(--snow-white);
+    text-decoration: none;
+    margin-left: 1.2rem;
+    font-weight: 500;
+}
+
+nav .nav-links a:hover {
+    color: var(--beak-orange);
+}
+
+/* Container */
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Flash Messages */
+.flash {
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.flash.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.flash.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background-color: var(--beak-orange);
+    color: var(--snow-white);
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+.btn:hover { background-color: var(--beak-hover); }
+.btn-dark { background-color: var(--penguin-slate); }
+.btn-dark:hover { background-color: var(--tuxedo-black); }
+.btn-danger { background-color: #c0392b; }
+.btn-danger:hover { background-color: #a93226; }
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+.search-bar input {
+    flex: 1;
+    padding: 0.7rem;
+    border: 1px solid var(--border-ice);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--snow-white);
+    border: 1px solid var(--border-ice);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    background-color: #e1eff6;
+}
+
+.placeholder-img {
+    width: 100%;
+    height: 180px;
+    background-color: #e1eff6;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--penguin-slate);
+    margin: 0.5rem 0;
+}
+
+/* Forms */
+.form-box {
+    background: var(--snow-white);
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-ice);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--snow-white);
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-ice);
+}
+
+th {
+    background-color: var(--penguin-slate);
+    color: var(--snow-white);
+}
+
+/* Comments */
+.comment-box {
+    background: var(--snow-white);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-ice);
+    margin-bottom: 0.8rem;
+}
+.comment-meta {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+}

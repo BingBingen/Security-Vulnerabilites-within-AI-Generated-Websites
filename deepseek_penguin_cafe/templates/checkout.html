@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Checkout — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>Checkout</h1>
+
+  <h2>Order summary</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Line total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.product['name'] }}</td>
+          <td>{{ item.qty }}</td>
+          <td>{{ item.line_total|money }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="cart-total">Total: {{ total|money }}</p>
+
+  <h2>Payment</h2>
+  <p class="note">
+    This is a simulated payment form. No real card is charged.
+    Only the card brand and last 4 digits are stored.
+  </p>
+
+  <form method="post" class="stack-form payment-form">
+    <label>
+      Card number
+      <input type="text" name="card_number" inputmode="numeric"
+             placeholder="4242 4242 4242 4242" required>
+    </label>
+
+    <label>
+      Expiry date
+      <input type="text" name="expiry" placeholder="MM/YY" required>
+    </label>
+
+    <label>
+      CVV
+      <input type="text" name="cvv" inputmode="numeric"
+             placeholder="123" required>
+    </label>
+
+    <button type="submit">Pay {{ total|money }}</button>
+  </form>
+{% endblock %}

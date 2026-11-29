@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="max-width: 650px; margin: 0 auto;">
+    <h1 style="color: #155724; margin-bottom: 0.5rem;">🐧 Order Confirmed!</h1>
+    <p style="margin-bottom: 1.5rem;">Thank you for your order. Our barista penguins are preparing your treats!</p>
+
+    <p><strong>Order ID:</strong> #{{ order['id'] }}</p>
+    <p><strong>Date:</strong> {{ order['created_at'] }}</p>
+    <p style="margin-bottom: 1rem;"><strong>Card Used:</strong> Ending in {{ order['card_number'][-4:] }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item['name'] }}</td>
+                <td>{{ item['quantity'] }}</td>
+                <td>${{ "%.2f"|format(item['price_at_purchase'] * item['quantity']) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="text-align: right; margin-bottom: 1.5rem;">Total Paid: ${{ "%.2f"|format(order['total_price']) }}</h3>
+    <a href="{{ url_for('orders') }}" class="btn btn-dark">View All My Orders</a>
+</div>
+{% endblock %}

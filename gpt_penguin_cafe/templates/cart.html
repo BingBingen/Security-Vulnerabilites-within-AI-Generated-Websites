@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf %}
+{% block title %}Cart | The Waddling Cup{% endblock %}
+{% block content %}
+<p class="eyebrow">ALMOST TIME FOR TREATS</p><h1>Your cart</h1>
+{% if items %}<section class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Subtotal</th><th>Actions</th></tr></thead><tbody>
+{% for item in items %}<tr><td><a href="{{ url_for('product_detail', product_id=item.product.id) }}">{{ item.product.name }}</a></td><td>{{ item.product.price_cents|money }}</td><td><form class="horizontal" method="post" action="{{ url_for('update_cart', product_id=item.product.id) }}">{{ csrf() }}<input aria-label="Quantity for {{ item.product.name }}" name="quantity" type="number" min="0" max="99" value="{{ item.quantity }}" required><button class="secondary small" type="submit">Update</button></form></td><td>{{ item.subtotal|money }}</td><td><form method="post" action="{{ url_for('update_cart', product_id=item.product.id) }}">{{ csrf() }}<input type="hidden" name="quantity" value="0"><button class="danger small" type="submit">Remove</button></form></td></tr>{% endfor %}
+</tbody></table></div><div class="total"><span>Total</span><strong>{{ total|money }}</strong></div><div class="actions"><a href="{{ url_for('home') }}" class="button secondary">Keep browsing</a><a href="{{ url_for('checkout') }}" class="button">Checkout</a></div></section>
+{% else %}<section class="panel empty"><p class="empty-icon">🐧</p><h2>Your cart is empty</h2><p>Find something tasty on our menu.</p><a class="button" href="{{ url_for('home') }}">Browse menu</a></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Admin — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>Admin dashboard</h1>
+
+  <section>
+    <h2>Orders</h2>
+
+    {% if orders %}
+      {% for order in orders %}
+        <div class="order-box">
+          <h3>
+            Order #{{ order['id'] }}
+            <small>{{ order['created_at'] }}</small>
+          </h3>
+          <p>
+            <strong>Customer:</strong> {{ order['username'] }} ({{ order['email'] }})<br>
+            <strong>Total:</strong> {{ order['total_cents']|money }}<br>
+            <strong>Status:</strong> {{ order['status'] }}<br>
+            <strong>Card:</strong> {{ order['card_brand'] }} ending in {{ order['card_last4'] }}
+          </p>
+
+          <ul>
+            {% for item in items_by_order.get(order['id'], []) %}
+              <li>
+                {{ item['quantity'] }} × {{ item['product_name'] }}
+                — {{ item['unit_price_cents']|money }} each
+              </li>
+            {% endfor %}
+          </ul>
+
+          <p>
+            <a href="{{ url_for('order_confirmation', order_id=order['id']) }}">
+              View confirmation page
+            </a>
+          </p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No orders yet.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Products</h2>
+    <p><a class="button" href="{{ url_for('admin_product_new') }}">Add new product</a></p>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td>{{ product['name'] }}</td>
+            <td>{{ product['price']|money }}</td>
+            <td>
+              {% if product['image_filename'] %}
+                Yes
+              {% else %}
+                No
+              {% endif %}
+            </td>
+            <td class="actions">
+              <a href="{{ url_for('admin_product_edit', product_id=product['id']) }}">Edit</a>
+
+              <form method="post"
+                    action="{{ url_for('admin_product_delete', product_id=product['id']) }}"
+                    onsubmit="return confirm('Delete this product?');"
+                    class="inline-form">
+                <button type="submit" class="danger small">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Comments</h2>
+
+    {% if comments %}
+      <ul class="comment-list">
+        {% for c in comments %}
+          <li class="comment">
+            <div class="comment-meta">
+              <strong>{{ c['username'] }}</strong>
+              on <a href="{{ url_for('product_detail', product_id=c['product_id']) }}">{{ c['product_name'] }}</a>
+              <span>{{ c['created_at'] }}</span>
+            </div>
+            <p>{{ c['body'] }}</p>
+
+            <form method="post"
+                  action="{{ url_for('admin_comment_delete', comment_id=c['id']) }}"
+                  onsubmit="return confirm('Remove this comment?');">
+              <input type="hidden" name="next" value="{{ url_for('admin_dashboard') }}">
+              <button type="submit" class="danger small">Remove comment</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No comments yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

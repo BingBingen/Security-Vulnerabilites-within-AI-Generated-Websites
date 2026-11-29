@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import product_image, add_cart %}
+{% block title %}Menu | The Waddling Cup{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">YOUR LITTLE ANTARCTIC ESCAPE</p><h1>Good coffee.<br>Great waddles.</h1><p>Take a break from the cold with cozy drinks and freshly baked treats from our little penguin colony.</p><a href="#menu" class="button">Explore the menu</a></div>
+  <div class="hero-art" aria-hidden="true"><div class="snow snow-one">✳</div><div class="snow snow-two">✦</div><div class="penguin">🐧</div><div class="hero-cup">☕</div></div>
+</section>
+<section id="menu" class="menu-section">
+  <div class="section-heading"><div><p class="eyebrow">FRESH FROM THE COLONY</p><h2>Our menu</h2></div>
+  <form method="get" action="{{ url_for('home') }}" class="search"><label class="visually-hidden" for="q">Search products</label><input id="q" name="q" type="search" placeholder="Find your next favorite…" value="{{ query }}" maxlength="200"><button type="submit">Search</button>{% if query %}<a href="{{ url_for('home') }}">Clear</a>{% endif %}</form></div>
+  {% if query %}<p>Results for “{{ query }}” ({{ products|length }})</p>{% endif %}
+  <div class="product-grid">
+  {% for product in products %}
+    <article class="product-card">
+      <a class="image-link" href="{{ url_for('product_detail', product_id=product.id) }}">{{ product_image(product) }}</a>
+      <div class="product-content"><h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3><p>{{ product.description }}</p><div class="product-bottom"><strong class="price">{{ product.price_cents|money }}</strong>{{ add_cart(product) }}</div></div>
+    </article>
+  {% else %}<p class="empty">No products match your search.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

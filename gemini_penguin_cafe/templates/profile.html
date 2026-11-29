@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-box">
+    <h2 style="margin-bottom: 1rem;">Edit Profile</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" value="{{ user['username'] }}" required>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ user['email'] }}" required>
+        </div>
+        <div class="form-group">
+            <label>New Password (leave blank to keep current password)</label>
+            <input type="password" name="password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

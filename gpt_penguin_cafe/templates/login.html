@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf %}
+{% block title %}Sign in | The Waddling Cup{% endblock %}
+{% block content %}
+<section class="panel narrow"><p class="eyebrow">GOOD TO SEE YOU</p><h1>Sign in</h1>
+<form method="post" class="stack">{{ csrf() }}
+<label>Username or email<input name="identity" required maxlength="254" autocomplete="username" value="{{ request.form.get('identity','') }}"></label>
+<label>Password<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>
+<button type="submit">Sign in</button></form><p>New here? <a href="{{ url_for('register') }}">Create an account</a>.</p></section>
+{% endblock %}

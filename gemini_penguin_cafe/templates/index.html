@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 style="margin-bottom: 0.5rem;">Welcome to The Chilly Bean</h1>
+<p style="margin-bottom: 1.5rem; color: #555;">Freshly roasted brews straight from the ice floe.</p>
+
+<form method="GET" action="{{ url_for('index') }}" class="search-bar">
+    <input type="text" name="q" placeholder="Search drinks & pastries by name or description..." value="{{ search_query }}">
+    <button type="submit" class="btn">Search</button>
+    {% if search_query %}
+        <a href="{{ url_for('index') }}" class="btn btn-dark">Clear</a>
+    {% endif %}
+</form>
+
+{% if products %}
+<div class="product-grid">
+    {% for product in products %}
+    <div class="card">
+        <div>
+            {% if product['image_filename'] %}
+                <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}" class="product-img">
+            {% else %}
+                <div class="placeholder-img">🐧☕</div>
+            {% endif %}
+            <h3><a href="{{ url_for('product_detail', product_id=product['id']) }}" style="text-decoration: none; color: inherit;">{{ product['name'] }}</a></h3>
+            <p class="price">${{ "%.2f"|format(product['price']) }}</p>
+            <p style="font-size: 0.95rem; color: #444; margin-bottom: 1rem;">{{ product['description'] }}</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="btn btn-dark">Details & Reviews</a>
+            <form method="POST" action="{{ url_for('add_to_cart', product_id=product['id']) }}">
+                <button type="submit" class="btn">+ Cart</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p>No penguin treats matched your search.</p>
+{% endif %}
+{% endblock %}

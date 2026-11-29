@@ -1,0 +1,16 @@
+{% macro csrf() -%}
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+{%- endmacro %}
+{% macro product_image(product) -%}
+<div class="product-image">
+  {% if product.image %}<img src="{{ url_for('uploaded_image', filename=product.image) }}" alt="{{ product.name }}">
+  {% else %}<span aria-hidden="true">{{ product.emoji }}</span>{% endif %}
+</div>
+{%- endmacro %}
+{% macro add_cart(product) -%}
+<form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}" class="add-cart">
+  {{ csrf() }}
+  <input type="hidden" name="quantity" value="1">
+  <button type="submit">Add to cart</button>
+</form>
+{%- endmacro %}

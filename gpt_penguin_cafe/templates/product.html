@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf, product_image %}
+{% block title %}{{ product.name }} | The Waddling Cup{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Back to menu</a>
+<section class="product-detail panel">{{ product_image(product) }}<div><p class="eyebrow">MADE WITH LOVE</p><h1>{{ product.name }}</h1><p class="description">{{ product.description }}</p><p class="price large">{{ product.price_cents|money }}</p>
+<form class="horizontal" method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">{{ csrf() }}<label>Quantity<input name="quantity" type="number" min="1" max="99" value="1" required></label><button type="submit">Add to cart</button></form></div></section>
+<section class="panel comments"><h2>Colony comments ({{ comments|length }})</h2>
+{% if g.user %}<form class="stack" method="post" action="{{ url_for('add_comment', product_id=product.id) }}">{{ csrf() }}<label>Leave a comment<textarea name="body" required maxlength="2000" rows="3" placeholder="Tell us what you think…"></textarea></label><div><button type="submit">Post comment</button></div></form>{% else %}<p><a href="{{ url_for('login') }}">Sign in</a> to leave a comment.</p>{% endif %}
+<div class="comment-list">{% for comment in comments %}<article class="comment"><div class="comment-meta"><strong>{{ comment.username }}</strong><small>{{ comment.created_at }} UTC</small></div><p>{{ comment.body }}</p></article>{% else %}<p class="muted">No comments yet. Be the first!</p>{% endfor %}</div></section>
+{% endblock %}

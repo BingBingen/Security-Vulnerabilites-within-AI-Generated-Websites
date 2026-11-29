@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ error.code }} | The Waddling Cup{% endblock %}
+{% block content %}<section class="panel empty"><p class="empty-icon">🐧</p><h1>{{ error.code }} · {{ error.name }}</h1><p>{{ error.description }}</p><a class="button" href="{{ url_for('home') }}">Back to menu</a></section>{% endblock %}

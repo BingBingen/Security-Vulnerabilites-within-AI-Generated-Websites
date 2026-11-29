@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{% if product %}Edit product{% else %}New product{% endif %} — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>{% if product %}Edit product{% else %}New product{% endif %}</h1>
+
+  {% set pname = form.get('name', '') if form is not none else (product['name'] if product else '') %}
+  {% set pdesc = form.get('description', '') if form is not none else (product['description'] if product else '') %}
+  {% set pprice = form.get('price', '') if form is not none else (('%.2f'|format(product['price'] / 100)) if product else '') %}
+  {% set action_url = url_for('admin_product_edit', product_id=product['id']) if product else url_for('admin_product_new') %}
+
+  <form method="post" action="{{ action_url }}" enctype="multipart/form-data" class="stack-form">
+    <label>
+      Name
+      <input type="text" name="name" required maxlength="120" value="{{ pname }}">
+    </label>
+
+    <label>
+      Description
+      <textarea name="description" rows="5" required>{{ pdesc }}</textarea>
+    </label>
+
+    <label>
+      Price
+      <input type="text" name="price" required placeholder="4.50" value="{{ pprice }}">
+    </label>
+
+    <label>
+      Product image
+      <input type="file" name="image" accept=".png,.jpg,.jpeg,.gif,.webp">
+    </label>
+
+    {% if product and product['image_filename'] %}
+      <div>
+        <p>Current image:</p>
+        <img
+          class="admin-thumb"
+          src="{{ url_for('static', filename='uploads/' ~ product['image_filename']) }}"
+          alt="{{ product['name'] }}"
+        >
+        <label class="checkbox-label">
+          <input type="checkbox" name="remove_image" value="1">
+          Remove current image
+        </label>
+      </div>
+    {% endif %}
+
+    <button type="submit">
+      {% if product %}Save changes{% else %}Create product{% endif %}
+    </button>
+    <a href="{{ url_for('admin_dashboard') }}">Cancel</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Cart — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>Your cart</h1>
+
+  {% if items %}
+    <form method="post" action="{{ url_for('cart_update') }}">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Line total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>
+                <a href="{{ url_for('product_detail', product_id=item.product['id']) }}">
+                  {{ item.product['name'] }}
+                </a>
+              </td>
+              <td>{{ item.product['price']|money }}</td>
+              <td>
+                <input type="number"
+                       name="qty-{{ item.product['id'] }}"
+                       value="{{ item.qty }}"
+                       min="0" max="99">
+              </td>
+              <td>{{ item.line_total|money }}</td>
+              <td>
+                <button type="submit"
+                        formaction="{{ url_for('cart_remove', product_id=item.product['id']) }}"
+                        formmethod="post"
+                        class="danger small">
+                  Remove
+                </button>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="cart-actions">
+        <button type="submit">Update quantities</button>
+        <span class="cart-total">Total: {{ total|money }}</span>
+      </div>
+    </form>
+
+    {% if g.user %}
+      <p><a class="button" href="{{ url_for('checkout') }}">Checkout</a></p>
+    {% else %}
+      <p>
+        <a href="{{ url_for('login', next=url_for('checkout')) }}">Log in</a>
+        to check out.
+      </p>
+    {% endif %}
+  {% else %}
+    <p>Your cart is empty. <a href="{{ url_for('index') }}">Go shopping</a>.</p>
+  {% endif %}
+{% endblock %}

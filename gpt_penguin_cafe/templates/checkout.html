@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf %}
+{% block title %}Checkout | The Waddling Cup{% endblock %}
+{% block content %}
+<p class="eyebrow">ONE LAST WADDLE</p><h1>Checkout</h1>
+<div class="checkout-grid"><section class="panel"><h2>Simulated payment</h2><div class="notice info"><strong>Demo only — do not enter real card information.</strong><p>Use test Visa <code>4242 4242 4242 4242</code> or test Mastercard <code>5555 5555 5555 4444</code>, any future expiry, and dummy CVV 123.</p><small>Only the test card brand and last four digits are saved.</small></div>
+<form method="post" class="stack" autocomplete="off">{{ csrf() }}
+<label>Test card number<input name="card_number" inputmode="numeric" required maxlength="23" placeholder="4242 4242 4242 4242" autocomplete="off"></label>
+<div class="two-cols"><label>Expiry date<input name="expiry" required maxlength="7" placeholder="MM/YY" autocomplete="off"></label><label>CVV<input name="cvv" type="password" inputmode="numeric" required minlength="3" maxlength="4" placeholder="123" autocomplete="off"></label></div>
+<button type="submit">Simulate payment · {{ total|money }}</button></form></section>
+<aside class="panel summary"><h2>Order summary</h2>{% for item in items %}<div class="summary-row"><span>{{ item.quantity }} × {{ item.product.name }}</span><strong>{{ item.subtotal|money }}</strong></div>{% endfor %}<div class="total"><span>Total</span><strong>{{ total|money }}</strong></div><a href="{{ url_for('cart') }}">Edit cart</a></aside></div>
+{% endblock %}

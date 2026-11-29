@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} | The Waddling Cup{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('orders') }}">← My orders</a>
+<section class="panel"><p class="eyebrow">ORDER CONFIRMED</p><h1>Order #{{ order.id }}</h1><p>Thank you for visiting the colony, {{ order.username }}!</p><p class="status">{{ order.status }} — no real charge</p><dl class="details"><dt>Placed (UTC)</dt><dd>{{ order.created_at }}</dd><dt>Customer</dt><dd>{{ order.email }}</dd><dt>Payment</dt><dd>{{ order.card_brand }} ending in {{ order.card_last4 }}</dd></dl>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Unit price</th><th>Subtotal</th></tr></thead><tbody>{% for item in items %}<tr><td>{{ item.product_name }}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price_cents|money }}</td><td>{{ (item.unit_price_cents * item.quantity)|money }}</td></tr>{% endfor %}</tbody></table></div><div class="total"><span>Total</span><strong>{{ order.total_cents|money }}</strong></div><div class="actions"><a class="button" href="{{ url_for('home') }}">Back to menu</a>{% if g.user.role == 'admin' %}<a class="button secondary" href="{{ url_for('admin') }}">Admin dashboard</a>{% endif %}</div></section>
+{% endblock %}

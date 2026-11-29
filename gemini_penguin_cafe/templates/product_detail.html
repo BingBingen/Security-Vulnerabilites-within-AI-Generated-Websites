@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 2rem;">
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px;">
+            {% if product['image_filename'] %}
+                <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}" style="width: 100%; border-radius: 8px;">
+            {% else %}
+                <div class="placeholder-img" style="height: 260px;">🐧☕</div>
+            {% endif %}
+        </div>
+        <div style="flex: 2; min-width: 280px;">
+            <h1>{{ product['name'] }}</h1>
+            <p class="price" style="font-size: 1.5rem;">${{ "%.2f"|format(product['price']) }}</p>
+            <p style="margin-bottom: 1.5rem;">{{ product['description'] }}</p>
+
+            <form method="POST" action="{{ url_for('add_to_cart', product_id=product['id']) }}" style="display: flex; gap: 0.8rem; align-items: center;">
+                <label for="quantity"><strong>Qty:</strong></label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="20" style="width: 70px; padding: 0.5rem;">
+                <button type="submit" class="btn">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<h2>Customer Comments ({{ comments|length }})</h2>
+
+{% if session.get('user_id') %}
+<form method="POST" style="margin: 1rem 0 2rem 0;">
+    <div class="form-group">
+        <textarea name="content" rows="3" placeholder="Share your thoughts on this brew..." required></textarea>
+    </div>
+    <button type="submit" class="btn">Post Comment</button>
+</form>
+{% else %}
+<p style="margin: 1rem 0 2rem 0;"><a href="{{ url_for('login') }}">Log in</a> to leave a comment.</p>
+{% endif %}
+
+{% for comment in comments %}
+<div class="comment-box">
+    <div class="comment-meta"><strong>{{ comment['username'] }}</strong> • {{ comment['created_at'] }}</div>
+    <p>{{ comment['content'] }}</p>
+</div>
+{% else %}
+<p>No comments yet. Be the first penguin in line!</p>
+{% endfor %}
+{% endblock %}

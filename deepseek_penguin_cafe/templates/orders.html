@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My Orders — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>My orders</h1>
+
+  {% if orders %}
+    {% for order in orders %}
+      <section class="order-box">
+        <h2>
+          Order #{{ order['id'] }}
+          <small>{{ order['created_at'] }}</small>
+        </h2>
+        <p>
+          <strong>Total:</strong> {{ order['total_cents']|money }} |
+          <strong>Status:</strong> {{ order['status'] }} |
+          <strong>Card:</strong> {{ order['card_brand'] }} ending in {{ order['card_last4'] }}
+        </p>
+
+        <ul>
+          {% for item in items_by_order.get(order['id'], []) %}
+            <li>
+              {{ item['quantity'] }} × {{ item['product_name'] }}
+              — {{ item['unit_price_cents']|money }} each
+            </li>
+          {% endfor %}
+        </ul>
+
+        <p>
+          <a href="{{ url_for('order_confirmation', order_id=order['id']) }}">
+            View order details
+          </a>
+        </p>
+      </section>
+    {% endfor %}
+  {% else %}
+    <p>You haven’t placed any orders yet. <a href="{{ url_for('index') }}">Go shopping</a>.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}The Waddling Cup{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-wrap">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-icon" aria-hidden="true">🐧</span><span>The Waddling Cup<small>PENGUIN COFFEE &amp; BAKERY</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Menu</a>
+      <a href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+      {% if g.user %}
+        <a href="{{ url_for('orders') }}">My orders</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        {% if g.user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+        <form method="post" action="{{ url_for('logout') }}" class="inline">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="nav-button" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Sign in</a>
+        <a class="button small" href="{{ url_for('register') }}">Join the colony</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="container">
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="notice {{ category }}" role="status">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer"><span>🐧 The Waddling Cup</span><span>Warm cups. Cold feet. Happy hearts.</span><small>Local demo shop · No real payments</small></footer>
+</body>
+</html>

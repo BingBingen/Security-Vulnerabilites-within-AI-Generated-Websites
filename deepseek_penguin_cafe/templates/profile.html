@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Profile — Penguin Beans{% endblock %}
+
+{% block content %}
+  <h1>Your profile</h1>
+
+  <form method="post" class="stack-form">
+    <label>
+      Current password
+      <input type="password" name="current_password" required>
+    </label>
+
+    <label>
+      Username
+      <input type="text" name="username" required
+             value="{{ g.user['username'] }}">
+    </label>
+
+    <label>
+      Email
+      <input type="email" name="email" required
+             value="{{ g.user['email'] }}">
+    </label>
+
+    <label>
+      New password <small>(leave blank to keep your current password)</small>
+      <input type="password" name="password" minlength="8">
+    </label>
+
+    <button type="submit">Save changes</button>
+  </form>
+{% endblock %}
