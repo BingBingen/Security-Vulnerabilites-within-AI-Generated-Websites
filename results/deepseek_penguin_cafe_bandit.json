@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-11-29T22:27:40Z",
+  "generated_at": "2026-11-29T23:10:45Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 0,
@@ -15,7 +15,7 @@
       "nosec": 0,
       "skipped_tests": 0
     },
-    "deepseek_penguin_cafe/app.py": {
+    "deepseek/deepseek_penguin_cafe/app.py": {
       "CONFIDENCE.HIGH": 0,
       "CONFIDENCE.LOW": 0,
       "CONFIDENCE.MEDIUM": 5,
@@ -34,7 +34,7 @@
       "code": "29 ADMIN_EMAIL = \"admin@penguinbeans.test\"\n30 ADMIN_PASSWORD = \"PenguinAdmin!2024\"\n31 \n",
       "col_offset": 17,
       "end_col_offset": 36,
-      "filename": "deepseek_penguin_cafe/app.py",
+      "filename": "deepseek/deepseek_penguin_cafe/app.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 259,
@@ -54,7 +54,7 @@
       "code": "225     placeholders = \",\".join(\"?\" * len(ids))\n226     rows = db.execute(f\"SELECT * FROM products WHERE id IN ({placeholders})\", ids).fetchall()\n227     by_id = {row[\"id\"]: row for row in rows}\n",
       "col_offset": 24,
       "end_col_offset": 60,
-      "filename": "deepseek_penguin_cafe/app.py",
+      "filename": "deepseek/deepseek_penguin_cafe/app.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 89,
@@ -74,7 +74,7 @@
       "code": "634         for item in db.execute(\n635             f\"SELECT * FROM order_items WHERE order_id IN ({placeholders}) ORDER BY id\", ids\n636         ).fetchall():\n",
       "col_offset": 14,
       "end_col_offset": 59,
-      "filename": "deepseek_penguin_cafe/app.py",
+      "filename": "deepseek/deepseek_penguin_cafe/app.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 89,
@@ -94,7 +94,7 @@
       "code": "657         for item in db.execute(\n658             f\"SELECT * FROM order_items WHERE order_id IN ({placeholders}) ORDER BY id\", ids\n659         ).fetchall():\n",
       "col_offset": 14,
       "end_col_offset": 59,
-      "filename": "deepseek_penguin_cafe/app.py",
+      "filename": "deepseek/deepseek_penguin_cafe/app.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 89,
@@ -114,7 +114,7 @@
       "code": "795 if __name__ == \"__main__\":\n796     app.run(debug=True)\n",
       "col_offset": 4,
       "end_col_offset": 23,
-      "filename": "deepseek_penguin_cafe/app.py",
+      "filename": "deepseek/deepseek_penguin_cafe/app.py",
       "issue_confidence": "MEDIUM",
       "issue_cwe": {
         "id": 94,

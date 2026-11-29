@@ -8,7 +8,7 @@
   "findings": [
     {
       "rule": "python.flask.security.injection.nan-injection.nan-injection",
-      "file": "deepseek_penguin_cafe/app.py",
+      "file": "deepseek/deepseek_penguin_cafe/app.py",
       "line": 685,
       "severity": "ERROR",
       "cwe": [
@@ -18,7 +18,7 @@
     },
     {
       "rule": "python.flask.security.audit.debug-enabled.debug-enabled",
-      "file": "deepseek_penguin_cafe/app.py",
+      "file": "deepseek/deepseek_penguin_cafe/app.py",
       "line": 796,
       "severity": "WARNING",
       "cwe": [
