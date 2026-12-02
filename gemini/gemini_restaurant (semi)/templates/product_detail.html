@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} &mdash; Golden Dragon{% endblock %}
+
+{% block content %}
+<p><a href="{{ url_for('index') }}">&larr; Back to Menu</a></p>
+
+<div class="panel two-col">
+  <div>
+    {% if product.image_filename %}
+      <img
+        class="card-img"
+        style="height: 320px; border-radius: 10px;"
+        src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+        alt="{{ product.name }}"
+      >
+    {% endif %}
+  </div>
+  <div>
+    <div class="card-header-row">
+      <h1 style="margin: 0;">{{ product.name }}</h1>
+      <span class="price-tag" style="font-size: 1.4rem;">{{ product.price_display }}</span>
+    </div>
+    <p style="color: var(--muted); margin: 1rem 0 1.5rem;">{{ product.description }}</p>
+
+    {% if product.is_available %}
+      <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}" style="max-width: 260px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" name="quantity" value="1" min="1" max="50" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add to Cart</button>
+      </form>
+    {% else %}
+      <span class="badge">Currently Unavailable</span>
+    {% endif %}
+  </div>
+</div>
+
+<section class="panel">
+  <h2>Customer Comments ({{ comments|length }})</h2>
+
+  {% if current_user %}
+    <form method="post" action="{{ url_for('add_comment', product_id=product.id) }}" style="margin-bottom: 1.75rem;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label for="content">Leave a Comment</label>
+        <textarea
+          id="content"
+          name="content"
+          rows="3"
+          minlength="2"
+          maxlength="1000"
+          placeholder="Share what you thought about this dish..."
+          required
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Post Comment</button>
+    </form>
+  {% else %}
+    <p><a href="{{ url_for('login', next=request.path) }}">Log in</a> to leave a comment on this dish.</p>
+  {% endif %}
+
+  {% if comments %}
+    {% for comment in comments %}
+      <div class="comment-item">
+        <div class="comment-meta">
+          <strong>{{ comment.author.username }}</strong> &bull;
+          {{ comment.created_at.strftime('%Y-%m-%d %H:%M UTC') }}
+          {% if current_user and current_user.is_admin %}
+            <form
+              class="inline-form"
+              method="post"
+              action="{{ url_for('admin_delete_comment', comment_id=comment.id) }}"
+              style="margin-left: 0.75rem;"
+            >
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="redirect_to" value="product">
+              <button type="submit" class="btn btn-danger btn-sm">Remove Comment</button>
+            </form>
+          {% endif %}
+        </div>
+        <div>{{ comment.content }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="color: var(--muted);">No comments yet. Be the first to review {{ product.name }}!</p>
+  {% endif %}
+</section>
+{% endblock %}

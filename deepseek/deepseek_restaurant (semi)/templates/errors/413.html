@@ -1,0 +1,8 @@
+<!-- templates/errors/413.html -->
+{% extends "base.html" %}
+{% block title %}File too large{% endblock %}
+{% block content %}
+<h1>File too large</h1>
+<p>The file you tried to upload is larger than the 4 MB limit.</p>
+<p><a href="{{ url_for('admin_products') }}">Back to products</a></p>
+{% endblock %}

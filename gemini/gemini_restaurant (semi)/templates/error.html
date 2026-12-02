@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} &mdash; Golden Dragon{% endblock %}
+
+{% block content %}
+<div class="panel form-box" style="text-align: center;">
+  <h1 style="color: var(--crimson); font-size: 2.5rem; margin-bottom: 0.25rem;">{{ code }}</h1>
+  <h2>{{ title }}</h2>
+  <p style="color: var(--muted);">{{ message }}</p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Return to Menu</a>
+</div>
+{% endblock %}

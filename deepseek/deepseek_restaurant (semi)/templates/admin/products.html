@@ -1,0 +1,43 @@
+<!-- templates/admin/products.html -->
+{% extends "base.html" %}
+{% block title %}Products · Admin{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<nav class="admin-nav">
+  <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('admin_orders') }}">All orders</a>
+  <a href="{{ url_for('admin_comments') }}">Comments</a>
+  <a class="btn btn-primary btn-small" href="{{ url_for('admin_product_new') }}">+ New product</a>
+</nav>
+
+<table class="table">
+  <thead>
+    <tr><th>Image</th><th>Name</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for product in products %}
+      <tr>
+        <td>
+          {% if product.image_filename %}
+            <img class="thumb" src="{{ url_for('media', filename=product.image_filename) }}" alt="">
+          {% else %}
+            <span class="thumb placeholder" aria-hidden="true">🥡</span>
+          {% endif %}
+        </td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price_cents|money }}</td>
+        <td>{% if product.is_active %}<span class="tag tag-on">On menu</span>{% else %}<span class="tag">Hidden</span>{% endif %}</td>
+        <td class="actions-cell">
+          <a class="btn btn-small" href="{{ url_for('admin_product_edit', product_id=product.id) }}">Edit</a>
+          {% if product.is_active %}
+            <form class="inline-form" method="post" action="{{ url_for('admin_product_remove', product_id=product.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-small btn-danger">Remove</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

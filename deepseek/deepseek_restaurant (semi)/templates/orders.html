@@ -1,0 +1,27 @@
+<!-- templates/orders.html -->
+{% extends "base.html" %}
+{% block title %}My orders · Golden Dragon{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+
+{% if orders %}
+  <table class="table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+        <tr>
+          <td>#{{ order.id }}</td>
+          <td>{{ order.created_at.strftime("%d %b %Y, %H:%M") }}</td>
+          <td>{{ order.item_count }}</td>
+          <td>{{ order.total_cents|money }}</td>
+          <td><a href="{{ url_for('order_detail', order_id=order.id) }}">View</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="empty">You haven't placed any orders yet. <a href="{{ url_for('index') }}">Browse the menu</a>.</p>
+{% endif %}
+{% endblock %}

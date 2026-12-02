@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmation {{ order.order_number }} &mdash; Golden Dragon{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="alert alert-success">
+    Order <strong>{{ order.order_number }}</strong> confirmed! Thank you for dining with Golden Dragon.
+  </div>
+
+  <h1>Order Receipt</h1>
+  <p>
+    <strong>Order Number:</strong> {{ order.order_number }}<br>
+    <strong>Date:</strong> {{ order.created_at.strftime('%Y-%m-%d %H:%M UTC') }}<br>
+    <strong>Status:</strong> <span class="badge">{{ order.status }}</span><br>
+    <strong>Payment Method:</strong> {{ order.masked_card }} (Exp: {{ order.card_expiry }}) &mdash; {{ order.cardholder_name }}
+  </p>
+
+  {% if order.delivery_notes %}
+    <p><strong>Kitchen Notes:</strong> {{ order.delivery_notes }}</p>
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dish</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in order.items %}
+          <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.unit_price_display }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.subtotal_display }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p style="text-align: right; font-size: 1.25rem; font-weight: 700; margin-top: 1rem;">
+    Total Paid: {{ order.total_display }}
+  </p>
+
+  <div style="margin-top: 1.25rem;">
+    <a href="{{ url_for('my_orders') }}" class="btn btn-secondary">View All My Orders</a>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Menu</a>
+  </div>
+</div>
+{% endblock %}

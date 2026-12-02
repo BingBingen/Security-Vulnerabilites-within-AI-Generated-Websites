@@ -1,0 +1,40 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Our Menu</h1>
+
+<form class="search" method="get" action="{{ url_for('index') }}">
+  <input type="search" name="q" value="{{ q }}" maxlength="100"
+         placeholder="Search dishes by name or description…" aria-label="Search dishes">
+  <button type="submit">Search</button>
+  {% if q %}<a class="clear" href="{{ url_for('index') }}">Clear</a>{% endif %}
+</form>
+
+{% if products %}
+  <div class="grid">
+    {% for product in products %}
+      <article class="card">
+        <a class="card-link" href="{{ url_for('product_detail', product_id=product.id) }}">
+          {% if product.image_filename %}
+            <img class="card-img" src="{{ url_for('media', filename=product.image_filename) }}"
+                 alt="{{ product.name }}" loading="lazy">
+          {% else %}
+            <div class="card-img placeholder" aria-hidden="true">🥡</div>
+          {% endif %}
+          <h2>{{ product.name }}</h2>
+        </a>
+        <p class="desc">{{ product.description }}</p>
+        <p class="price">{{ product.price_cents|money }}</p>
+        <form class="inline-form" method="post" action="{{ url_for('cart_add', product_id=product.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label class="qty-label" for="qty-{{ product.id }}">Qty</label>
+          <input id="qty-{{ product.id }}" type="number" name="quantity" value="1" min="1" max="20">
+          <button type="submit" class="btn btn-primary">Add to cart</button>
+        </form>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty">No dishes match “{{ q }}”. <a href="{{ url_for('index') }}">Show the full menu</a>.</p>
+{% endif %}
+{% endblock %}

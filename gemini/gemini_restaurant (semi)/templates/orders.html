@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Orders &mdash; Golden Dragon{% endblock %}
+
+{% block content %}
+<h1>My Previous Orders</h1>
+
+{% if orders %}
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Date</th>
+          <th>Dishes</th>
+          <th>Payment</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Receipt</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td><strong>{{ order.order_number }}</strong></td>
+            <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>
+              {% for item in order.items %}
+                <div>{{ item.quantity }} &times; {{ item.product_name }}</div>
+              {% endfor %}
+            </td>
+            <td>{{ order.masked_card }}</td>
+            <td><strong>{{ order.total_display }}</strong></td>
+            <td><span class="badge">{{ order.status }}</span></td>
+            <td>
+              <a href="{{ url_for('order_confirmation', order_id=order.id) }}" class="btn btn-secondary btn-sm">
+                View Details
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="panel">
+    <p>You have not placed any orders yet.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Explore the Menu</a>
+  </div>
+{% endif %}
+{% endblock %}

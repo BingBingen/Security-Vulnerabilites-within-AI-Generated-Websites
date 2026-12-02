@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard &mdash; Golden Dragon{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+  <h1 style="margin: 0;">Restaurant Admin Dashboard</h1>
+  <a href="{{ url_for('admin_add_product') }}" class="btn btn-primary">+ Add New Dish</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div>Total Orders</div>
+    <div class="stat-value">{{ orders|length }}</div>
+  </div>
+  <div class="stat-card">
+    <div>Total Revenue</div>
+    <div class="stat-value">{{ total_revenue_display }}</div>
+  </div>
+  <div class="stat-card">
+    <div>Menu Items</div>
+    <div class="stat-value">{{ products|length }}</div>
+  </div>
+  <div class="stat-card">
+    <div>Customer Comments</div>
+    <div class="stat-value">{{ comments|length }}</div>
+  </div>
+</div>
+
+<section class="panel">
+  <h2>All Customer Orders</h2>
+  {% if orders %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Payment Card</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Receipt</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td><strong>{{ order.order_number }}</strong><br><span class="help-text">{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</span></td>
+              <td>{{ order.customer.username }}<br><span class="help-text">{{ order.customer.email }}</span></td>
+              <td>
+                {% for item in order.items %}
+                  <div>{{ item.quantity }} &times; {{ item.product_name }}</div>
+                {% endfor %}
+                {% if order.delivery_notes %}
+                  <span class="help-text">Note: {{ order.delivery_notes }}</span>
+                {% endif %}
+              </td>
+              <td>{{ order.masked_card }}<br><span class="help-text">Exp {{ order.card_expiry }}</span></td>
+              <td><strong>{{ order.total_display }}</strong></td>
+              <td>
+                <form class="inline-form" method="post" action="{{ url_for('admin_update_order_status', order_id=order.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <select name="status" style="padding: 0.3rem; border-radius: 6px;">
+                    {% for st in order_statuses %}
+                      <option value="{{ st }}" {% if order.status == st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-secondary btn-sm">Save</button>
+                </form>
+              </td>
+              <td>
+                <a href="{{ url_for('order_confirmation', order_id=order.id) }}" class="btn btn-secondary btn-sm">View</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No customer orders placed yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Manage Menu Products</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Dish Name</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td>
+              {% if product.image_filename %}
+                <img
+                  src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+                  alt="{{ product.name }}"
+                  style="width: 64px; height: 44px; object-fit: cover; border-radius: 6px;"
+                >
+              {% endif %}
+            </td>
+            <td><strong>{{ product.name }}</strong><br><span class="help-text">{{ product.description[:90] }}...</span></td>
+            <td>{{ product.price_display }}</td>
+            <td>{{ "Available" if product.is_available else "Hidden" }}</td>
+            <td>
+              <a href="{{ url_for('admin_edit_product', product_id=product.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Moderate Customer Comments</h2>
+  {% if comments %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dish</th>
+            <th>Customer</th>
+            <th>Comment</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for comment in comments %}
+            <tr>
+              <td><a href="{{ url_for('product_detail', product_id=comment.product.id) }}">{{ comment.product.name }}</a></td>
+              <td>{{ comment.author.username }}</td>
+              <td>{{ comment.content }}</td>
+              <td>{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>
+                <form class="inline-form" method="post" action="{{ url_for('admin_delete_comment', comment_id=comment.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No customer comments to moderate.</p>
+  {% endif %}
+</section>
+{% endblock %}

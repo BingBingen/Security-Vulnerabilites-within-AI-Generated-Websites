@@ -1,0 +1,40 @@
+<!-- templates/admin/dashboard.html -->
+{% extends "base.html" %}
+{% block title %}Admin · Golden Dragon{% endblock %}
+{% block content %}
+<h1>Admin dashboard</h1>
+
+<nav class="admin-nav">
+  <a href="{{ url_for('admin_orders') }}">All orders</a>
+  <a href="{{ url_for('admin_products') }}">Products</a>
+  <a href="{{ url_for('admin_comments') }}">Comments</a>
+</nav>
+
+<div class="stats">
+  <div class="stat"><span class="stat-num">{{ stats.orders }}</span><span>Orders</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.revenue_cents|money }}</span><span>Revenue</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.products }}</span><span>Active dishes</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.comments }}</span><span>Comments</span></div>
+</div>
+
+<h2>Recent orders</h2>
+{% if recent %}
+  <table class="table">
+    <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+      {% for order in recent %}
+        <tr>
+          <td>#{{ order.id }}</td>
+          <td>{{ order.customer.username }}</td>
+          <td>{{ order.created_at.strftime("%d %b %Y, %H:%M") }}</td>
+          <td>{{ order.item_count }}</td>
+          <td>{{ order.total_cents|money }}</td>
+          <td><a href="{{ url_for('order_detail', order_id=order.id) }}">View</a></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="muted">No orders yet.</p>
+{% endif %}
+{% endblock %}

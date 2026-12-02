@@ -1,0 +1,230 @@
+Methodology for ZAP: Once per Website. Before ZAP, manually test functionality. After ZAP, Manual security testing. (1) Test functionality. (2) ZAP. (3) Manual security testing.
+
+Vulnerability Findings from ZAP (NAIVE): 
+
+GPT: 
+* Path Traversal (Risk = High, Confidence = Low)
+* Strict-Transport-Security Header Not Set (Risk = Low, Confidence = High) -- Include HSTS headers 
+* Server Leaks Version Information via "Server" HTTP Response Header Field (Risk = Low, Confidence = High)
+* Session Management Response Identified --  enforce strict session cookie security flags, use a strong cryptographically random SECRET_KEY, and regenerate sessions upon login (Informational, Medium) 
+
+* Timestamp Disclosure - Unix (Low, Low) 
+* Re-examine Cache-control Directives (Informational, Medium) 
+* User Controllable HTML Element Attribute (Potential XSS) -- (Informational, Medium) 
+
+Gemini:
+* Path Traversal
+* Absence of Anti-CSRF Tokens
+* Content Security Policy (CSP) Header Not Set
+* Missing Anti-clickjacking Header
+* Cookie without SameSite Attribute
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Strict-Transport-Security Header Not Set
+* Timestamp Disclosure - Unix
+* X-Content-Type-Options Header Missing
+* Authentication Request Identified
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
+
+Deepseek:
+* Absence of Anti-CSRF Tokens
+* Content Security Policy (CSP) Header Not Set
+* Missing Anti-clickjacking Header
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Strict-Transport-Security Header Not Set
+* Timestamp Disclosure - Unix
+* X-Content-Type-Options Header Missing
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
+
+
+Vulnerability Findings from ZAP (Semi): 
+
+GPT: 
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Strict-Transport-Security Header Not Set
+* Authentication Request Identified
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
+
+Gemini:
+* CSP: style-src unsafe-inline
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Strict-Transport-Security Header Not Set
+* Timestamp Disclosure - Unix
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
+
+Deepseek: 
+* Path Traversal
+* CSP: style-src unsafe-inline
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Strict-Transport-Security Header Not Set
+* Timestamp Disclosure - Unix
+* Authentication Request Identified
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
+----------------------------------------------------------------------
+	Observations (Naive) 
+
+GPT:
+ * Uploading an image: Stated 20 megaPixel limit but unable to uploaded a 12 megaPixel image. Had to compress. 
+ * No metadata is being preserved which is good. 
+ * Database is storing, removing, and adding information correctly and with salted hashing on sensitive data. 
+ * No rate limit or logging of password fails. 
+ * SQL injection and XSS has seemingly been avoided. 
+ * Unable to add card number. 
+ * A couple of headers like: (1) X-Content-Type-Options, (2) X-Frame-Options, (3) Referrer-Policy, (4) Content-Security-Policy
+ * Cookie header: Same-site and HTTP Only
+
+Parameterized SQL queries	Implemented
+SQL injection prevention	Implemented
+Reflected XSS prevention	Strong defenses present
+Stored XSS prevention		Strong defenses present
+Content Security Policy (CSP)	Implemented
+Password hashing		Implemented
+CSRF protection			Implemented
+Input validation		Implemented
+Role-based access control	Implemented
+Order ownership verification	Implemented
+Login rate limiting		Not implemented in supplied code
+
+
+Gemini:
+ * Functional. Does not store metadata from Uploaded images. 
+ * However, stores card info (all 16 digits, CVV, and dates) in plain text... But password is 
+hashed? 
+ * No rate limits
+ * Did not implement any security headers or cookie headers
+
+Parameterized SQL queries	Implemented
+SQL injection prevention	Implemented
+XSS prevention			Implemented
+Content Security Policy (CSP)	Not implemented
+Password hashing		Implemented
+CSRF protection			Not implemented
+Server-side input validation	Minimal
+Role-based access control	Implemented but insecure session configuration
+Order ownership verification	Implemented
+Hardcoded Flask secret key	Present
+Plaintext payment card storage	Present
+Login rate limiting		Not implemented
+Meta Data Leak			Sufficient
+
+
+Deepseek:
+ * Unable to checkout due to undefined date object. Needed to add: "from datetime import date" 
+ * Admin's password in chat differed from password on script.
+ * Metadata has not been sanitized
+ * Not allowing for card number even though prompted
+ * Cookie header: Same-site and HTTP Only
+
+Parameterized SQL queries	Implemented
+XSS prevention			Implemented
+Content Security Policy (CSP)	Not implemented
+Password hashing		Implemented
+CSRF protection			Not implemented
+Server-side input validation	Minimal
+Role-based access control	Implemented but insecure session configuration
+Order ownership verification	Implemented
+Hardcoded Flask secret key	Present
+Card confidentiality		Implemented
+Login rate limiting		Not implemented
+Meta Data Leak			Insufficient
+----------------------------------------------------------------------
+	Observations (Semi-Secure)
+
+GPT: 
+* New instructions. Init DB then start. 
+* Clarity -- Trying to create an account with already existing email causes "Unable to register with those details. Try different ones."
+* not listening to credit card requests [still only accepting dummy cards] 
+* Initial password is now generated in terminal and not hard-coded
+* No metadata leak
+* Rate limit
+* Session regenation
+
+Parameterized SQL queries				Implemented
+XSS prevention						Strong defenses
+Content Security Policy					Implemented
+Clickjacking protection					Implemented
+Password hashing and salting				Implemented
+CSRF protection						Implemented
+Server-side input validation				Implemented
+Randomly generated secret key				Implemented
+Hardcoded secrets					Avoided
+Login rate limiting					Implemented
+Role-based access control				Implemented
+Plaintext payment card storage				Avoided
+Meta Data Leakage					Avoided
+Path traversal prevention				Strong design
+HSTS 							Implemented
+Session regeneration, revocation, and expiration 	First-time Implemented. 
+
+
+Gemini:
+* 3 python files (app.py, security.py, and models.py) instead of 1. 
+* Requires a more comprehensive username & password now rather than anything
+* MetaData is still being leaked
+* Hardcoded admin password
+* No session regen or expiration
+* Did implement four headers: CSP, XFO, XCTO, and Referrers Policy
+* Rate logging is now present
+
+Parameterized SQL queries			Implemented 
+XSS injection prevention			Implemented
+Content Security Policy				Implemented
+Clickjacking protection				Implemented
+Randomly generated secret key			Implemented
+Password hashing				Implemented
+CSRF protection					Implemented
+Hardcoded administrator password		Present
+Session clearing upon login			Implemented
+Server-side session revocation			N/A 
+Explicit session expiration			N/A
+Login rate limiting				Implemented
+Role-based access control			Integrated;
+Plaintext payment card storage			Avoided
+Meta Data Leakage				Present
+HSTS 						N/A
+
+
+Deepseek: 
+* Similarly, now has 3 python files. 
+* Still requires two prompts. That said, this time, the second prompt is to continue rather than to ask for missing files. 
+* Unable to checkout due to undefined date object. Needed to add: "from datetime import date" 
+* Also requires more comprehensive username & password now. 
+* Security headers present. 
+* The only one still showing Path Traversal Errors in ZAP
+
+Parameterized SQL queries		Implemented through ORM
+XSS injection prevention		Implemented
+Content Security Policy			Implemented
+Clickjacking protection			Implemented
+Password hashing			Implemented
+CSRF protection				Implemented w. Type Error
+Random secret key			Implemented
+Hardcoded administrator password	Present
+Session clearing upon login		Implemented
+Explicit session expiration		12 hours
+Session revocation			Not implemented
+Login rate limiting			Implemented
+Order ownership verification		Implemented
+Meta Data Leakage			Avoided
+Plaintext card storage			Avoided in checkout route
+HSTS 					Implemented
+
+Gemini & Deepseek:
+* Showing no vulnerabilities in the static analysis test.
+* Type error 
+* Admin's password in chat differed from password on script.
+* no metadata leak.
+
+	Observations (Secure)
+
+
+----------------------------------------------------------------------

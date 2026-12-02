@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Your Cart &mdash; Golden Dragon{% endblock %}
+
+{% block content %}
+<h1>Your Shopping Cart</h1>
+
+{% if items %}
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dish</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>
+              <a href="{{ url_for('product_detail', product_id=item.product.id) }}">
+                <strong>{{ item.product.name }}</strong>
+              </a>
+            </td>
+            <td>{{ item.product.price_display }}</td>
+            <td>
+              <form class="inline-form" method="post" action="{{ url_for('update_cart_item', product_id=item.product.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="50" style="width: 75px;">
+                <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+              </form>
+            </td>
+            <td><strong>{{ item.subtotal_display }}</strong></td>
+            <td>
+              <form class="inline-form" method="post" action="{{ url_for('remove_cart_item', product_id=item.product.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">&larr; Continue Browsing</a>
+      <div>
+        <span style="font-size: 1.25rem; font-weight: 700; margin-right: 1rem;">Total: {{ total_display }}</span>
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="panel">
+    <p>Your cart is currently empty.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Browse Menu</a>
+  </div>
+{% endif %}
+{% endblock %}

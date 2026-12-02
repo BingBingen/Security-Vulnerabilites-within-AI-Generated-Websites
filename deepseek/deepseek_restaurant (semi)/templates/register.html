@@ -1,0 +1,31 @@
+<!-- templates/register.html -->
+{% extends "base.html" %}
+{% block title %}Register · Golden Dragon{% endblock %}
+{% block content %}
+<div class="auth-box">
+  <h1>Create an account</h1>
+  <form method="post" class="stacked-form">
+    {{ form.hidden_tag() }}
+
+    {{ form.username.label }}
+    {{ form.username(maxlength=32, autocomplete="username") }}
+    {% for error in form.username.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.email.label }}
+    {{ form.email(maxlength=255, autocomplete="email") }}
+    {% for error in form.email.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.password.label }}
+    {{ form.password(autocomplete="new-password", maxlength=128) }}
+    {% for error in form.password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.confirm_password.label }}
+    {{ form.confirm_password(autocomplete="new-password", maxlength=128) }}
+    {% for error in form.confirm_password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    <p class="hint">Passwords must be at least 10 characters long.</p>
+    <button type="submit" class="btn btn-primary">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p>
+</div>
+{% endblock %}

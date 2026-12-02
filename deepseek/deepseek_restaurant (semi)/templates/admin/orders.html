@@ -1,0 +1,40 @@
+<!-- templates/admin/orders.html -->
+{% extends "base.html" %}
+{% block title %}All orders · Admin{% endblock %}
+{% block content %}
+<h1>All orders</h1>
+<nav class="admin-nav">
+  <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('admin_products') }}">Products</a>
+  <a href="{{ url_for('admin_comments') }}">Comments</a>
+</nav>
+
+{% if orders %}
+  {% for order in orders %}
+    <section class="panel">
+      <h2>Order #{{ order.id }} — {{ order.customer.username }}
+        <span class="muted">({{ order.customer.email }})</span></h2>
+      <p class="muted">
+        {{ order.created_at.strftime("%d %b %Y at %H:%M") }} · Status: {{ order.status }}
+        {% if order.card_last4 %}· {{ order.card_brand }} •••• {{ order.card_last4 }}{% endif %}
+      </p>
+      <table class="table">
+        <thead><tr><th>Item</th><th>Unit</th><th>Qty</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {% for item in order.items %}
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.unit_price_cents|money }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.line_total_cents|money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot><tr><th colspan="3">Total</th><th>{{ order.total_cents|money }}</th></tr></tfoot>
+      </table>
+    </section>
+  {% endfor %}
+{% else %}
+  <p class="muted">No orders have been placed yet.</p>
+{% endif %}
+{% endblock %}

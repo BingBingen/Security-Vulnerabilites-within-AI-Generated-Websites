@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Menu &mdash; Golden Dragon Chinese Restaurant{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Authentic Chinese Cuisine, Cooked to Order</h1>
+  <p>Browse our signature Sichuan, Cantonese, and Shanghai dishes and order online.</p>
+  <form class="search-bar" method="get" action="{{ url_for('index') }}">
+    <input
+      type="text"
+      name="q"
+      value="{{ search_query }}"
+      placeholder="Search dishes by name or ingredient (e.g., tofu, duck, dumplings)..."
+      maxlength="100"
+    >
+    <button type="submit" class="btn btn-gold">Search</button>
+    {% if search_query %}
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Clear</a>
+    {% endif %}
+  </form>
+</section>
+
+{% if search_query %}
+  <p>Showing results for <strong>"{{ search_query }}"</strong> ({{ products|length }} dish{{ '' if products|length == 1 else 'es' }} found).</p>
+{% endif %}
+
+{% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+      <article class="card">
+        {% if product.image_filename %}
+          <img
+            class="card-img"
+            src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+            alt="{{ product.name }}"
+          >
+        {% endif %}
+        <div class="card-body">
+          <div class="card-header-row">
+            <h2 class="card-title">
+              <a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a>
+            </h2>
+            <span class="price-tag">{{ product.price_display }}</span>
+          </div>
+          <p class="card-desc">{{ product.description }}</p>
+          <div class="card-actions">
+            <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="btn btn-primary">Add to Cart</button>
+            </form>
+            <a class="btn btn-secondary" href="{{ url_for('product_detail', product_id=product.id) }}">
+              Reviews ({{ product.comments|length }})
+            </a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="panel">
+    <p>No dishes matched your search. <a href="{{ url_for('index') }}">View the full menu</a>.</p>
+  </div>
+{% endif %}
+{% endblock %}

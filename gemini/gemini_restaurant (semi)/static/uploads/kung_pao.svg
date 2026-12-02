@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#991b1b"/>
+  <circle cx="400" cy="230" r="145" fill="#fff8ee" stroke="#d4af37" stroke-width="8"/>
+  <circle cx="400" cy="230" r="118" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="400" y="222" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#7f1d1d">Kung Pao Chicken</text>
+  <text x="400" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#57534e">Sichuan Chili & Roasted Peanuts</text>
+  <text x="400" y="445" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="3" fill="#fef3c7">GOLDEN DRAGON KITCHEN</text>
+</svg>

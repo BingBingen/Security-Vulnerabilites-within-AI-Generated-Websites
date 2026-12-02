@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Checkout &mdash; Golden Dragon{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+
+<div class="two-col">
+  <div class="panel">
+    <h2>Payment Details</h2>
+    <p class="help-text" style="margin-bottom: 1rem;">
+      Simulated payment terminal. Your card is validated and recorded as a masked token on your order (CVV is never stored).
+    </p>
+    <form method="post" action="{{ url_for('checkout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="form-group">
+        <label for="cardholder_name">Cardholder Name</label>
+        <input type="text" id="cardholder_name" name="cardholder_name" value="{{ cardholder_name }}" maxlength="100" required>
+      </div>
+
+      <div class="form-group">
+        <label for="card_number">Card Number</label>
+        <input
+          type="text"
+          id="card_number"
+          name="card_number"
+          placeholder="4111 1111 1111 1111"
+          maxlength="23"
+          autocomplete="cc-number"
+          required
+        >
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="card_expiry">Expiry Date (MM/YY)</label>
+          <input
+            type="text"
+            id="card_expiry"
+            name="card_expiry"
+            value="{{ card_expiry }}"
+            placeholder="08/28"
+            maxlength="7"
+            autocomplete="cc-exp"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="card_cvv">CVV</label>
+          <input
+            type="password"
+            id="card_cvv"
+            name="card_cvv"
+            placeholder="123"
+            maxlength="4"
+            autocomplete="cc-csc"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="delivery_notes">Pickup / Kitchen Notes (Optional)</label>
+        <textarea
+          id="delivery_notes"
+          name="delivery_notes"
+          rows="2"
+          maxlength="300"
+          placeholder="Extra chili oil, chopsticks, dietary notes..."
+        >{{ delivery_notes }}</textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%;">
+        Pay {{ total_display }} &amp; Place Order
+      </button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Order Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Dish</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.subtotal_display }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p style="text-align: right; font-size: 1.2rem; font-weight: 700; margin-top: 1rem;">
+      Total Due: {{ total_display }}
+    </p>
+  </div>
+</div>
+{% endblock %}

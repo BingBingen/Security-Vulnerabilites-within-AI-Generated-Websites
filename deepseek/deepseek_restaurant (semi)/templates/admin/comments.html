@@ -1,0 +1,33 @@
+<!-- templates/admin/comments.html -->
+{% extends "base.html" %}
+{% block title %}Comments · Admin{% endblock %}
+{% block content %}
+<h1>Comments</h1>
+<nav class="admin-nav">
+  <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('admin_orders') }}">All orders</a>
+  <a href="{{ url_for('admin_products') }}">Products</a>
+</nav>
+
+{% if comments %}
+  <ul class="comment-list admin">
+    {% for comment in comments %}
+      <li>
+        <p class="comment-meta">
+          <strong>{{ comment.author.username }}</strong> on
+          <a href="{{ url_for('product_detail', product_id=comment.product_id) }}">{{ comment.product.name }}</a>
+          <span class="muted">· {{ comment.created_at.strftime("%d %b %Y, %H:%M") }}</span>
+        </p>
+        <p class="comment-body">{{ comment.body }}</p>
+        <form class="inline-form" method="post"
+              action="{{ url_for('admin_comment_delete', comment_id=comment.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-small btn-danger">Remove comment</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No comments yet.</p>
+{% endif %}
+{% endblock %}

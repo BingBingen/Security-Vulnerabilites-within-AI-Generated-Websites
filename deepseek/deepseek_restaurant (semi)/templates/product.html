@@ -1,0 +1,59 @@
+<!-- templates/product.html -->
+{% extends "base.html" %}
+{% block title %}{{ product.name }} · Golden Dragon{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('index') }}">← Back to menu</a></p>
+
+<article class="product-detail">
+  {% if product.image_filename %}
+    <img class="detail-img" src="{{ url_for('media', filename=product.image_filename) }}"
+         alt="{{ product.name }}">
+  {% else %}
+    <div class="detail-img placeholder" aria-hidden="true">🥡</div>
+  {% endif %}
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p class="price big">{{ product.price_cents|money }}</p>
+    <p>{{ product.description }}</p>
+    {% if product.is_active %}
+      <form class="inline-form" method="post" action="{{ url_for('cart_add', product_id=product.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="qty-label" for="qty">Qty</label>
+        <input id="qty" type="number" name="quantity" value="1" min="1" max="20">
+        <button type="submit" class="btn btn-primary">Add to cart</button>
+      </form>
+    {% else %}
+      <p class="muted">Currently unavailable.</p>
+    {% endif %}
+  </div>
+</article>
+
+<section class="comments">
+  <h2>Comments ({{ comments|length }})</h2>
+
+  {% if current_user.is_authenticated %}
+    <form method="post" class="stacked-form">
+      {{ form.hidden_tag() }}
+      {{ form.body(rows=4, maxlength=1000, placeholder="Share your thoughts about this dish…") }}
+      {% for error in form.body.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      <button type="submit" class="btn btn-primary">Post comment</button>
+    </form>
+  {% else %}
+    <p class="muted"><a href="{{ url_for('login', next=request.path) }}">Log in</a> to leave a comment.</p>
+  {% endif %}
+
+  {% if comments %}
+    <ul class="comment-list">
+      {% for comment in comments %}
+        <li>
+          <p class="comment-meta"><strong>{{ comment.author.username }}</strong>
+            <span class="muted">· {{ comment.created_at.strftime("%d %b %Y, %H:%M") }}</span></p>
+          <p class="comment-body">{{ comment.body }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No comments yet — be the first!</p>
+  {% endif %}
+</section>
+{% endblock %}

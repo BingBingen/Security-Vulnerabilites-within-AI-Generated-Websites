@@ -1,0 +1,1030 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-01T02:03:38Z",
+  "metrics": {
+    "_totals": {
+      "CONFIDENCE.HIGH": 45,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 4,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 49,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 589,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "gpt/gpt_jade_restaurant/app.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 457,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "gpt/gpt_jade_restaurant/tests/test_app.py": {
+      "CONFIDENCE.HIGH": 45,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 48,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 132,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "21 ROOT = Path(__file__).resolve().parent\n22 PASSWORD_METHOD = 'scrypt:32768:8:3'\n23 SESSION_SECONDS = 8 * 3600\n",
+      "col_offset": 18,
+      "end_col_offset": 36,
+      "filename": "gpt/gpt_jade_restaurant/app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'scrypt:32768:8:3'",
+      "line_number": 22,
+      "line_range": [
+        22
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "15     result = app.test_cli_runner().invoke(args=['init-db'])\n16     assert result.exit_code == 0, result.output\n17     password = re.search(r'Admin password: (\\S+)', result.output).group(1)\n",
+      "col_offset": 4,
+      "end_col_offset": 47,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 16,
+      "line_range": [
+        16
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "22     response = client.get(path)\n23     assert response.status_code == 200\n24     return re.search(rb'name=\"csrf_token\" value=\"([^\"]+)\"', response.data).group(1).decode()\n",
+      "col_offset": 4,
+      "end_col_offset": 38,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 23,
+      "line_range": [
+        23
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "30 \n31 def register(client, username='alice', password='long-test-password'):\n32     response = post(client, '/register', {'username': username, 'email': username+'@example.com', 'password': password, 'role': 'admin'})\n33     assert response.status_code == 302\n34     login(client, username, password)\n35 \n",
+      "col_offset": 0,
+      "end_col_offset": 37,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'long-test-password'",
+      "line_number": 31,
+      "line_range": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b107_hardcoded_password_default.html",
+      "test_id": "B107",
+      "test_name": "hardcoded_password_default"
+    },
+    {
+      "code": "32     response = post(client, '/register', {'username': username, 'email': username+'@example.com', 'password': password, 'role': 'admin'})\n33     assert response.status_code == 302\n34     login(client, username, password)\n",
+      "col_offset": 4,
+      "end_col_offset": 38,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 33,
+      "line_range": [
+        33
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "37 def login(client, username, password):\n38     assert post(client, '/login', {'username': username, 'password': password}).status_code == 302\n39 \n",
+      "col_offset": 4,
+      "end_col_offset": 98,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 38,
+      "line_range": [
+        38
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "41 def add(client):\n42     assert post(client, '/cart/add/1', {'quantity':'2'}, '/products/1').status_code == 302\n43 \n",
+      "col_offset": 4,
+      "end_col_offset": 90,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 42,
+      "line_range": [
+        42
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "54     result = client.get('/')\n55     assert result.status_code == 200\n56     assert b'Kung Pao Chicken' in result.data and b'Mapo Tofu' in result.data\n",
+      "col_offset": 4,
+      "end_col_offset": 36,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 55,
+      "line_range": [
+        55
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "55     assert result.status_code == 200\n56     assert b'Kung Pao Chicken' in result.data and b'Mapo Tofu' in result.data\n57     assert 'frame-ancestors' in result.headers['Content-Security-Policy']\n",
+      "col_offset": 4,
+      "end_col_offset": 77,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 56,
+      "line_range": [
+        56
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "56     assert b'Kung Pao Chicken' in result.data and b'Mapo Tofu' in result.data\n57     assert 'frame-ancestors' in result.headers['Content-Security-Policy']\n58     result = client.get('/?q=dumplings')\n",
+      "col_offset": 4,
+      "end_col_offset": 73,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 57,
+      "line_range": [
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "58     result = client.get('/?q=dumplings')\n59     assert b'Steamed Pork Dumplings' in result.data and b'Mapo Tofu' not in result.data\n60     assert b'No dishes match' in client.get('/?q=%27%20OR%201%3D1--').data\n",
+      "col_offset": 4,
+      "end_col_offset": 87,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 59,
+      "line_range": [
+        59
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "59     assert b'Steamed Pork Dumplings' in result.data and b'Mapo Tofu' not in result.data\n60     assert b'No dishes match' in client.get('/?q=%27%20OR%201%3D1--').data\n61 \n",
+      "col_offset": 4,
+      "end_col_offset": 74,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 60,
+      "line_range": [
+        60
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "65     client = app.test_client()\n66     assert client.get('/admin').status_code == 302\n67     assert client.post('/register', data={'username':'no-token'}).status_code == 400\n",
+      "col_offset": 4,
+      "end_col_offset": 50,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 66,
+      "line_range": [
+        66
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "66     assert client.get('/admin').status_code == 302\n67     assert client.post('/register', data={'username':'no-token'}).status_code == 400\n68     register(client)\n",
+      "col_offset": 4,
+      "end_col_offset": 84,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 67,
+      "line_range": [
+        67
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "68     register(client)\n69     assert client.get('/admin').status_code == 403\n70     assert post(client, '/admin/comments/1/delete', {}, '/profile').status_code == 403\n",
+      "col_offset": 4,
+      "end_col_offset": 50,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 69,
+      "line_range": [
+        69
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "69     assert client.get('/admin').status_code == 403\n70     assert post(client, '/admin/comments/1/delete', {}, '/profile').status_code == 403\n71     payload = '<script>alert(1)</script>'\n",
+      "col_offset": 4,
+      "end_col_offset": 86,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 70,
+      "line_range": [
+        70
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "71     payload = '<script>alert(1)</script>'\n72     assert post(client, '/products/1/comments', {'body':payload}, '/products/1').status_code == 302\n73     result = app.test_client().get('/products/1')\n",
+      "col_offset": 4,
+      "end_col_offset": 99,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 72,
+      "line_range": [
+        72
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "73     result = app.test_client().get('/products/1')\n74     assert payload.encode() not in result.data and b'&lt;script&gt;' in result.data\n75     with sqlite3.connect(db) as conn:\n",
+      "col_offset": 4,
+      "end_col_offset": 83,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 74,
+      "line_range": [
+        74
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "76         role, hashed = conn.execute(\"SELECT role,password_hash FROM users WHERE username='alice'\").fetchone()\n77         assert role == 'customer' and hashed.startswith('scrypt:') and 'long-test-password' not in hashed\n78 \n",
+      "col_offset": 8,
+      "end_col_offset": 105,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 77,
+      "line_range": [
+        77
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "85     invalid = post(client, '/checkout', {'card_number':'1111111111111111','expiry':'12/99','cvv':'123'})\n86     assert invalid.status_code == 200 and b'Use the displayed test' in invalid.data\n87     assert place(client).status_code == 302\n",
+      "col_offset": 4,
+      "end_col_offset": 83,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 86,
+      "line_range": [
+        86
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "86     assert invalid.status_code == 200 and b'Use the displayed test' in invalid.data\n87     assert place(client).status_code == 302\n88     result = client.get('/orders/1')\n",
+      "col_offset": 4,
+      "end_col_offset": 43,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 87,
+      "line_range": [
+        87
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "88     result = client.get('/orders/1')\n89     assert result.status_code == 200 and b'$27.90' in result.data\n90     assert b'4242424242424242' not in result.data\n",
+      "col_offset": 4,
+      "end_col_offset": 65,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 89,
+      "line_range": [
+        89
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "89     assert result.status_code == 200 and b'$27.90' in result.data\n90     assert b'4242424242424242' not in result.data\n91     assert client.get('/orders').status_code == 200\n",
+      "col_offset": 4,
+      "end_col_offset": 49,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 90,
+      "line_range": [
+        90
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "90     assert b'4242424242424242' not in result.data\n91     assert client.get('/orders').status_code == 200\n92     assert b'Your cart is empty' in client.get('/cart').data\n",
+      "col_offset": 4,
+      "end_col_offset": 51,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 91,
+      "line_range": [
+        91
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "91     assert client.get('/orders').status_code == 200\n92     assert b'Your cart is empty' in client.get('/cart').data\n93     other = app.test_client()\n",
+      "col_offset": 4,
+      "end_col_offset": 60,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 92,
+      "line_range": [
+        92
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "94     register(other,'bobby')\n95     assert other.get('/orders/1').status_code == 404\n96     admin = app.test_client()\n",
+      "col_offset": 4,
+      "end_col_offset": 52,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 95,
+      "line_range": [
+        95
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "97     login(admin,'admin',admin_password)\n98     assert admin.get('/orders/1').status_code == 200\n99     assert b'alice' in admin.get('/admin').data\n",
+      "col_offset": 4,
+      "end_col_offset": 52,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 98,
+      "line_range": [
+        98
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "98     assert admin.get('/orders/1').status_code == 200\n99     assert b'alice' in admin.get('/admin').data\n100     with sqlite3.connect(db) as conn:\n",
+      "col_offset": 4,
+      "end_col_offset": 47,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 99,
+      "line_range": [
+        99
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "100     with sqlite3.connect(db) as conn:\n101         assert conn.execute('SELECT total_cents,card_last4 FROM orders').fetchone() == (2790,'4242')\n102         fields = {r[1] for r in conn.execute('PRAGMA table_info(orders)')}\n",
+      "col_offset": 8,
+      "end_col_offset": 100,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 101,
+      "line_range": [
+        101
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "102         fields = {r[1] for r in conn.execute('PRAGMA table_info(orders)')}\n103         assert not fields.intersection({'card_number','cvv','expiry'})\n104 \n",
+      "col_offset": 8,
+      "end_col_offset": 70,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 103,
+      "line_range": [
+        103
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "110     login(b,'alice','long-test-password')\n111     response = post(a,'/profile',{'username':'alice2','email':'new@example.com','current_password':'long-test-password','new_password':'another-long-password'})\n112     assert response.status_code == 302\n",
+      "col_offset": 80,
+      "end_col_offset": 98,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'long-test-password'",
+      "line_number": 111,
+      "line_range": [
+        111
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "110     login(b,'alice','long-test-password')\n111     response = post(a,'/profile',{'username':'alice2','email':'new@example.com','current_password':'long-test-password','new_password':'another-long-password'})\n112     assert response.status_code == 302\n",
+      "col_offset": 120,
+      "end_col_offset": 134,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 259,
+        "link": "https://cwe.mitre.org/data/definitions/259.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Possible hardcoded password: 'another-long-password'",
+      "line_number": 111,
+      "line_range": [
+        111
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html",
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string"
+    },
+    {
+      "code": "111     response = post(a,'/profile',{'username':'alice2','email':'new@example.com','current_password':'long-test-password','new_password':'another-long-password'})\n112     assert response.status_code == 302\n113     assert b'alice2' in a.get('/profile').data\n",
+      "col_offset": 4,
+      "end_col_offset": 38,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 112,
+      "line_range": [
+        112
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "112     assert response.status_code == 302\n113     assert b'alice2' in a.get('/profile').data\n114     assert b.get('/profile').status_code == 302\n",
+      "col_offset": 4,
+      "end_col_offset": 46,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 113,
+      "line_range": [
+        113
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "113     assert b'alice2' in a.get('/profile').data\n114     assert b.get('/profile').status_code == 302\n115     saved = a.get_cookie('session').value\n",
+      "col_offset": 4,
+      "end_col_offset": 47,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 114,
+      "line_range": [
+        114
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "115     saved = a.get_cookie('session').value\n116     assert post(a,'/logout',{},'/profile').status_code == 302\n117     a.set_cookie('session',saved)\n",
+      "col_offset": 4,
+      "end_col_offset": 61,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 116,
+      "line_range": [
+        116
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "117     a.set_cookie('session',saved)\n118     assert a.get('/profile').status_code == 302\n119     login(a,'alice2','another-long-password')\n",
+      "col_offset": 4,
+      "end_col_offset": 47,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 118,
+      "line_range": [
+        118
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "130     bad = post(admin,form,{'name':'Soup','description':'Hot soup','price':'8.25','image':(io.BytesIO(b'<svg/>'),'bad.png')},content_type='multipart/form-data')\n131     assert bad.status_code == 200 and b'Invalid or unsupported image' in bad.data\n132     image = io.BytesIO()\n",
+      "col_offset": 4,
+      "end_col_offset": 81,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 131,
+      "line_range": [
+        131
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "134     image.seek(0)\n135     assert post(admin,form,{'name':'Soup','description':'Hot soup','price':'8.25','image':(image,'soup.png')},content_type='multipart/form-data').status_code == 302\n136     assert admin.get('/products/6/image').mimetype == 'image/jpeg'\n",
+      "col_offset": 4,
+      "end_col_offset": 164,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 135,
+      "line_range": [
+        135
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "135     assert post(admin,form,{'name':'Soup','description':'Hot soup','price':'8.25','image':(image,'soup.png')},content_type='multipart/form-data').status_code == 302\n136     assert admin.get('/products/6/image').mimetype == 'image/jpeg'\n137     assert post(admin,'/admin/products/6/edit',{'name':'Soup special','description':'Hot soup','price':'9.25'},content_type='multipart/form-data').status_code == 302\n",
+      "col_offset": 4,
+      "end_col_offset": 66,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 136,
+      "line_range": [
+        136
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "136     assert admin.get('/products/6/image').mimetype == 'image/jpeg'\n137     assert post(admin,'/admin/products/6/edit',{'name':'Soup special','description':'Hot soup','price':'9.25'},content_type='multipart/form-data').status_code == 302\n138     assert b'Soup special' in customer.get('/products/6').data\n",
+      "col_offset": 4,
+      "end_col_offset": 165,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 137,
+      "line_range": [
+        137
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "137     assert post(admin,'/admin/products/6/edit',{'name':'Soup special','description':'Hot soup','price':'9.25'},content_type='multipart/form-data').status_code == 302\n138     assert b'Soup special' in customer.get('/products/6').data\n139     assert post(admin,'/admin/comments/1/delete',{},'/admin').status_code == 302\n",
+      "col_offset": 4,
+      "end_col_offset": 62,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 138,
+      "line_range": [
+        138
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "138     assert b'Soup special' in customer.get('/products/6').data\n139     assert post(admin,'/admin/comments/1/delete',{},'/admin').status_code == 302\n140     assert b'Test comment' not in customer.get('/products/1').data\n",
+      "col_offset": 4,
+      "end_col_offset": 80,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 139,
+      "line_range": [
+        139
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "139     assert post(admin,'/admin/comments/1/delete',{},'/admin').status_code == 302\n140     assert b'Test comment' not in customer.get('/products/1').data\n141 \n",
+      "col_offset": 4,
+      "end_col_offset": 66,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 140,
+      "line_range": [
+        140
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "153     payment = {'card_number':'4242424242424242','expiry':'12/99','cvv':'123','quote':quote}\n154     assert post(customer,'/checkout',payment).status_code == 302\n155     with sqlite3.connect(db) as conn:\n",
+      "col_offset": 4,
+      "end_col_offset": 64,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 154,
+      "line_range": [
+        154
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "155     with sqlite3.connect(db) as conn:\n156         assert conn.execute('SELECT count(*) FROM orders').fetchone()[0] == 0\n157     assert place(customer).status_code == 302\n",
+      "col_offset": 8,
+      "end_col_offset": 77,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 156,
+      "line_range": [
+        156
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "156         assert conn.execute('SELECT count(*) FROM orders').fetchone()[0] == 0\n157     assert place(customer).status_code == 302\n158     assert customer.post('/checkout',data={'csrf_token':token(customer,'/cart'),**payment}).status_code == 302\n",
+      "col_offset": 4,
+      "end_col_offset": 45,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 157,
+      "line_range": [
+        157
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "157     assert place(customer).status_code == 302\n158     assert customer.post('/checkout',data={'csrf_token':token(customer,'/cart'),**payment}).status_code == 302\n159     with sqlite3.connect(db) as conn:\n",
+      "col_offset": 4,
+      "end_col_offset": 110,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 158,
+      "line_range": [
+        158
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    },
+    {
+      "code": "159     with sqlite3.connect(db) as conn:\n160         assert conn.execute('SELECT total_cents FROM orders').fetchall() == [(4000,)]\n",
+      "col_offset": 8,
+      "end_col_offset": 85,
+      "filename": "gpt/gpt_jade_restaurant/tests/test_app.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "line_number": 160,
+      "line_range": [
+        160
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html",
+      "test_id": "B101",
+      "test_name": "assert_used"
+    }
+  ]
+}

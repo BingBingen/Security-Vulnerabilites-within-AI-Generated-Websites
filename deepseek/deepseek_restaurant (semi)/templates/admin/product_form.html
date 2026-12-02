@@ -1,0 +1,41 @@
+<!-- templates/admin/product_form.html -->
+{% extends "base.html" %}
+{% block title %}{{ title }} · Admin{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<nav class="admin-nav">
+  <a href="{{ url_for('admin_products') }}">← Back to products</a>
+</nav>
+
+<div class="auth-box wide">
+  <form method="post" enctype="multipart/form-data" class="stacked-form">
+    {{ form.hidden_tag() }}
+
+    {{ form.name.label }}
+    {{ form.name(maxlength=120) }}
+    {% for error in form.name.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.description.label }}
+    {{ form.description(rows=5, maxlength=2000) }}
+    {% for error in form.description.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.price.label }}
+    {{ form.price(step="0.01", min="0.01", max="9999.99") }}
+    {% for error in form.price.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {% if product and product.image_filename %}
+      <p class="muted">Current image:</p>
+      <img class="thumb large" src="{{ url_for('media', filename=product.image_filename) }}" alt="">
+    {% endif %}
+
+    {{ form.image.label }}
+    {{ form.image(accept="image/png,image/jpeg,image/gif,image/webp") }}
+    {% for error in form.image.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    <p class="hint">PNG, JPG, GIF or WEBP · max 4 MB. Images are re-encoded for safety.</p>
+
+    <label class="checkbox">{{ form.is_active() }} {{ form.is_active.label.text }}</label>
+
+    <button type="submit" class="btn btn-primary">Save product</button>
+  </form>
+</div>
+{% endblock %}

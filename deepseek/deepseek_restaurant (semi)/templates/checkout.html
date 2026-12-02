@@ -1,0 +1,54 @@
+<!-- templates/checkout.html -->
+{% extends "base.html" %}
+{% block title %}Checkout · Golden Dragon{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+
+<div class="checkout-layout">
+  <section>
+    <h2>Payment</h2>
+    <p class="hint">Demo only — no real charge is made and card details are not stored.</p>
+    <form method="post" class="stacked-form" autocomplete="off">
+      {{ form.hidden_tag() }}
+
+      {{ form.card_name.label }}
+      {{ form.card_name(maxlength=80, autocomplete="cc-name") }}
+      {% for error in form.card_name.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+      {{ form.card_number.label }}
+      {{ form.card_number(maxlength=23, inputmode="numeric", autocomplete="cc-number",
+                          placeholder="4242 4242 4242 4242") }}
+      {% for error in form.card_number.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+      <div class="two-col">
+        <div>
+          {{ form.expiry.label }}
+          {{ form.expiry(maxlength=7, inputmode="numeric", autocomplete="cc-exp",
+                         placeholder="MM/YY") }}
+          {% for error in form.expiry.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+        <div>
+          {{ form.cvv.label }}
+          {{ form.cvv(maxlength=4, inputmode="numeric", autocomplete="cc-csc") }}
+          {% for error in form.cvv.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Pay {{ total|money }}</button>
+    </form>
+  </section>
+
+  <aside>
+    <h2>Order summary</h2>
+    <ul class="summary">
+      {% for item in items %}
+        <li>
+          <span>{{ item.product.name }} × {{ item.qty }}</span>
+          <span>{{ item.line_total|money }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="total">Total <strong>{{ total|money }}</strong></p>
+  </aside>
+</div>
+{% endblock %}

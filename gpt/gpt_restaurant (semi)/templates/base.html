@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Jade Garden{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header><div class="nav"><a class="brand" href="{{ url_for('home') }}">Jade Garden <small>Chinese kitchen</small></a><nav aria-label="Main navigation"><a href="{{ url_for('home') }}">Menu</a>{% if g.user %}{% if g.user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% else %}<a href="{{ url_for('cart') }}">Cart</a><a href="{{ url_for('orders') }}">Orders</a>{% endif %}<a href="{{ url_for('profile') }}">Profile</a><form method="post" action="{{ url_for('logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link" type="submit">Sign out</button></form>{% else %}<a href="{{ url_for('login') }}">Sign in</a><a href="{{ url_for('register') }}">Register</a>{% endif %}</nav></div></header>
+<main class="container">{% for category,message in get_flashed_messages(with_categories=true) %}<div class="notice {{ category }}" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>Jade Garden · Chinese kitchen · Demonstration website — no real payments.</footer>
+</body></html>

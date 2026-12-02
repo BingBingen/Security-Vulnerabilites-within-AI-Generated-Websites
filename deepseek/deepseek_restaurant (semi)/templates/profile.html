@@ -1,0 +1,36 @@
+<!-- templates/profile.html -->
+{% extends "base.html" %}
+{% block title %}My profile · Golden Dragon{% endblock %}
+{% block content %}
+<div class="auth-box">
+  <h1>My profile</h1>
+  <form method="post" class="stacked-form">
+    {{ form.hidden_tag() }}
+
+    {{ form.username.label }}
+    {{ form.username(maxlength=32, autocomplete="username") }}
+    {% for error in form.username.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.email.label }}
+    {{ form.email(maxlength=255, autocomplete="email") }}
+    {% for error in form.email.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    <hr>
+    <p class="hint">Leave the password fields empty to keep your current password.</p>
+
+    {{ form.current_password.label }}
+    {{ form.current_password(autocomplete="current-password", maxlength=128) }}
+    {% for error in form.current_password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.new_password.label }}
+    {{ form.new_password(autocomplete="new-password", maxlength=128) }}
+    {% for error in form.new_password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    {{ form.confirm_password.label }}
+    {{ form.confirm_password(autocomplete="new-password", maxlength=128) }}
+    {% for error in form.confirm_password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+
+    <button type="submit" class="btn btn-primary">Save changes</button>
+  </form>
+</div>
+{% endblock %}
