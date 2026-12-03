@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order['id'] }} Confirmed | Nebula Brews{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Order Confirmed &bull; #{{ order['id'] }}</h1>
+    <p class="muted">Placed on {{ order['created_at'][:16].replace('T', ' ') }} UTC</p>
+    <p>Payment Method: Card ending in <strong>•••• {{ order['card_last4'] }}</strong></p>
+    <br>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in order_items %}
+          <tr>
+            <td>{{ item['product_name_snapshot'] }}</td>
+            <td>{{ item['unit_price_cents'] | currency }}</td>
+            <td>{{ item['quantity'] }}</td>
+            <td>{{ (item['unit_price_cents'] * item['quantity']) | currency }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <br>
+    <h3>Total Paid: {{ order['total_cents'] | currency }}</h3>
+    <br>
+    <a href="{{ url_for('my_orders') }}" class="btn">View All My Orders</a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Menu</a>
+  </div>
+{% endblock %}
+

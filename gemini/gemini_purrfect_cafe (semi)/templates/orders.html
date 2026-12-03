@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My Orders - The Purrfect Whisker Cafe{% endblock %}
+
+{% block content %}
+<h1>My Order History</h1>
+{% if orders %}
+    {% for entry in orders %}
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap;">
+            <strong>Order #{{ entry['order']['id'] }}</strong>
+            <span class="muted">{{ entry['order']['created_at'] }} UTC</span>
+        </div>
+        <p class="muted" style="margin:0.3rem 0;">Card ending in •••• {{ entry['order']['card_last4'] }} | Total: <strong>${{ "%.2f"|format(entry['order']['total_amount']) }}</strong></p>
+        <ul style="margin-bottom:0;">
+            {% for item in entry['items'] %}
+                <li>{{ item['quantity'] }}x {{ item['product_name'] }} (${{ "%.2f"|format(item['price_at_purchase']) }} each)</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card">
+        <p>You haven't placed any orders yet.</p>
+        <a href="{{ url_for('index') }}" class="btn">Browse Menu</a>
+    </div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Menu - The Purrfect Whisker Cafe{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="margin-top:0;">Welcome to The Purrfect Whisker Cafe</h1>
+    <p class="muted">Artisan coffee, cat-inspired pastries, and cozy vibes.</p>
+    <form method="GET" action="{{ url_for('index') }}" style="display:flex; gap:0.6rem;">
+        <input type="text" name="q" value="{{ search_query }}" placeholder="Search drinks or treats by name or description..." style="margin:0;">
+        <button type="submit" class="btn">Search</button>
+        {% if search_query %}
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+{% if products %}
+<div class="grid">
+    {% for product in products %}
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+            {% if product['image_filename'] %}
+                <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}" class="product-img">
+            {% else %}
+                <div class="placeholder-img">☕ {{ product['name'] }}</div>
+            {% endif %}
+            <h3 style="margin: 0.4rem 0;"><a href="{{ url_for('product_detail', product_id=product['id']) }}" style="color:var(--primary); text-decoration:none;">{{ product['name'] }}</a></h3>
+            <p class="muted">{{ product['description'] }}</p>
+        </div>
+        <div>
+            <p style="font-weight:700; font-size:1.15rem;">${{ "%.2f"|format(product['price']) }}</p>
+            <div style="display:flex; gap:0.5rem;">
+                <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="btn btn-secondary">Details & Reviews</a>
+                <form method="POST" action="{{ url_for('add_to_cart', product_id=product['id']) }}" style="margin:0;">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <div class="card"><p>No cafe items matched "{{ search_query }}".</p></div>
+{% endif %}
+{% endblock %}
+

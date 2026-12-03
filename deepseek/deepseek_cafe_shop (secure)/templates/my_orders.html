@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+{% if not orders %}<p class="muted">You haven't placed any orders yet.</p>{% endif %}
+{% for o in orders %}
+  <div class="product">
+    <p><strong>Order #{{ o.id }}</strong> · {{ o.created_at.strftime("%Y-%m-%d %H:%M") }}
+       · ${{ "%.2f"|format(o.total) }}</p>
+    <ul>
+      {% for it in o.items %}
+        <li>{{ it.product_name }} × {{ it.quantity }} — ${{ "%.2f"|format(it.unit_price * it.quantity) }}</li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('order_confirmation', oid=o.id) }}">View details</a></p>
+  </div>
+{% endfor %}
+{% endblock %}

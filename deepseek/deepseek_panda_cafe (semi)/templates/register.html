@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:480px;margin:auto">
+  <h2>Create your account</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label>Username {{ form.username() }}
+      {% for e in form.username.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>Email {{ form.email() }}
+      {% for e in form.email.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>Password {{ form.password() }}
+      {% for e in form.password.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>Confirm Password {{ form.confirm() }}
+      {% for e in form.confirm.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    {{ form.submit(class="btn") }}
+  </form>
+  <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a>.</p>
+</div>
+{% endblock %}

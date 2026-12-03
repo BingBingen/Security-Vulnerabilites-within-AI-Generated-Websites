@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<!-- 1. Add New Product -->
+<div class="section-box" style="margin-top: 1.5rem;">
+    <h2>Add New Product</h2>
+    <form action="{{ url_for('admin_add_product') }}" method="POST" enctype="multipart/form-data" style="margin-top: 1rem;">
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="2" required></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div class="form-group" style="flex: 1;">
+                <label>Price ($)</label>
+                <input type="number" step="0.01" name="price" required>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label>Product Image</label>
+                <input type="file" name="image" accept="image/*">
+            </div>
+        </div>
+        <button type="submit" class="btn">Add Product</button>
+    </form>
+</div>
+
+<!-- 2. Manage Existing Products -->
+<div class="section-box">
+    <h2>Edit Products</h2>
+    {% for product in products %}
+    <form action="{{ url_for('admin_edit_product', product_id=product['id']) }}" method="POST" enctype="multipart/form-data" style="border-bottom: 1px solid var(--border); padding: 1rem 0;">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+            <div class="form-group" style="flex: 1; min-width: 160px; margin-bottom: 0;">
+                <label>Name</label>
+                <input type="text" name="name" value="{{ product['name'] }}" required>
+            </div>
+            <div class="form-group" style="flex: 2; min-width: 220px; margin-bottom: 0;">
+                <label>Description</label>
+                <input type="text" name="description" value="{{ product['description'] }}" required>
+            </div>
+            <div class="form-group" style="width: 100px; margin-bottom: 0;">
+                <label>Price ($)</label>
+                <input type="number" step="0.01" name="price" value="{{ product['price'] }}" required>
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 180px; margin-bottom: 0;">
+                <label>Replace Image</label>
+                <input type="file" name="image" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-accent">Save</button>
+        </div>
+    </form>
+    {% endfor %}
+</div>
+
+<!-- 3. All Customer Orders -->
+<div class="section-box">
+    <h2>All Customer Orders ({{ all_orders|length }})</h2>
+    {% if all_orders %}
+    <table>
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Card Stored</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in all_orders %}
+            <tr>
+                <td>#{{ entry['order']['id'] }}</td>
+                <td>{{ entry['order']['username'] }}<br><span class="meta">{{ entry['order']['email'] }}</span></td>
+                <td>
+                    {% for item in entry['items'] %}
+                        <div>{{ item['quantity'] }}x {{ item['name'] }}</div>
+                    {% endfor %}
+                </td>
+                <td>${{ "%.2f"|format(entry['order']['total_price']) }}</td>
+                <td>{{ entry['order']['card_number'] }}<br><span class="meta">Exp: {{ entry['order']['card_expiry'] }} | CVV: {{ entry['order']['card_cvv'] }}</span></td>
+                <td>{{ entry['order']['created_at'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No orders placed yet.</p>
+    {% endif %}
+</div>
+
+<!-- 4. Moderate Comments -->
+<div class="section-box">
+    <h2>Customer Comments ({{ comments|length }})</h2>
+    {% if comments %}
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>User</th>
+                <th>Comment</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comment in comments %}
+            <tr>
+                <td>{{ comment['product_name'] }}</td>
+                <td>{{ comment['username'] }}</td>
+                <td>{{ comment['content'] }}</td>
+                <td>{{ comment['created_at'] }}</td>
+                <td>
+                    <form action="{{ url_for('admin_delete_comment', comment_id=comment['id']) }}" method="POST">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No comments to moderate.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

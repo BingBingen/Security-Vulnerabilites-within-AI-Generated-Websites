@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section-box" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 280px;">
+        {% if product['image'] %}
+            <img src="{{ url_for('static', filename='uploads/' + product['image']) }}" alt="{{ product['name'] }}" style="width: 100%; border-radius: 8px;">
+        {% else %}
+            <div class="placeholder-img" style="height: 280px;">{{ product['name'] }}</div>
+        {% endif %}
+    </div>
+    <div style="flex: 1.5; min-width: 280px;">
+        <h1>{{ product['name'] }}</h1>
+        <p class="price" style="font-size: 1.5rem;">${{ "%.2f"|format(product['price']) }}</p>
+        <p style="margin: 1rem 0 1.5rem;">{{ product['description'] }}</p>
+
+        <form action="{{ url_for('add_to_cart', product_id=product['id']) }}" method="POST" style="display: flex; gap: 0.75rem; align-items: center;">
+            <label for="quantity"><strong>Qty:</strong></label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" max="50" style="width: 70px; padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px;">
+            <button type="submit" class="btn">Add to Cart</button>
+        </form>
+    </div>
+</div>
+
+<div class="section-box">
+    <h2>Customer Comments ({{ comments|length }})</h2>
+
+    {% if session.get('user_id') %}
+        <form method="POST" style="margin: 1rem 0 2rem;">
+            <div class="form-group">
+                <label for="content">Leave a review or comment:</label>
+                <textarea id="content" name="content" rows="3" required placeholder="Share your thoughts on this item..."></textarea>
+            </div>
+            <button type="submit" class="btn">Post Comment</button>
+        </form>
+    {% else %}
+        <p style="margin: 1rem 0 1.5rem;"><a href="{{ url_for('login') }}">Log in</a> to leave a comment.</p>
+    {% endif %}
+
+    {% if comments %}
+        {% for comment in comments %}
+        <div class="comment-item">
+            <strong>{{ comment['username'] }}</strong>
+            <span class="meta"> • {{ comment['created_at'] }}</span>
+            <p style="margin-top: 0.3rem;">{{ comment['content'] }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="meta">No comments yet. Be the first to review!</p>
+    {% endif %}
+</div>
+{% endblock %}
+

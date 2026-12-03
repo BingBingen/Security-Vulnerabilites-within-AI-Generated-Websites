@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed - The Purrfect Whisker Cafe{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:650px; margin:2rem auto;">
+    <h1 style="margin-top:0; color:#1b5e2e;">Thank You! Order #{{ order['id'] }} Confirmed</h1>
+    <p>We are preparing your treats now. Paid with card ending in <strong>•••• {{ order['card_last4'] }}</strong> (Exp: {{ order['card_expiry'] }}).</p>
+    <p class="muted">Order Date: {{ order['created_at'] }} UTC</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item['product_name'] }}</td>
+                <td>{{ item['quantity'] }}</td>
+                <td>${{ "%.2f"|format(item['price_at_purchase'] * item['quantity']) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="text-align:right;">Total Paid: ${{ "%.2f"|format(order['total_amount']) }}</h3>
+    <div style="margin-top:1.5rem;">
+        <a href="{{ url_for('order_history') }}" class="btn">View All My Orders</a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Menu</a>
+    </div>
+</div>
+{% endblock %}
+

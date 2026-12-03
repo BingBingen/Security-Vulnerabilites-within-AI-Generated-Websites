@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Admin Command Deck | Nebula Brews{% endblock %}
+
+{% block content %}
+  <h1>Admin Command Deck</h1>
+  <p class="muted">Manage menu items, upload sanitized images, monitor orders, and moderate comments.</p>
+  <br>
+
+  <!-- 1. ADD NEW PRODUCT -->
+  <div class="card">
+    <h2>Add New Menu Product</h2>
+    <br>
+    <form method="POST" action="{{ url_for('admin_add_product') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="new_name">Product Name</label>
+        <input type="text" id="new_name" name="name" required maxlength="100">
+      </div>
+
+      <div class="form-group">
+        <label for="new_desc">Description</label>
+        <textarea id="new_desc" name="description" rows="2" required maxlength="1000"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="new_price">Price (USD)</label>
+        <input type="number" id="new_price" name="price" step="0.01" min="0" required placeholder="5.95">
+      </div>
+
+      <div class="form-group">
+        <label for="new_image">Product Image (PNG, JPG, WEBP - EXIF metadata automatically stripped)</label>
+        <input type="file" id="new_image" name="image" accept=".png,.jpg,.jpeg,.webp">
+      </div>
+
+      <button type="submit" class="btn">Add Product</button>
+    </form>
+  </div>
+
+  <!-- 2. EDIT EXISTING PRODUCTS -->
+  <div class="card">
+    <h2>Edit Existing Products</h2>
+    <br>
+    {% for product in products %}
+      <div class="card">
+        <form method="POST" action="{{ url_for('admin_edit_product', product_id=product['id']) }}" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="form-group">
+            <label>Name (ID #{{ product['id'] }})</label>
+            <input type="text" name="name" value="{{ product['name'] }}" required maxlength="100">
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="2" required maxlength="1000">{{ product['description'] }}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Price (USD)</label>
+            <input type="number" name="price" step="0.01" min="0" value="{{ '%.2f' % (product['price_cents'] / 100) }}" required>
+          </div>
+
+          <div class="form-group">
+            <label>Replace Image (Optional)</label>
+            <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp">
+          </div>
+
+          <button type="submit" class="btn">Save Changes</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- 3. ALL CUSTOMER ORDERS -->
+  <div class="card">
+    <h2>All Customer Orders ({{ all_orders | length }})</h2>
+    <br>
+    {% if all_orders %}
+      {% for entry in all_orders %}
+        <div class="card">
+          <strong>Order #{{ entry['order']['id'] }}</strong> &mdash;
+          Customer: <strong>{{ entry['order']['username'] }}</strong> ({{ entry['order']['email'] }}) &mdash;
+          Total: <strong>{{ entry['order']['total_cents'] | currency }}</strong> &mdash;
+          Card: •••• {{ entry['order']['card_last4'] }}
+          <p class="muted">{{ entry['order']['created_at'][:16].replace('T', ' ') }} UTC</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Unit Price</th>
+                <th>Qty</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in entry['items'] %}
+                <tr>
+                  <td>{{ item['product_name_snapshot'] }}</td>
+                  <td>{{ item['unit_price_cents'] | currency }}</td>
+                  <td>{{ item['quantity'] }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No orders placed yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- 4. MODERATE COMMENTS -->
+  <div class="card">
+    <h2>Comment Moderation</h2>
+    <br>
+    {% if comments %}
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>User</th>
+            <th>Comment</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for comment in comments %}
+            <tr>
+              <td><a href="{{ url_for('product_detail', product_id=comment['product_id']) }}">{{ comment['product_name'] }}</a></td>
+              <td>{{ comment['username'] }}</td>
+              <td>{{ comment['content'] }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('admin_delete_comment', comment_id=comment['id']) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button type="submit" class="btn btn-danger">Remove</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No customer comments to moderate.</p>
+    {% endif %}
+  </div>
+{% endblock %}
+

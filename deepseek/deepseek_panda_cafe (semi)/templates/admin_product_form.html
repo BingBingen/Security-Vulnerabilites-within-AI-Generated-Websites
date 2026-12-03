@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:520px">
+  <h2>{{ 'Edit' if product else 'New' }} Product</h2>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <label>Name {{ form.name() }}
+      {% for e in form.name.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>Description {{ form.description(rows="4") }}
+      {% for e in form.description.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>Price {{ form.price() }}
+      {% for e in form.price.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>Image {{ form.image() }}
+      {% for e in form.image.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    {{ form.submit(class="btn") }}
+    <a class="btn secondary" href="{{ url_for('admin') }}">Cancel</a>
+  </form>
+  {% if product and product.image_filename %}
+    <p>Current image:</p>
+    <img class="thumb" src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}">
+  {% endif %}
+</div>
+{% endblock %}

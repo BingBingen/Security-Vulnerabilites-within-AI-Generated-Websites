@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order Confirmation</h1>
+<div class="flash success">Payment successful!</div>
+<p><strong>Order #{{ order.id }}</strong> — {{ order.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+<table>
+    <tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr>
+    {% for item in order.items %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ "%.2f"|format(item.price) }}</td>
+        <td>${{ "%.2f"|format(item.price * item.quantity) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p style="text-align:right;"><strong>Total: ${{ "%.2f"|format(order.total) }}</strong></p>
+<a class="btn" href="{{ url_for('orders') }}">View my orders</a>
+<a class="btn secondary" href="{{ url_for('index') }}">Continue shopping</a>
+{% endblock %}

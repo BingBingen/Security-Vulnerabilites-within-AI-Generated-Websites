@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Your Shopping Cart</h1>
+
+{% if items %}
+    <table style="margin-top: 1.5rem;">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item['product']['name'] }}</td>
+                <td>${{ "%.2f"|format(item['product']['price']) }}</td>
+                <td>
+                    <form method="POST" style="display: flex; gap: 0.4rem;">
+                        <input type="hidden" name="action" value="update">
+                        <input type="hidden" name="product_id" value="{{ item['product']['id'] }}">
+                        <input type="number" name="quantity" value="{{ item['quantity'] }}" min="1" style="width: 65px; padding: 0.3rem;">
+                        <button type="submit" class="btn btn-sm">Update</button>
+                    </form>
+                </td>
+                <td>${{ "%.2f"|format(item['subtotal']) }}</td>
+                <td>
+                    <form method="POST">
+                        <input type="hidden" name="action" value="remove">
+                        <input type="hidden" name="product_id" value="{{ item['product']['id'] }}">
+                        <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="text-align: right;">
+        <h2>Total: ${{ "%.2f"|format(total) }}</h2>
+        <a href="{{ url_for('checkout') }}" class="btn btn-accent" style="margin-top: 1rem;">Proceed to Checkout</a>
+    </div>
+{% else %}
+    <p style="margin-top: 1rem;">Your cart is currently empty. <a href="{{ url_for('index') }}">Browse the menu</a>.</p>
+{% endif %}
+{% endblock %}
+

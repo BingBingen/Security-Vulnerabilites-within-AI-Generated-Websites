@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<ul>
+    <li><a href="{{ url_for('admin_orders') }}">Orders ({{ order_count }})</a></li>
+    <li><a href="{{ url_for('admin_products') }}">Products ({{ product_count }})</a></li>
+    <li><a href="{{ url_for('admin_comments') }}">Comments ({{ comment_count }})</a></li>
+    <li>Users: {{ user_count }}</li>
+</ul>
+{% endblock %}

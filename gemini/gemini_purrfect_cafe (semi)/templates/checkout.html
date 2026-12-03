@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Checkout - The Purrfect Whisker Cafe{% endblock %}
+
+{% block content %}
+<div class="grid" style="grid-template-columns: 1.2fr 1fr;">
+    <div class="card">
+        <h1 style="margin-top:0;">Payment Details</h1>
+        <p class="muted">Complete your order for pickup at The Purrfect Whisker Cafe.</p>
+        <form method="POST" action="{{ url_for('checkout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="card_number">Card Number</label>
+            <input type="text" id="card_number" name="card_number" placeholder="4532 0151 1283 0366" required maxlength="23">
+
+            <div style="display:flex; gap:1rem;">
+                <div style="flex:1;">
+                    <label for="expiry_date">Expiry Date (MM/YY)</label>
+                    <input type="text" id="expiry_date" name="expiry_date" placeholder="09/28" required maxlength="5">
+                </div>
+                <div style="flex:1;">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="123" required maxlength="4">
+                </div>
+            </div>
+
+            <button type="submit" class="btn" style="width:100%; margin-top:0.5rem;">Pay ${{ "%.2f"|format(total) }} & Place Order</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top:0;">Order Summary</h2>
+        {% for item in items %}
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem;">
+                <span>{{ item['quantity'] }}x {{ item['product']['name'] }}</span>
+                <span>${{ "%.2f"|format(item['subtotal']) }}</span>
+            </div>
+        {% endfor %}
+        <hr style="border:0; border-top:1px solid var(--border); margin:1rem 0;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.15rem;">
+            <span>Total</span>
+            <span>${{ "%.2f"|format(total) }}</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

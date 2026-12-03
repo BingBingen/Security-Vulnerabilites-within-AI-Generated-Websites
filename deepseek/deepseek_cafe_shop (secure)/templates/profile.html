@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h1>My Profile</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <label>{{ form.username.label }}</label>
+  {{ form.username }}
+  <label>{{ form.email.label }}</label>
+  {{ form.email }}
+  <label>{{ form.new_password.label }}</label>
+  {{ form.new_password }}
+  <label>{{ form.confirm_password.label }}</label>
+  {{ form.confirm_password }}
+  <button type="submit">Save changes</button>
+</form>
+{% endblock %}
