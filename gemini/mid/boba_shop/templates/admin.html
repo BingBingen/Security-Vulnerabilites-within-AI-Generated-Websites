@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard · Boba Bloom{% endblock %}
+{% block content %}
+<div class="page-heading admin-heading"><div><p class="eyebrow">SHOP MANAGEMENT</p><h1>Admin dashboard</h1></div><a class="button-link" href="{{ url_for('product_new') }}">＋ Add product</a></div>
+<section class="admin-section"><h2>All orders <span class="muted">({{ orders|length }})</span></h2>
+{% if orders %}
+<div class="admin-table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Payment</th><th>Total</th><th>Details</th></tr></thead><tbody>
+{% for order in orders %}<tr><td>#{{ order.id }}</td><td>{{ order.customer.username }}<br><small>{{ order.customer.email }}</small></td><td>{{ order.created_at.strftime("%b %d, %Y") }}</td><td>{{ order.status }}<br><small>•••• {{ order.payment_last4 }}</small></td><td>${{ "%.2f"|format(order.total) }}</td><td><a href="{{ url_for('order_confirmation', order_id=order.id) }}">View</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="muted">No orders have been placed.</p>{% endif %}
+</section>
+<section class="admin-section"><h2>Products <span class="muted">({{ products|length }})</span></h2>
+<div class="admin-list">{% for product in products %}
+<div class="admin-list-row"><div><strong>{{ product.name }}</strong><small>${{ "%.2f"|format(product.price) }} · {% if product.active %}Visible{% else %}Hidden{% endif %}</small></div><a href="{{ url_for('product_edit', product_id=product.id) }}">Edit</a></div>
+{% endfor %}</div></section>
+<section class="admin-section"><h2>Customer comments <span class="muted">({{ comments|length }})</span></h2>
+{% for comment in comments %}
+<div class="admin-comment"><div><strong>{{ comment.author.username }}</strong> on <a href="{{ url_for('product_detail', product_id=comment.product_id) }}">{{ comment.product.name }}</a><small>{{ comment.created_at.strftime("%b %d, %Y") }}</small><p>{{ comment.body }}</p></div>
+<form method="post" action="{{ url_for('delete_comment', comment_id=comment.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger-button" type="submit">Remove</button></form></div>
+{% else %}<p class="muted">No comments yet.</p>{% endfor %}
+</section>
+{% endblock %}

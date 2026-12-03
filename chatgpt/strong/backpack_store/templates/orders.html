@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}My orders{% endblock %}
+{% block content %}<p class="eyebrow">YOUR PURCHASES</p><h1>Order history</h1>
+{% if orders %}<div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th><th></th></tr></thead><tbody>{% for o in orders %}<tr><td>#{{ o.id }}</td><td>{{ o.created_at }}</td><td>{{ o.status }}</td><td>{{ o.total|money }}</td><td><a href="{{ url_for('order_confirmation', order_id=o.id) }}">Details</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty"><h2>No orders yet</h2><p>Your backpack adventures will show up here.</p><a class="button-link" href="{{ url_for('index') }}">Shop now</a></div>{% endif %}{% endblock %}

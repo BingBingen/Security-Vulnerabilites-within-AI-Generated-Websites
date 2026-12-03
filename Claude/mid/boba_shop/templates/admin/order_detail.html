@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Order #{{ order['id'] }}{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<section class="card">
+  <h1>Order #{{ order['id'] }} — {{ order['username'] }}</h1>
+  {% include "_order_summary.html" %}
+  <form method="post" action="{{ url_for('admin_order_status', oid=order['id']) }}" class="row">
+    {{ csrf() }}
+    <label>Status
+      <select name="status">
+        {% for s in order_statuses %}<option value="{{ s }}" {% if s == order['status'] %}selected{% endif %}>{{ s | capitalize }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Update status</button>
+  </form>
+  <p><a href="{{ url_for('admin_orders') }}">← All orders</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>✅ Thank you! Order #{{ order['id'] }} is confirmed</h1>
+  <p>Your payment was accepted. We're getting your drinks ready.</p>
+  {% include "_order_summary.html" %}
+  <p><a class="button" href="{{ url_for('orders') }}">View all my orders</a></p>
+</section>
+{% endblock %}

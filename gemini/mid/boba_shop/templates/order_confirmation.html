@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} · Boba Bloom{% endblock %}
+{% block content %}
+<div class="confirmation">
+  <div class="success-icon">✓</div><p class="eyebrow">THANK YOU FOR YOUR ORDER</p><h1>Your boba is on its way!</h1>
+  <p>Order #{{ order.id }} has been recorded. This is a simulated payment confirmation, not a real charge.</p>
+</div>
+<section class="order-box"><div class="order-meta"><span>Order #{{ order.id }}</span><span>{{ order.created_at.strftime("%b %d, %Y at %I:%M %p") }}</span></div>
+  {% for item in order.items %}<div class="summary-line"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>${{ "%.2f"|format(item.line_total) }}</strong></div>{% endfor %}
+  <div class="summary-line"><span>Payment</span><span>{{ order.status }} · card ending {{ order.payment_last4 }}</span></div>
+  <div class="summary-total"><span>Total</span><strong>${{ "%.2f"|format(order.total) }}</strong></div>
+  <a href="{{ url_for('order_history') }}">View your order history</a>
+</section>
+{% endblock %}

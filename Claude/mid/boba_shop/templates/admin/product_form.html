@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ 'Edit' if product else 'Add' }} product{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<section class="card narrow">
+  <h1>{{ 'Edit' if product else 'Add' }} product</h1>
+  <form method="post" enctype="multipart/form-data">
+    {{ csrf() }}
+    <label>Name <input name="name" value="{{ form['name'] }}" required maxlength="80"></label>
+    <label>Description <textarea name="description" rows="4" required maxlength="500">{{ form['description'] }}</textarea></label>
+    <label>Price (USD) <input name="price" value="{{ form['price'] }}" required inputmode="decimal" placeholder="5.50"></label>
+    <label>Image (PNG, JPEG, GIF or WebP, max 3 MB)
+      <input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+    {% if product and product['image'] %}
+      <img class="thumb" src="{{ url_for('static', filename='uploads/' ~ product['image']) }}" alt="Current image">
+    {% endif %}
+    <label class="check"><input type="checkbox" name="active" {% if form['active'] %}checked{% endif %}> Visible on the menu</label>
+    <button type="submit">Save product</button>
+  </form>
+</section>
+{% endblock %}

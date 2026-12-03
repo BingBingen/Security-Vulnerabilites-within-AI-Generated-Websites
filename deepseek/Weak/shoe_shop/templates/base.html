@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shoe Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('index') }}">👟 Shoe Shop</a>
+  <form class="search" action="{{ url_for('index') }}" method="get">
+    <input type="text" name="q" placeholder="Search products…" value="{{ request.args.get('q','') }}">
+    <button type="submit">Search</button>
+  </form>
+  <div class="nav-links">
+    <a href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+    {% if user %}
+      <a href="{{ url_for('orders') }}">My Orders</a>
+      <a href="{{ url_for('profile') }}">{{ user['username'] }}</a>
+      {% if user['is_admin'] %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="flash flash-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

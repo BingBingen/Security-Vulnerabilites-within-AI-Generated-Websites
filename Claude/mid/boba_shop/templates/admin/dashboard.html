@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<h1>Admin dashboard</h1>
+<div class="grid stats">
+  <div class="card"><h2>{{ stats['orders'] }}</h2><p>Orders</p></div>
+  <div class="card"><h2>{{ stats['revenue'] | money }}</h2><p>Revenue (excl. cancelled)</p></div>
+  <div class="card"><h2>{{ stats['products'] }}</h2><p>Products</p></div>
+  <div class="card"><h2>{{ stats['customers'] }}</h2><p>Customers</p></div>
+  <div class="card"><h2>{{ stats['comments'] }}</h2><p>Comments</p></div>
+</div>
+{% endblock %}

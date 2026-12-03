@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My Orders - TrailPack Outfitters{% endblock %}
+
+{% block content %}
+<h1>My Order History</h1>
+
+{% if orders %}
+    {% for entry in orders %}
+        <div class="card">
+            <h3>Order #{{ entry['order']['id'] }} &mdash; {{ entry['order']['created_at'] }}</h3>
+            <p>Paid with card ending in <strong>**** {{ entry['order']['card_last4'] }}</strong> | Total: <strong>${{ "%.2f"|format(entry['order']['total_amount']) }}</strong></p>
+            <ul>
+                {% for item in entry['items'] %}
+                    <li>{{ item['quantity'] }}x {{ item['product_name'] }} (${{ "%.2f"|format(item['unit_price']) }} each)</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You have not placed any orders yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Orders</h1>
+{% if orders %}
+<table class="table">
+  <thead>
+    <tr><th>Order #</th><th>Date</th><th>Card</th><th>Total</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>#{{ o.id }}</td>
+      <td>{{ o.created_at }}</td>
+      <td>**** {{ o.card_last4 }}</td>
+      <td>${{ '%.2f'|format(o.total) }}</td>
+      <td><a href="{{ url_for('confirmation', oid=o.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You haven't placed any orders yet.</p>
+{% endif %}
+{% endblock %}

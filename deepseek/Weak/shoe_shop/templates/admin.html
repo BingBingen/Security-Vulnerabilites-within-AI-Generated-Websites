@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<h2>Add Product</h2>
+<form method="post" action="{{ url_for('admin_add_product') }}" enctype="multipart/form-data" class="form">
+  <label>Name <input type="text" name="name" required></label>
+  <label>Description <textarea name="description" required></textarea></label>
+  <label>Price <input type="number" step="0.01" name="price" required></label>
+  <label>Image <input type="file" name="image" accept="image/*"></label>
+  <button type="submit">Add Product</button>
+</form>
+
+<h2>Products</h2>
+<table class="table">
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Edit</th><th>Delete</th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p['id'] }}</td>
+    <td>{{ p['name'] }}</td>
+    <td>${{ '%.2f'|format(p['price']) }}</td>
+    <td>
+      <details>
+        <summary>Edit</summary>
+        <form method="post" action="{{ url_for('admin_edit_product', pid=p['id']) }}" enctype="multipart/form-data" class="form small">
+          <label>Name <input type="text" name="name" value="{{ p['name'] }}" required></label>
+          <label>Description <textarea name="description" required>{{ p['description'] }}</textarea></label>
+          <label>Price <input type="number" step="0.01" name="price" value="{{ p['price'] }}" required></label>
+          <label>Replace Image <input type="file" name="image" accept="image/*"></label>
+          <button type="submit">Save</button>
+        </form>
+      </details>
+    </td>
+    <td>
+      <form method="post" action="{{ url_for('admin_delete_product', pid=p['id']) }}" onsubmit="return confirm('Delete this product?');">
+        <button class="danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>All Orders</h2>
+{% for entry in order_list %}
+  <div class="order-card">
+    <h3>Order #{{ entry.order['id'] }} — {{ entry.order['username'] }} — {{ entry.order['created_at'][:19].replace('T',' ') }}</h3>
+    <p>Total: ${{ '%.2f'|format(entry.order['total']) }} | Card ends ****{{ entry.order['card_last4'] }} | Exp: {{ entry.order['card_expiry'] }}</p>
+    <ul>
+      {% for it in entry['items'] %}
+      <li>{{ it['product_name'] }} × {{ it['quantity'] }} — ${{ '%.2f'|format(it['price']) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  <p>No orders yet.</p>
+{% endfor %}
+
+<h2>Comments</h2>
+<table class="table">
+  <tr><th>Product</th><th>User</th><th>Comment</th><th>Action</

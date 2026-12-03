@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile - TrailPack Outfitters{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h1>Edit Your Profile</h1>
+    <form action="{{ url_for('profile') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ current_user['username'] }}" pattern="[A-Za-z0-9_]{3,30}" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" value="{{ current_user['email'] }}" maxlength="120" required>
+        </div>
+        <div class="form-group">
+            <label for="new_password">New Password (leave blank to keep current password)</label>
+            <input type="password" id="new_password" name="new_password" minlength="8" maxlength="128">
+        </div>
+        <hr>
+        <div class="form-group">
+            <label for="current_password">Current Password (required to save changes)</label>
+            <input type="password" id="current_password" name="current_password" required>
+        </div>
+        <button type="submit" class="btn">Save Profile</button>
+    </form>
+</div>
+{% endblock %}

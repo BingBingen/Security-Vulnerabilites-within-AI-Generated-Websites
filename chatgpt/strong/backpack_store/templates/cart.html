@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Your cart{% endblock %}
+{% block content %}<p class="eyebrow">READY FOR THE ROAD</p><h1>Your cart</h1>
+{% if items %}<form method="post" action="{{ url_for('update_cart') }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.product.name }}</td><td>{{ item.product.price|money }}</td><td><input class="qty" type="number" min="1" max="99" name="{{ item.product.id }}" value="{{ item.quantity }}"></td><td>{{ item.subtotal|money }}</td><td><button class="text-button" formaction="{{ url_for('remove_from_cart', product_id=item.product.id) }}" formmethod="post" name="_csrf_token" value="{{ csrf_token() }}">Remove</button></td></tr>{% endfor %}
+</tbody></table></div><button class="secondary-button">Update cart</button></form>
+<div class="cart-total"><span>Total</span><strong>{{ total|money }}</strong></div><div class="actions"><a class="button-link secondary" href="{{ url_for('index') }}">Continue shopping</a><a class="button-link" href="{{ url_for('checkout') }}">Proceed to checkout</a></div>
+{% else %}<div class="empty"><h2>Your cart is waiting for an adventure.</h2><p>Add a backpack to get started.</p><a class="button-link" href="{{ url_for('index') }}">Browse backpacks</a></div>{% endif %}{% endblock %}

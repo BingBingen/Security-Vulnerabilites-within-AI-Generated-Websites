@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="checkout-grid">
+  <div>
+    <h2>Order Summary</h2>
+    <table class="table">
+      {% for it in items %}
+      <tr>
+        <td>{{ it.product['name'] }} × {{ it.qty }}</td>
+        <td>${{ '%.2f'|format(it.subtotal) }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="total-row"><td>Total</td><td>${{ '%.2f'|format(total) }}</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>Payment</h2>
+    <form method="post" class="form">
+      <label>Card Number <input type="text" name="card_number" placeholder="4242 4242 4242 4242" required></label>
+      <label>Expiry (MM/YY) <input type="text" name="expiry" placeholder="12/28" required></label>
+      <label>CVV <input type="text" name="cvv" placeholder="123" required></label>
+      <button type="submit">Pay ${{ '%.2f'|format(total) }}</button>
+    </form>
+    <p class="note">This is a demo shop. No real payment is processed.</p>
+  </div>
+</div>
+{% endblock %}

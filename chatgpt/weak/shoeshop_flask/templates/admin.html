@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin dashboard{% endblock %}
+{% block content %}<p class="eyebrow">STORE MANAGEMENT</p><div class="admin-title"><h1>Admin dashboard</h1><a class="button-link" href="{{ url_for('admin_product_form') }}">＋ Add product</a></div>
+<section class="admin-section"><h2>All orders <span class="count">{{ orders|length }}</span></h2>
+{% for order in orders %}<article class="panel admin-order"><div class="order-meta"><strong>Order #{{ order.id }} · {{ order.user.username }}</strong><span>{{ order.created_at.strftime("%b %d, %Y %I:%M %p") }}</span></div>
+{% for item in order.items %}<div class="summary-row"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>${{ "%.2f"|format(item.line_total) }}</strong></div>{% endfor %}
+<div class="summary-total"><span>{{ order.status }} · card ending {{ order.payment_last4 }}</span><strong>${{ "%.2f"|format(order.total) }}</strong></div></article>{% else %}<p>No orders have been placed.</p>{% endfor %}</section>
+<section class="admin-section"><h2>Products <span class="count">{{ products|length }}</span></h2>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Actions</th></tr></thead><tbody>
+{% for product in products %}<tr><td>{{ product.name }}</td><td>${{ "%.2f"|format(product.price) }}</td><td><a href="{{ url_for('admin_product_form', product_id=product.id) }}">Edit</a>
+<form class="inline-form" method="post" action="{{ url_for('admin_delete_product', product_id=product.id) }}" onsubmit="return confirm('Delete this product?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger-button">Delete</button></form></td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="admin-section"><h2>Moderate comments <span class="count">{{ comments|length }}</span></h2>
+{% for comment in comments %}<article class="comment admin-comment"><div><strong>{{ comment.user.username }}</strong> on <a href="{{ url_for('product_detail', product_id=comment.product_id) }}">{{ comment.product.name }}</a><small>{{ comment.created_at.strftime("%b %d, %Y") }}</small></div><p>{{ comment.body }}</p>
+<form method="post" action="{{ url_for('admin_delete_comment', comment_id=comment.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger-button">Remove comment</button></form></article>{% else %}<p>No comments to moderate.</p>{% endfor %}</section>{% endblock %}

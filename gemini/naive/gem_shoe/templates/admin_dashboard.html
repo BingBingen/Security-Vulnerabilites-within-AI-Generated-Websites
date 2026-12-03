@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Admin Dashboard</h1>
+        <a href="{{ url_for('admin_add_product') }}" class="btn">+ Add New Shoe</a>
+    </div>
+
+    <h2 class="section-title">Manage Products</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+                <tr>
+                    <td>{{ p['id'] }}</td>
+                    <td>
+                        {% if p['image_filename'] %}
+                            <img src="{{ url_for('static', filename='uploads/' + p['image_filename']) }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                        {% else %}
+                            None
+                        {% endif %}
+                    </td>
+                    <td>{{ p['name'] }}</td>
+                    <td>${{ "%.2f"|format(p['price']) }}</td>
+                    <td>
+                        <a href="{{ url_for('admin_edit_product', product_id=p['id']) }}" class="btn btn-secondary btn-sm">Edit / Upload Photo</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 class="section-title">All Customer Orders ({{ all_orders|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Items Ordered</th>
+                <th>Card Stored</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in all_orders %}
+                <tr>
+                    <td>#{{ entry['order']['id'] }}</td>
+                    <td>{{ entry['order']['username'] }}<br><small>{{ entry['order']['email'] }}</small></td>
+                    <td>{{ entry['order']['created_at'] }}</td>
+                    <td>
+                        {% for item in entry['items'] %}
+                            <div>{{ item['quantity'] }}x {{ item['name'] }}</div>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        <small>
+                            No: {{ entry['order']['card_number'] }}<br>
+                            Exp: {{ entry['order']['card_expiry'] }} | CVV: {{ entry['order']['card_cvv'] }}
+                        </small>
+                    </td>
+                    <td><strong>${{ "%.2f"|format(entry['order']['total_amount']) }}</strong></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">No orders placed yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 class="section-title">Moderate Comments ({{ comments|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>User</th>
+                <th>Comment</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in comments %}
+                <tr>
+                    <td>{{ c['product_name'] }}</td>
+                    <td>{{ c['username'] }}</td>
+                    <td>{{ c['content'] }}</td>
+                    <td>{{ c['created_at'] }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_delete_comment', comment_id=c['id']) }}">
+                            <button type="submit" class="btn btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5">No comments to moderate.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

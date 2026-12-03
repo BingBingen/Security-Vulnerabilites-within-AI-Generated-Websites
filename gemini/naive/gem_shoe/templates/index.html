@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+    <form method="GET" action="{{ url_for('index') }}" class="search-bar">
+        <input type="text" name="q" placeholder="Search shoes by name or description..." value="{{ search_query }}">
+        <button type="submit" class="btn btn-secondary">Search</button>
+        {% if search_query %}
+            <a href="{{ url_for('index') }}" class="btn">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if products %}
+        <div class="grid">
+            {% for product in products %}
+                <div class="card">
+                    {% if product['image_filename'] %}
+                        <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}" class="card-img">
+                    {% else %}
+                        <div class="card-img">No Image Uploaded</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="card-title">{{ product['name'] }}</div>
+                        <p class="card-desc">{{ product['description'] }}</p>
+                        <div class="price">${{ "%.2f"|format(product['price']) }}</div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="btn btn-secondary" style="flex: 1;">Details & Reviews</a>
+                            <form method="POST" action="{{ url_for('add_to_cart', product_id=product['id']) }}">
+                                <button type="submit" class="btn">+ Cart</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No shoes found matching your search.</p>
+    {% endif %}
+{% endblock %}

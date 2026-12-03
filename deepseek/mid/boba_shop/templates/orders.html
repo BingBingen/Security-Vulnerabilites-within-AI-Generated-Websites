@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{% if admin_view %}All Orders{% else %}My Orders{% endif %}</h1>
+{% if orders %}
+<table class="table">
+  <tr><th>#</th><th>Date</th>{% if admin_view %}<th>Customer</th>{% endif %}<th>Total</th><th>Status</th><th></th></tr>
+  {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      {% if admin_view %}<td>{{ o.customer.username }}</td>{% endif %}
+      <td>${{ '%.2f' % o.total }}</td>
+      <td>{{ o.status }}</td>
+      <td><a href="{{ url_for('order_detail', oid=o.id) }}">View</a></td>
+    </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No orders yet.</p>
+{% endif %}
+{% endblock %}

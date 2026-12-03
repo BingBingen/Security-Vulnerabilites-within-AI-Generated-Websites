@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="product-detail">
+  {% if product.image_filename %}
+    <img src="{{ url_for('uploaded_file', filename=product.image_filename) }}" alt="{{ product.name }}">
+  {% else %}
+    <div class="placeholder large">🎒</div>
+  {% endif %}
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p class="price">${{ '%.2f'|format(product.price) }}</p>
+    {% if session.user_id %}
+    <form action="{{ url_for('add_to_cart', pid=product.id) }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">Add to cart</button>
+    </form>
+    {% else %}
+      <p><a href="{{ url_for('login', next=request.path) }}">Log in</a> to add to cart or comment.</p>
+    {% endif %}
+  </div>
+</article>
+
+<section class="comments">
+  <h2>Comments</h2>
+  {% if session.user_id %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <textarea name="body" required maxlength="2000" rows="3" placeholder="Leave a comment…"></textarea>
+    <button type="submit">Post comment</button>
+  </form>
+  {% endif %}
+  {% for c in comments %}
+  <div class="comment">
+    <strong>{{ c.username }}</strong> <span class="muted">{{ c.created_at }}</span>
+    <p>{{ c.body }}</p>
+  </div>
+  {% else %}
+  <p>No comments yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

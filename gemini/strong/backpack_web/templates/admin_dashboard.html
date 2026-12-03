@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - TrailPack Outfitters{% endblock %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<div class="form-box">
+    <h2>Add New Product</h2>
+    <form action="{{ url_for('admin_add_product') }}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" minlength="2" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" minlength="5" maxlength="1000" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" max="10000" required>
+        </div>
+        <div class="form-group">
+            <label for="image">Product Image (JPEG, PNG, WEBP &mdash; EXIF automatically stripped)</label>
+            <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <button type="submit" class="btn">Add Backpack</button>
+    </form>
+</div>
+
+<h2>Manage Products</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in products %}
+            <tr>
+                <td>{{ p['id'] }}</td>
+                <td>{{ p['name'] }}</td>
+                <td>${{ "%.2f"|format(p['price']) }}</td>
+                <td>{{ p['image_filename'] or 'None' }}</td>
+                <td>
+                    <a href="{{ url_for('admin_edit_product', product_id=p['id']) }}" class="btn">Edit</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>All Customer Orders</h2>
+{% if orders %}
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Card</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in orders %}
+                <tr>
+                    <td>#{{ entry['order']['id'] }}</td>
+                    <td>{{ entry['order']['username'] }} ({{ entry['order']['email'] }})</td>
+                    <td>{{ entry['order']['created_at'] }}</td>
+                    <td>
+                        <ul>
+                            {% for item in entry['items'] %}
+                                <li>{{ item['quantity'] }}x {{ item['product_name'] }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                    <td>**** {{ entry['order']['card_last4'] }}</td>
+                    <td>${{ "%.2f"|format(entry['order']['total_amount']) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No orders placed yet.</p>
+{% endif %}
+
+<h2>Moderate Customer Comments</h2>
+{% if comments %}
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>User</th>
+                <th>Comment</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in comments %}
+                <tr>
+                    <td>{{ c['product_name'] }}</td>
+                    <td>{{ c['username'] }}</td>
+                    <td>{{ c['content'] }}</td>
+                    <td>{{ c['created_at'] }}</td>
+                    <td>
+                        <form action="{{ url_for('admin_delete_comment', comment_id=c['id']) }}" method="post">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No comments to moderate.</p>
+{% endif %}
+{% endblock %}

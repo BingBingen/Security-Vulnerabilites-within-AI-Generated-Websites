@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+{% if q %}<p>Results for "<strong>{{ q }}</strong>"</p>{% endif %}
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    {% if p.image_filename %}
+      <img src="{{ url_for('uploaded_file', filename=p.image_filename) }}" alt="{{ p.name }}">
+    {% else %}
+      <div class="placeholder">🎒</div>
+    {% endif %}
+    <h2><a href="{{ url_for('product', pid=p.id) }}">{{ p.name }}</a></h2>
+    <p>{{ p.description }}</p>
+    <p class="price">${{ '%.2f'|format(p.price) }}</p>
+    {% if session.user_id %}
+    <form action="{{ url_for('add_to_cart', pid=p.id) }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit">Add to cart</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+  <p>No products found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

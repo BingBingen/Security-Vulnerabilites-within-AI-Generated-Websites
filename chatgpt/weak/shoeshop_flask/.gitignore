@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.py[cod]
+shoeshop.db
+.env
+static/uploads/*
+!static/uploads/.gitkeep

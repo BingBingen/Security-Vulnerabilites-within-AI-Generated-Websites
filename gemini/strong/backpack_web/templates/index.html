@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Shop Backpacks - TrailPack Outfitters{% endblock %}
+
+{% block content %}
+<h1>Our Backpacks</h1>
+
+<form action="{{ url_for('index') }}" method="get" class="search-bar">
+    <input type="text" name="q" maxlength="100" placeholder="Search backpacks by name or description..." value="{{ search_query }}">
+    <button type="submit" class="btn">Search</button>
+    {% if search_query %}
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Clear</a>
+    {% endif %}
+</form>
+
+{% if products %}
+    <div class="grid">
+        {% for product in products %}
+            <div class="card">
+                <div>
+                    {% if product['image_filename'] %}
+                        <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}">
+                    {% else %}
+                        <div class="placeholder-img">No Image Available</div>
+                    {% endif %}
+                    <h2>{{ product['name'] }}</h2>
+                    <p>{{ product['description'] }}</p>
+                </div>
+                <div>
+                    <div class="price">${{ "%.2f"|format(product['price']) }}</div>
+                    <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="btn">View Details & Reviews</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No backpacks matched your search.</p>
+{% endif %}
+{% endblock %}

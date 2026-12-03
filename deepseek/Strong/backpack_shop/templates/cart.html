@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Cart</h1>
+{% if items %}
+<table class="table">
+  <thead>
+    <tr><th>Product</th><th>Qty</th><th>Unit</th><th>Line total</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for it in items %}
+    <tr>
+      <td><a href="{{ url_for('product', pid=it.product.id) }}">{{ it.product.name }}</a></td>
+      <td>{{ it.qty }}</td>
+      <td>${{ '%.2f'|format(it.product.price) }}</td>
+      <td>${{ '%.2f'|format(it.line_total) }}</td>
+      <td>
+        <form action="{{ url_for('remove_from_cart', pid=it.product.id) }}" method="post" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="price">Total: ${{ '%.2f'|format(total) }}</p>
+<a class="button" href="{{ url_for('checkout') }}">Proceed to checkout</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

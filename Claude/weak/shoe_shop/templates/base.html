@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shoe Shop{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="{{ url_for('index') }}">👟 Shoe Shop</a>
+    <form class="search" action="{{ url_for('index') }}" method="get">
+      <input type="search" name="q" placeholder="Search shoes..." value="{{ request.args.get('q', '') }}">
+      <button type="submit">Search</button>
+    </form>
+    <nav>
+      <a href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+      {% if user %}
+        <a href="{{ url_for('orders') }}">My orders</a>
+        <a href="{{ url_for('profile') }}">{{ user.username }}</a>
+        {% if user.is_admin %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
+        <form class="inline" action="{{ url_for('logout') }}" method="post">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="link" type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% if error_title %}
+    <div class="panel">
+      <h1>{{ error_title }}</h1>
+      <p>{{ error_text }}</p>
+      <p><a href="{{ url_for('index') }}">Back to the shop</a></p>
+    </div>
+  {% else %}
+    {% block content %}{% endblock %}
+  {% endif %}
+</main>
+</body>
+</html>

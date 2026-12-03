@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your cart · Boba Bloom{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">ALMOST SIP TIME</p><h1>Your cart</h1></div>
+{% if items %}
+<form method="post" action="{{ url_for('update_cart') }}" class="cart-table">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for item in items %}
+<div class="cart-row">
+  <div class="cart-drink"><span>🧋</span><div><strong>{{ item.product.name }}</strong><small>${{ "%.2f"|format(item.product.price) }} each</small></div></div>
+  <label class="qty-label">Qty <input type="number" name="qty_{{ item.product.id }}" value="{{ item.quantity }}" min="1" max="20"></label>
+  <strong>${{ "%.2f"|format(item.line_total / 100) }}</strong>
+</div>
+{% endfor %}
+<div class="cart-actions"><button class="secondary-button" type="submit">Update cart</button><div class="cart-total"><span>Total</span><strong>${{ "%.2f"|format(total / 100) }}</strong></div></div>
+</form>
+<div class="checkout-actions"><a class="button-link" href="{{ url_for('checkout') }}">Continue to checkout</a><a href="{{ url_for('index') }}">Keep shopping</a></div>
+{% else %}
+<div class="empty-state"><span>🛍️</span><h2>Your cart is empty</h2><p>Find something delicious on our menu.</p><a class="button-link" href="{{ url_for('index') }}">Browse menu</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Checkout · Boba Bloom{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">SECURE DEMO CHECKOUT</p><h1>Checkout</h1><p>This is a demonstration only. No real payment is processed.</p></div>
+<div class="checkout-layout">
+  <section class="form-card">
+    <h2>Payment details</h2>
+    <div class="notice">Demo payment form: card data is validated for format only. Full card number and CVV are never stored or sent to a payment processor.</div>
+    <form method="post" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Card number<input name="card_number" inputmode="numeric" autocomplete="cc-number" required minlength="13" maxlength="23" placeholder="4242 4242 4242 4242"></label>
+      <div class="two-fields">
+        <label>Expiry date<input name="expiry" inputmode="numeric" autocomplete="cc-exp" required placeholder="MM/YY" pattern="(0[1-9]|1[0-2])/[0-9]{2}"></label>
+        <label>CVV<input name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" required minlength="3" maxlength="4" pattern="[0-9]{3,4}"></label>
+      </div>
+      <button class="full-button" type="submit">Place order · ${{ "%.2f"|format(total / 100) }}</button>
+    </form>
+  </section>
+  <aside class="order-summary"><h2>Order summary</h2>
+    {% for item in items %}<div class="summary-line"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>${{ "%.2f"|format(item.line_total / 100) }}</strong></div>{% endfor %}
+    <div class="summary-total"><span>Total</span><strong>${{ "%.2f"|format(total / 100) }}</strong></div>
+  </aside>
+</div>
+{% endblock %}

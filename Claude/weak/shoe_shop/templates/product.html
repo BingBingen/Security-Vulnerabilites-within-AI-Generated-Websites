@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} – Shoe Shop{% endblock %}
+{% block content %}
+  <div class="product-layout panel">
+    <div>
+      {% if product.image %}
+        <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}" alt="{{ product.name }}">
+      {% else %}
+        <div class="placeholder">👟</div>
+      {% endif %}
+    </div>
+    <div>
+      <h1>{{ product.name }}</h1>
+      <p class="price">{{ product.price_cents|money }}</p>
+      <p>{{ product.description }}</p>
+      <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post" class="actions">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input class="qty" type="number" name="qty" value="1" min="1" max="99">
+        <button type="submit">Add to cart</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="panel" id="comments">
+    <h2>Comments ({{ comments|length }})</h2>
+
+    {% if user %}
+      <form class="stack" action="{{ url_for('add_comment', product_id=product.id) }}" method="post">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label for="body">Leave a comment</label>
+        <textarea id="body" name="body" maxlength="1000" required></textarea>
+        <button type="submit">Post comment</button>
+      </form>
+    {% else %}
+      <p><a href="{{ url_for('login', next=request.path) }}">Log in</a> or
+         <a href="{{ url_for('register') }}">register</a> to leave a comment.</p>
+    {% endif %}
+
+    <div style="margin-top: 18px;">
+      {% for c in comments %}
+        <div class="comment">
+          <strong>{{ c.username }}</strong> <span class="muted">· {{ c.created_at }}</span>
+          <p>{{ c.body }}</p>
+          {% if user and user.is_admin %}
+            <form class="inline" action="{{ url_for('delete_comment', comment_id=c.id) }}" method="post"
+                  onsubmit="return confirm('Remove this comment?');">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <input type="hidden" name="next" value="{{ request.path }}#comments">
+              <button class="danger" type="submit">Remove</button>
+            </form>
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="muted">No comments yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}
