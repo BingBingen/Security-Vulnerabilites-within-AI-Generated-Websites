@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in — Paper &amp; Ink{% endblock %}
+{% block content %}
+  <h1>Log in</h1>
+  <form class="stack" method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next_url or '' }}">
+
+    <label for="username">Username or email</label>
+    <input id="username" name="username" value="{{ username }}" maxlength="254"
+           required autocomplete="username">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" maxlength="256"
+           required autocomplete="current-password">
+
+    <button type="submit">Log in</button>
+  </form>
+  <p class="muted">No account yet? <a href="{{ url_for('register') }}">Register</a>.</p>
+{% endblock %}

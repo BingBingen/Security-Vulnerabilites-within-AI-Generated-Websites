@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile &mdash; Paper &amp; Nib{% endblock %}
+
+{% block content %}
+  <div class="form-card">
+    <h1>Edit Your Profile</h1>
+    <p class="muted">Update your username, email address, or password. Enter your current password to confirm changes.</p>
+
+    <form action="{{ url_for('profile') }}" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="{{ form_username }}" required minlength="3" maxlength="32">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" value="{{ form_email }}" required maxlength="120">
+      </div>
+
+      <div class="form-group">
+        <label for="current_password">Current Password (Required)</label>
+        <input type="password" id="current_password" name="current_password" required autocomplete="current-password">
+      </div>
+
+      <div class="form-group">
+        <label for="new_password">New Password (Optional &mdash; leave blank to keep current)</label>
+        <input type="password" id="new_password" name="new_password" minlength="10" maxlength="128" autocomplete="new-password">
+      </div>
+
+      <div class="form-group">
+        <label for="confirm_new_password">Confirm New Password</label>
+        <input type="password" id="confirm_new_password" name="confirm_new_password" minlength="10" maxlength="128" autocomplete="new-password">
+      </div>
+
+      <button type="submit" class="btn">Save Profile Changes</button>
+    </form>
+  </div>
+{% endblock %}

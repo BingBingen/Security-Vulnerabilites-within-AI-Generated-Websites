@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} &mdash; Paper &amp; Nib{% endblock %}
+
+{% block content %}
+  <p><a href="{{ url_for('index') }}">&larr; Back to Catalog</a></p>
+
+  <section class="product-detail-layout">
+    <div>
+      {% if product.image_filename %}
+        <img src="{{ url_for('uploaded_file', filename=product.image_filename) }}" alt="{{ product.name }}" class="product-detail-image">
+      {% else %}
+        <div class="product-placeholder">Paper &amp; Nib Edition</div>
+      {% endif %}
+    </div>
+
+    <div>
+      <h1>{{ product.name }}</h1>
+      <div class="price-tag">{{ product.price_cents|format_price }}</div>
+      <p>{{ product.description }}</p>
+
+      <form action="{{ url_for('add_to_cart') }}" method="post" class="qty-row">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <label for="quantity">Qty:</label>
+        <input type="number" id="quantity" name="quantity" value="1" min="1" max="50" class="qty-input" required>
+        <button type="submit" class="btn">Add to Cart</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="comments-section">
+    <h2>Customer Comments ({{ comments|length }})</h2>
+
+    {% if current_user %}
+      <form action="{{ url_for('add_comment', product_id=product.id) }}" method="post" class="form-group">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="content">Leave a comment as {{ current_user.username }}</label>
+        <textarea id="content" name="content" rows="3" maxlength="1000" required placeholder="Share your thoughts on paper quality, nib smoothness, or packaging..."></textarea>
+        <div class="qty-row">
+          <button type="submit" class="btn">Post Comment</button>
+        </div>
+      </form>
+    {% else %}
+      <p class="muted"><a href="{{ url_for('login', next=request.path) }}">Log in</a> or <a href="{{ url_for('register') }}">create an account</a> to leave a comment.</p>
+    {% endif %}
+
+    {% if comments %}
+      {% for comment in comments %}
+        <div class="comment-item">
+          <div class="comment-meta">
+            <strong>{{ comment.username }}</strong>
+            {% if comment.is_admin %}
+              <span class="badge-admin">Shop Owner</span>
+            {% endif %}
+            &middot; {{ comment.created_at }}
+          </div>
+          <div>{{ comment.content }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No comments yet. Be the first to review this item.</p>
+    {% endif %}
+  </section>
+{% endblock %}

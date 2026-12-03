@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Paper &amp; Nib Stationery{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('index') }}" class="brand">Paper &amp; Nib</a>
+
+      <form action="{{ url_for('index') }}" method="get" class="search-form">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search pens, notebooks, washi..." aria-label="Search products">
+        <button type="submit" class="btn btn-secondary btn-sm">Search</button>
+      </form>
+
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Shop</a>
+        <a href="{{ url_for('view_cart') }}">Cart ({{ cart_count }})</a>
+        {% if current_user %}
+          <a href="{{ url_for('my_orders') }}">My Orders</a>
+          <a href="{{ url_for('profile') }}">Profile ({{ current_user.username }})</a>
+          {% if current_user.is_admin %}
+            <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+          {% endif %}
+          <form action="{{ url_for('logout') }}" method="post" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="link-btn">Log Out</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}">Log In</a>
+          <a href="{{ url_for('register') }}">Sign Up</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-list">
+            {% for category, message in messages %}
+              <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Paper &amp; Nib Fine Stationery &mdash; Crafted for writers, artists, and collectors.
+    </div>
+  </footer>
+</body>
+</html>

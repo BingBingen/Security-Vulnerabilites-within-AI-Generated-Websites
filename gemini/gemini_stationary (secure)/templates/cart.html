@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Your Cart &mdash; Paper &amp; Nib{% endblock %}
+
+{% block content %}
+  <h1>Shopping Cart</h1>
+
+  {% if items %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td><a href="{{ url_for('product_detail', product_id=item.product_id) }}">{{ item.name }}</a></td>
+            <td>{{ item.price_cents|format_price }}</td>
+            <td>
+              <form action="{{ url_for('update_cart') }}" method="post" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="50" class="qty-input" aria-label="Quantity">
+                <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+              </form>
+            </td>
+            <td>{{ item.line_total_cents|format_price }}</td>
+            <td>
+              <form action="{{ url_for('update_cart') }}" method="post" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <input type="hidden" name="quantity" value="0">
+                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="order-box">
+      <h2>Order Total: {{ total_cents|format_price }}</h2>
+      <div class="card-actions">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Continue Shopping</a>
+        {% if current_user %}
+          <a href="{{ url_for('checkout') }}" class="btn">Proceed to Checkout</a>
+        {% else %}
+          <a href="{{ url_for('login', next=url_for('checkout')) }}" class="btn">Log In to Checkout</a>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      <p>Your shopping cart is currently empty.</p>
+      <div><a href="{{ url_for('index') }}" class="btn">Browse Stationery</a></div>
+    </div>
+  {% endif %}
+{% endblock %}

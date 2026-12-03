@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Checkout &mdash; Paper &amp; Nib{% endblock %}
+
+{% block content %}
+  <h1>Checkout</h1>
+
+  <div class="product-detail-layout">
+    <div>
+      <h2>Order Summary</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.line_total_cents|format_price }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <h3>Total Due: {{ total_cents|format_price }}</h3>
+    </div>
+
+    <div>
+      <h2>Payment Details</h2>
+      <p class="muted">All payment card details are encrypted prior to storage.</p>
+
+      <form action="{{ url_for('checkout') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="form-group">
+          <label for="card_number">Card Number</label>
+          <input type="text" id="card_number" name="card_number" required maxlength="23" placeholder="4532 0151 1283 0366" autocomplete="cc-number">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="expiry_date">Expiry Date (MM/YY)</label>
+            <input type="text" id="expiry_date" name="expiry_date" required maxlength="5" placeholder="08/29" autocomplete="cc-exp">
+          </div>
+
+          <div class="form-group">
+            <label for="cvv">CVV</label>
+            <input type="password" id="cvv" name="cvv" required maxlength="4" placeholder="123" autocomplete="cc-csc">
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Complete Order ({{ total_cents|format_price }})</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

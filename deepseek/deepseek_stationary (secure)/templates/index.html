@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{% if q %}Search: {{ q }}{% else %}Products{% endif %} — Paper &amp; Ink{% endblock %}
+{% block content %}
+  <h1>{% if q %}Search results for “{{ q }}”{% else %}Our stationery{% endif %}</h1>
+  {% if q %}<p><a href="{{ url_for('index') }}">Clear search</a></p>{% endif %}
+
+  {% if products %}
+    <div class="grid">
+      {% for p in products %}
+        <article class="card">
+          {% if p.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' ~ p.image_filename) }}"
+                 alt="{{ p.name }}">
+          {% endif %}
+          <h2><a href="{{ url_for('product_detail', product_id=p.id) }}">{{ p.name }}</a></h2>
+          <p class="price">{{ p.price_cents|money }}</p>
+          <p class="muted">{{ p.description }}</p>
+          <p><a class="btn" href="{{ url_for('product_detail', product_id=p.id) }}">View product</a></p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No products matched your search.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} — Admin{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('admin_orders') }}">&larr; All orders</a></p>
+  <h1>Order #{{ order.id }}</h1>
+  <p class="muted">
+    {{ order.username }} ({{ order.email }}) · {{ order.created_at|shortdt }} · {{ order.status }}
+  </p>
+
+  <table>
+    <thead><tr><th>Item</th><th>Unit price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.price_cents|money }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ (item.price_cents * item.quantity)|money }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="totals">Total: {{ order.total_cents|money }}</p>
+  <p class="muted">
+    Card: {{ order.card_brand }} •••• {{ order.card_last4 }} (exp {{ order.card_exp }})<br>
+    Reference: {{ order.card_fingerprint[:16] }}…
+  </p>
+{% endblock %}

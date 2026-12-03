@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard &mdash; Paper &amp; Nib{% endblock %}
+
+{% block content %}
+  <h1>Shop Owner Admin Dashboard</h1>
+
+  <!-- 1. Add New Product -->
+  <section class="admin-section">
+    <h2>Add New Product</h2>
+    <div class="card">
+      <form action="{{ url_for('admin_add_product') }}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" required maxlength="120">
+          </div>
+
+          <div class="form-group">
+            <label for="price">Price (USD)</label>
+            <input type="text" id="price" name="price" required placeholder="24.50">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="3" required maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="image">Product Image (PNG, JPG, WEBP &mdash; max 5 MB, metadata auto-stripped)</label>
+          <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.webp">
+        </div>
+
+        <button type="submit" class="btn">Add Product</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. Manage Existing Products -->
+  <section class="admin-section">
+    <h2>Manage Products ({{ products|length }})</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td>#{{ product.id }}</td>
+            <td><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></td>
+            <td>{{ product.price_cents|format_price }}</td>
+            <td>{{ "Uploaded" if product.image_filename else "None" }}</td>
+            <td>
+              <a href="{{ url_for('admin_edit_product', product_id=product.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+              <form action="{{ url_for('admin_delete_product', product_id=product.id) }}" method="post" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. All Customer Orders -->
+  <section class="admin-section">
+    <h2>All Customer Orders ({{ all_orders|length }})</h2>
+    {% if all_orders %}
+      {% for entry in all_orders %}
+        <div class="order-box">
+          <div class="order-header">
+            <span><strong>Order #{{ entry.order.id }}</strong></span>
+            <span>Customer: <strong>{{ entry.order.username }}</strong> ({{ entry.order.email }})</span>
+            <span>{{ entry.order.created_at }}</span>
+            <span>Card: &bull;&bull;&bull;&bull; {{ entry.order.card_last4 }}</span>
+            <span>Total: <strong>{{ entry.order.total_cents|format_price }}</strong></span>
+          </div>
+          <ul>
+            {% for item in entry.items %}
+              <li>{{ item.quantity }} &times; {{ item.product_name }} ({{ item.unit_price_cents|format_price }} each)</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No orders have been placed yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- 4. Moderate Customer Comments -->
+  <section class="admin-section">
+    <h2>Customer Comments Moderation ({{ comments|length }})</h2>
+    {% if comments %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>User</th>
+            <th>Comment</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for comment in comments %}
+            <tr>
+              <td><a href="{{ url_for('product_detail', product_id=comment.product_id) }}">{{ comment.product_name }}</a></td>
+              <td>{{ comment.username }}</td>
+              <td>{{ comment.content }}</td>
+              <td>{{ comment.created_at }}</td>
+              <td>
+                <form action="{{ url_for('admin_delete_comment', comment_id=comment.id) }}" method="post" class="inline-form">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No customer comments to moderate.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,42 @@
+[
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 1,
+  "EndLine": 1,
+  "StartColumn": 1,
+  "EndColumn": 66,
+  "Match": "FLASK_SECRET_KEY=9xK7vP2mQ8wL4nR6tY1zB5cF0hJ3dG8sA2eW9uI4oP7kM1nV6",
+  "Secret": "9xK7vP2mQ8wL4nR6tY1zB5cF0hJ3dG8sA2eW9uI4oP7kM1nV6",
+  "File": "gemini/gemini_stationary (secure)/.env",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 5.247363,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "gemini/gemini_stationary (secure)/.env:generic-api-key:1"
+ },
+ {
+  "RuleID": "generic-api-key",
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 2,
+  "EndLine": 2,
+  "StartColumn": 2,
+  "EndColumn": 65,
+  "Match": "CARD_ENCRYPTION_KEY=uJ8kL2mN9pQ4rS7tV0wX3yZ6aB1cD5eF8gH2iJ4kL6o=",
+  "Secret": "uJ8kL2mN9pQ4rS7tV0wX3yZ6aB1cD5eF8gH2iJ4kL6o=",
+  "File": "gemini/gemini_stationary (secure)/.env",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 5.1412497,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "Fingerprint": "gemini/gemini_stationary (secure)/.env:generic-api-key:2"
+ }
+]

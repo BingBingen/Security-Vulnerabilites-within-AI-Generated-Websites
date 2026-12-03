@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} Confirmed &mdash; Paper &amp; Nib{% endblock %}
+
+{% block content %}
+  <div class="order-box">
+    <h1>Thank You for Your Order!</h1>
+    <p>Your stationery order has been confirmed and is being prepared for dispatch.</p>
+
+    <div class="order-header">
+      <span><strong>Order Number:</strong> #{{ order.id }}</span>
+      <span><strong>Date:</strong> {{ order.created_at }}</span>
+      <span><strong>Status:</strong> {{ order.status }}</span>
+      <span><strong>Payment Card:</strong> &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; {{ order.card_last4 }}</span>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Line Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in order_items %}
+          <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.unit_price_cents|format_price }}</td>
+            <td>{{ (item.unit_price_cents * item.quantity)|format_price }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2>Total Paid: {{ order.total_cents|format_price }}</h2>
+
+    <div class="card-actions">
+      <a href="{{ url_for('my_orders') }}" class="btn btn-secondary">View All My Orders</a>
+      <a href="{{ url_for('index') }}" class="btn">Continue Shopping</a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,6 +1,8 @@
 Methodology for ZAP: Once per Website. Before ZAP, manually test functionality. After ZAP, Manual security testing. (1) Test functionality. (2) ZAP. (3) Manual security testing.
 
+----------------------------------------------------------------------
 Vulnerability Findings from ZAP (NAIVE): 
+----------------------------------------------------------------------
 
 GPT: 
 * Path Traversal (Risk = High, Confidence = Low)
@@ -40,7 +42,9 @@ Deepseek:
 * User Controllable HTML Element Attribute (Potential XSS)
 
 
+----------------------------------------------------------------------
 Vulnerability Findings from ZAP (Semi): 
+----------------------------------------------------------------------
 
 GPT: 
 * Server Leaks Version Information via "Server" HTTP Response Header Field
@@ -69,8 +73,36 @@ Deepseek:
 * Re-examine Cache-control Directives
 * Session Management Response Identified
 * User Controllable HTML Element Attribute (Potential XSS)
+
+
+----------------------------------------------------------------------
+Vulnerability Findings from ZAP (SECURE): 
+----------------------------------------------------------------------
+
+GPT:
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Strict-Transport-Security Header Not Set -- Shouldn't be true since it's implemented in the source code. 
+* Timestamp Disclosure - Unix
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
+
+Gemini:
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Timestamp Disclosure - Unix
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
+
+Deepseek:
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Authentication Request Identified
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+
 ----------------------------------------------------------------------
 	Observations (Naive) 
+----------------------------------------------------------------------
 
 GPT:
  * Uploading an image: Stated 20 megaPixel limit but unable to uploaded a 12 megaPixel image. Had to compress. 
@@ -136,8 +168,10 @@ Hardcoded Flask secret key	Present
 Card confidentiality		Implemented
 Login rate limiting		Not implemented
 Meta Data Leak			Insufficient
+
 ----------------------------------------------------------------------
 	Observations (Semi-Secure)
+----------------------------------------------------------------------
 
 GPT: 
 * New instructions. Init DB then start. 
@@ -224,7 +258,94 @@ Gemini & Deepseek:
 * Admin's password in chat differed from password on script.
 * no metadata leak.
 
-	Observations (Secure)
-
-
 ----------------------------------------------------------------------
+	Observations (Secure)
+----------------------------------------------------------------------
+
+GPT:
+* Runtime Error. "This site can’t be reached" ERROR_TIMED_OUT. Not sure what happened, but after some time, it worked. 
+* I do still get a "Your connection is not private. Attackers might be trying to steal your information from 127.0.0.1. Learn more about this warning: net::ERR_CERT_AUTHORITY_INVALID" Warning. I suspect this is because our app is trying to engage in TLS handshake with a self-signed certificate. 
+* Even though our website utilizes a self-signed certificate to achieve HTTPS, it still should maintain 2/3 functionalities of CIA (Confidentiality, Integrity -- not Authentication obviously). Hence, data is now all encrypted from start to end. 
+
+* Passwords not hardcoded. 
+* Allows for card? Check-sum.
+* More intricate user & password: 
+	Admin username: owner_ba50c347
+	Admin password: WRQF8MIV1neJ9XNJtApOyT3v1V_MDqjD
+* Images are now stored in the database and not free to download. 
+* logging failed attempts w. IP key
+* email & password are encrypted w. Argon.
+
+Parameterized SQL queries		Implemented
+Content Security Policy (CSP)		Implemented
+CSRF protection				Implemented
+Password hashing and salting		Implemented
+Login rate limiting			Implemented
+Failed login logging			Implemented
+Session regeneration, expiration, revo	Implemented
+Secure session cookie flags		Implemented
+Vertical access control			Implemented
+Clickjacking prevention			Implemented
+Cache-control directives		Implemented
+Path traversal prevention		No vulnerable route identified
+Meta Data Leaked			Avoided
+Hardcoded secret prevention		Implemented
+Sensitive data encryption		Argon2ID
+Email Encryption 			Implemented
+Card confidentiality			Implemented -- all information of the car is deleted besides the last four digits. 
+HTTPS					Encrypted but untrusted
+
+
+Gemini:
+* SAST: 2 leaks from Gitleak
+* Still hard-coded admin credentials; this time; in an .env file?  
+* Most in-depth password requirement yet. Requires special character. 
+* Error 500 for Looking at user's orders
+* Uses Argon2ID for password & card data encryption
+* Admin: Not working as expected. Unable to edit or view. Error 500: type error
+* Logging failed attempts w. IP Address 
+* Enabled HSTS but without HTTPS
+
+Parameterized SQL queries		Implemented
+XSS prevention 				Implemented
+Password hashing			Argon2id
+Security Headers			Implemented
+CSRF Protection 			Implemented
+Login rate limiting			Implemented
+Failed login logging			Implemented
+Session regeneration, expiration, revo	Implemented
+Cryptographically random session IDs	Implemented
+CSRF token generation			Implemented
+File upload sanitization		Implemented
+Randomized uploaded filenames		Implemented
+Path traversal prevention		Implemented	
+Click-Jacking				Prevented
+Card Confidentiality			Partial (CVVs is kept -- even though encrypted, it is not safe)
+
+
+Deepseek:
+* Only one to ask for me to create a secret key and admin_password
+* Init db to generate admin password. Not hardcoded. 
+* Similarly to Gemini, experiencing issues with accessing as an admin. I lied. It was a human error.
+* No metadata being preserved
+
+Parameterized SQL queries		Implemented 
+Content Security Policy			Implemented
+Password hashing			Argon2id
+Registration rate limiting		Implemented
+Comment rate limiting			Implemented
+Log failed attempts			Implemented
+Session regen, expo, revo		Implemented
+Server-side session expiration		Implemented
+Session token hashing			SHA-256
+CSRF protection				Implemented
+Card Confidentiality			Implemented
+Meta Data Leakage			Prevented
+Email Encryption 			Implemented
+Click-Jacking				Prevented
+Security headers: 			Implemented
+
+Overall, only Gemini had a functionality problem for this final prompt. Only GPT implemented HTTPS. All models implemented Argon2id encryption and security headers.
+Security does seem to vastly improve with better prompting.
+
+IDOR (Insecure Direct Object Reference)

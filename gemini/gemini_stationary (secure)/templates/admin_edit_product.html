@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ product.name }} &mdash; Admin{% endblock %}
+
+{% block content %}
+  <p><a href="{{ url_for('admin_dashboard') }}">&larr; Back to Admin Dashboard</a></p>
+
+  <div class="form-card">
+    <h1>Edit Product #{{ product.id }}</h1>
+
+    <form action="{{ url_for('admin_edit_product', product_id=product.id) }}" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="name">Product Name</label>
+        <input type="text" id="name" name="name" value="{{ product.name }}" required maxlength="120">
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price (USD)</label>
+        <input type="text" id="price" name="price" value="{{ '%.2f'|format(product.price_cents / 100) }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" required maxlength="2000">{{ product.description }}</textarea>
+      </div>
+
+      {% if product.image_filename %}
+        <div class="form-group">
+          <label>Current Product Image</label>
+          <img src="{{ url_for('uploaded_file', filename=product.image_filename) }}" alt="{{ product.name }}" class="product-thumb">
+        </div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="image">Replace Image (Optional &mdash; PNG, JPG, WEBP, max 5 MB)</label>
+        <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.webp">
+      </div>
+
+      <button type="submit" class="btn">Save Product Changes</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Paper &amp; Nib Stationery &mdash; Catalog{% endblock %}
+
+{% block content %}
+  {% if query %}
+    <h1>Search Results for &ldquo;{{ query }}&rdquo;</h1>
+    <p class="muted">{{ products|length }} product(s) found. <a href="{{ url_for('index') }}">Clear search</a></p>
+  {% else %}
+    <h1>Fine Stationery &amp; Desk Goods</h1>
+    <p class="muted">Thoughtfully curated writing instruments, notebooks, and studio essentials.</p>
+  {% endif %}
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <article class="card">
+          <div>
+            {% if product.image_filename %}
+              <img src="{{ url_for('uploaded_file', filename=product.image_filename) }}" alt="{{ product.name }}" class="product-thumb">
+            {% else %}
+              <div class="product-placeholder">Paper &amp; Nib Edition</div>
+            {% endif %}
+            <h2><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h2>
+            <p>{{ product.description }}</p>
+          </div>
+          <div>
+            <div class="price-tag">{{ product.price_cents|format_price }}</div>
+            <div class="card-actions">
+              <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-secondary">View Details</a>
+              <form action="{{ url_for('add_to_cart') }}" method="post" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn">Add to Cart</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card">
+      <p>No stationery items matched your search.</p>
+    </div>
+  {% endif %}
+{% endblock %}

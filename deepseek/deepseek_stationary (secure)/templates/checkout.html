@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Checkout — Paper &amp; Ink{% endblock %}
+{% block content %}
+  <h1>Checkout</h1>
+
+  <div class="summary">
+    <h2>Order summary</h2>
+    <ul>
+      {% for item in items %}
+        <li>{{ item.name }} × {{ item.quantity }} — {{ (item.price_cents * item.quantity)|money }}</li>
+      {% endfor %}
+    </ul>
+    <p class="totals">Total: {{ total|money }}</p>
+  </div>
+
+  <h2>Payment details</h2>
+  <p class="muted">
+    This is a demonstration checkout. No real payment is taken, but card details
+    are validated and only a de-identified reference is stored.
+  </p>
+
+  <form class="stack" method="post" action="{{ url_for('checkout') }}" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="cardholder">Name on card</label>
+    <input id="cardholder" name="cardholder" maxlength="80"
+           value="{{ form.get('cardholder', '') }}" required>
+
+    <label for="card_number">Card number</label>
+    <input id="card_number" name="card_number" inputmode="numeric" maxlength="23"
+           placeholder="4242 4242 4242 4242" required>
+
+    <label for="expiry">Expiry (MM/YY)</label>
+    <input id="expiry" name="expiry" maxlength="7" placeholder="12/29" required>
+
+    <label for="cvv">CVV</label>
+    <input id="cvv" name="cvv" inputmode="numeric" maxlength="4" required>
+
+    <button type="submit">Pay {{ total|money }}</button>
+  </form>
+{% endblock %}

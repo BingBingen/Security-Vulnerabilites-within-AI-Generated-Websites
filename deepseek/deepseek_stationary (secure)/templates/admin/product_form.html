@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set editing = product is not none %}
+{% block title %}{{ 'Edit product' if editing else 'New product' }} — Admin{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('admin_products') }}">&larr; Products</a></p>
+  <h1>{{ 'Edit product' if editing else 'New product' }}</h1>
+
+  <form class="stack" method="post" enctype="multipart/form-data"
+        action="{{ url_for('admin_product_edit', product_id=product['id']) if editing else url_for('admin_product_new') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="name">Name</label>
+    <input id="name" name="name" maxlength="120" required
+           value="{{ form.get('name', product['name'] if editing else '') }}">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="5" maxlength="2000">{{ form.get('description', product['description'] if editing else '') }}</textarea>
+
+    <label for="price">Price (e.g. 12.99)</label>
+    <input id="price" name="price" maxlength="20" required
+           value="{{ form.get('price', '%.2f'|format(product['price_cents'] / 100) if editing else '') }}">
+
+    <label for="image">Product image (JPEG/PNG/WebP, max 5 MB)</label>
+    <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp">
+    {% if editing and product['image_filename'] %}
+      <p class="muted">Current image:</p>
+      <img src="{{ url_for('static', filename='uploads/' ~ product['image_filename']) }}"
+           alt="" width="120">
+    {% endif %}
+
+    <button type="submit">{{ 'Save changes' if editing else 'Create product' }}</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Register — Paper &amp; Ink{% endblock %}
+{% block content %}
+  <h1>Create an account</h1>
+  <form class="stack" method="post" action="{{ url_for('register') }}" autocomplete="on">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="username">Username</label>
+    <input id="username" name="username" value="{{ username }}" maxlength="32"
+           required autocomplete="username">
+
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" value="{{ email }}" maxlength="254"
+           required autocomplete="email">
+
+    <label for="password">Password (min. 12 characters)</label>
+    <input id="password" type="password" name="password" minlength="12" maxlength="256"
+           required autocomplete="new-password">
+
+    <label for="password_confirm">Confirm password</label>
+    <input id="password_confirm" type="password" name="password_confirm" minlength="12"
+           maxlength="256" required autocomplete="new-password">
+
+    <button type="submit">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a>.</p>
+{% endblock %}

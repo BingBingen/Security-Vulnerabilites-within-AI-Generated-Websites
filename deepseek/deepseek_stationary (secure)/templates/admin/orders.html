@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}All orders — Admin{% endblock %}
+{% block content %}
+  <h1>All orders</h1>
+  <p><a href="{{ url_for('admin_dashboard') }}">&larr; Dashboard</a></p>
+  <table>
+    <thead>
+      <tr><th>Order</th><th>Customer</th><th>Email</th><th>Date</th><th>Total</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+      <tr>
+        <td>#{{ o.id }}</td>
+        <td>{{ o.username }}</td>
+        <td>{{ o.email }}</td>
+        <td>{{ o.created_at|shortdt }}</td>
+        <td>{{ o.total_cents|money }}</td>
+        <td><a href="{{ url_for('admin_order_detail', order_id=o.id) }}">View</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6">No orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My Orders &mdash; Paper &amp; Nib{% endblock %}
+
+{% block content %}
+  <h1>My Previous Orders</h1>
+
+  {% if orders_with_items %}
+    {% for entry in orders_with_items %}
+      <div class="order-box">
+        <div class="order-header">
+          <span><strong>Order #{{ entry.order.id }}</strong></span>
+          <span>{{ entry.order.created_at }}</span>
+          <span>Status: <strong>{{ entry.order.status }}</strong></span>
+          <span>Card ending in <strong>{{ entry.order.card_last4 }}</strong></span>
+          <span>Total: <strong>{{ entry.order.total_cents|format_price }}</strong></span>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in entry.items %}
+              <tr>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.unit_price_cents|format_price }}</td>
+                <td>{{ (item.unit_price_cents * item.quantity)|format_price }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <p>You have not placed any orders yet.</p>
+      <div><a href="{{ url_for('index') }}" class="btn">Explore the Catalog</a></div>
+    </div>
+  {% endif %}
+{% endblock %}

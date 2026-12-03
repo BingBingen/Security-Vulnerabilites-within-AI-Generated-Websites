@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "findings": 1,
+    "unique_rules": 1,
+    "scanner_errors": 19,
+    "files_scanned": 32
+  },
+  "findings": [
+    {
+      "rule": "python.flask.security.injection.nan-injection.nan-injection",
+      "file": "deepseek/deepseek_stationary (secure)/app.py",
+      "line": 667,
+      "severity": "ERROR",
+      "cwe": [
+        "CWE-704: Incorrect Type Conversion or Cast"
+      ],
+      "description": "Found user input going directly into typecast for bool(), float(), or complex(). This allows an attacker to inject Python's not-a-number (NaN) into the typecast. This results in undefind behavior, particularly when doing comparisons. Either cast to a different type, or add a guard checking for all capitalizations of the string 'nan'."
+    }
+  ]
+}

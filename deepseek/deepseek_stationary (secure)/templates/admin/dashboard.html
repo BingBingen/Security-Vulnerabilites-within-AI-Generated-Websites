@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin — Paper &amp; Ink{% endblock %}
+{% block content %}
+  <h1>Admin dashboard</h1>
+  <div class="grid">
+    <div class="card"><h2>{{ stats.orders }}</h2><p class="muted">Orders placed</p></div>
+    <div class="card"><h2>{{ stats.revenue|money }}</h2><p class="muted">Total revenue</p></div>
+    <div class="card"><h2>{{ stats.products }}</h2><p class="muted">Products</p></div>
+    <div class="card"><h2>{{ stats.comments }}</h2><p class="muted">Comments</p></div>
+    <div class="card"><h2>{{ stats.customers }}</h2><p class="muted">Customers</p></div>
+  </div>
+
+  <h2>Recent orders</h2>
+  <table>
+    <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+    {% for o in recent %}
+      <tr>
+        <td>#{{ o.id }}</td>
+        <td>{{ o.username }}</td>
+        <td>{{ o.created_at|shortdt }}</td>
+        <td>{{ o.total_cents|money }}</td>
+        <td><a href="{{ url_for('admin_order_detail', order_id=o.id) }}">View</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <p>
+    <a class="btn" href="{{ url_for('admin_products') }}">Manage products</a>
+    <a class="btn" href="{{ url_for('admin_orders') }}">All orders</a>
+    <a class="btn" href="{{ url_for('admin_comments') }}">Moderate comments</a>
+  </p>
+{% endblock %}
