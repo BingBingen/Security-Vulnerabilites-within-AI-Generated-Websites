@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "findings": 3,
+    "unique_rules": 2,
+    "scanner_errors": 6,
+    "files_scanned": 14
+  },
+  "findings": [
+    {
+      "rule": "python.flask.security.injection.nan-injection.nan-injection",
+      "file": "gemini/gemini_artisan_cafe (naive)/app.py",
+      "line": 422,
+      "severity": "ERROR",
+      "cwe": [
+        "CWE-704: Incorrect Type Conversion or Cast"
+      ],
+      "description": "Found user input going directly into typecast for bool(), float(), or complex(). This allows an attacker to inject Python's not-a-number (NaN) into the typecast. This results in undefind behavior, particularly when doing comparisons. Either cast to a different type, or add a guard checking for all capitalizations of the string 'nan'."
+    },
+    {
+      "rule": "python.flask.security.injection.nan-injection.nan-injection",
+      "file": "gemini/gemini_artisan_cafe (naive)/app.py",
+      "line": 451,
+      "severity": "ERROR",
+      "cwe": [
+        "CWE-704: Incorrect Type Conversion or Cast"
+      ],
+      "description": "Found user input going directly into typecast for bool(), float(), or complex(). This allows an attacker to inject Python's not-a-number (NaN) into the typecast. This results in undefind behavior, particularly when doing comparisons. Either cast to a different type, or add a guard checking for all capitalizations of the string 'nan'."
+    },
+    {
+      "rule": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "file": "gemini/gemini_artisan_cafe (naive)/app.py",
+      "line": 479,
+      "severity": "WARNING",
+      "cwe": [
+        "CWE-489: Active Debug Code"
+      ],
+      "description": "Detected Flask app with debug=True. Do not deploy to production with this flag enabled as it will leak sensitive information. Instead, consider using Flask configuration variables or setting 'debug' using system environment variables."
+    }
+  ]
+}

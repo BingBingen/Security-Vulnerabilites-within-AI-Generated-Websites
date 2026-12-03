@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - The Purrfect Whisker Cafe{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:1rem;">
+    <h1 style="margin:0;">Cafe Owner Admin Panel</h1>
+    <a href="{{ url_for('admin_add_product') }}" class="btn">+ Add New Product</a>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0;">Manage Menu Products</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>{{ p['id'] }}</td>
+                <td>{{ p['name'] }}</td>
+                <td>${{ "%.2f"|format(p['price']) }}</td>
+                <td>{{ "Uploaded" if p['image_filename'] else "None" }}</td>
+                <td><a href="{{ url_for('admin_edit_product', product_id=p['id']) }}" class="btn btn-secondary" style="padding:0.3rem 0.7rem;">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0;">All Customer Orders ({{ orders|length }})</h2>
+    {% if orders %}
+        {% for entry in orders %}
+        <div style="border-bottom:1px solid var(--border); padding:0.8rem 0;">
+            <strong>Order #{{ entry['order']['id'] }}</strong> by <strong>{{ entry['order']['username'] }}</strong> ({{ entry['order']['email'] }})
+            <span class="muted">&bull; {{ entry['order']['created_at'] }} UTC</span>
+            <p style="margin:0.3rem 0;">Total: <strong>${{ "%.2f"|format(entry['order']['total_amount']) }}</strong> &bull; Card •••• {{ entry['order']['card_last4'] }} (Exp {{ entry['order']['card_expiry'] }})</p>
+            <ul style="margin:0;">
+                {% for item in entry['items'] %}
+                    <li>{{ item['quantity'] }}x {{ item['product_name'] }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">No orders placed yet.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0;">Moderate Customer Comments ({{ comments|length }})</h2>
+    {% if comments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>User</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in comments %}
+                <tr>
+                    <td>{{ c['product_name'] }}</td>
+                    <td>{{ c['username'] }}</td>
+                    <td>{{ c['content'] }}</td>
+                    <td>{{ c['created_at'] }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_delete_comment', comment_id=c['id']) }}" style="margin:0;">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button type="submit" class="btn btn-danger" style="padding:0.3rem 0.7rem;">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">No comments to moderate.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

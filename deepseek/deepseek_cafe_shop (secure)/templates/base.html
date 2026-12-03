@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Cafe Shop{% endblock %}</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  nav { display: flex; gap: 1rem; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  nav a { color: #06c; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .nav-right { margin-left: auto; display: flex; gap: 1rem; align-items: center; }
+  .flash { padding: .75rem 1rem; border-radius: 6px; margin: .5rem 0; }
+  .flash.success { background: #e6f4ea; color: #1a5c2f; }
+  .flash.danger  { background: #fdecea; color: #7a1c12; }
+  .flash.warning { background: #fff6e0; color: #7a5a00; }
+  .flash.info    { background: #e8f0fe; color: #143a7a; }
+  form label { display: block; margin-top: .75rem; font-weight: 600; }
+  input[type=text], input[type=email], input[type=password], input[type=number],
+  textarea { width: 100%; padding: .5rem; margin-top: .25rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+  button { margin-top: 1rem; padding: .55rem 1.1rem; background: #06c; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  button.danger { background: #c0392b; }
+  .product { border: 1px solid #eee; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  .product img { max-width: 200px; border-radius: 6px; }
+  .muted { color: #666; font-size: .9rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #eee; }
+  .error { color: #7a1c12; font-size: .85rem; }
+  .badge { display:inline-block; padding: .15rem .5rem; background:#eee; border-radius:4px; font-size:.8rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="{{ url_for('index') }}"><strong>Cafe Shop</strong></a>
+  <form action="{{ url_for('search') }}" method="get" style="display:inline; margin:0;">
+    <input type="text" name="q" placeholder="Search products…" style="width:180px;">
+  </form>
+  <a href="{{ url_for('cart_view') }}">Cart ({{ cart_count }})</a>
+  <div class="nav-right">
+    {% if current_user %}
+      <span>Hi, {{ current_user.username }}</span>
+      <a href="{{ url_for('my_orders') }}">My Orders</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      {% if current_user.is_admin %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
+      <form action="{{ url_for('logout') }}" method="post" style="display:inline; margin:0;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" style="margin:0; padding:.25rem .5rem;">Logout</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in messages %}
+    <div class="flash {{ cat }}">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="card">
+  <h3>Products</h3>
+  <p><a class="btn" href="{{ url_for('admin_product_new') }}">+ New Product</a></p>
+  <table style="width:100%">
+    <tr><th align="left">Name</th><th>Price</th><th></th></tr>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>${{ '%.2f'|format(p.price) }}</td>
+      <td>
+        <a class="btn secondary" href="{{ url_for('admin_product_edit', pid=p.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('admin_product_delete', pid=p.id) }}" style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn danger" type="submit" onclick="return confirm('Delete product?')">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h3>All Orders</h3>
+  {% for o in orders %}
+  <div style="border-bottom:1px solid #eee;padding:.5rem 0">
+    <strong>#{{ o.id }}</strong> — {{ o.customer.username }} — ${{ '%.2f'|format(o.total) }}
+    <span class="muted">({{ o.created_at.strftime('%Y-%m-%d %H:%M') }}, card ending {{ o.card_last4 }})</span>
+    <ul>
+      {% for i in o.items %}<li>{{ i.product_name }} × {{ i.quantity }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% else %}<p>No orders yet.</p>{% endfor %}
+</div>
+
+<div class="card">
+  <h3>Comments</h3>
+  {% for c in comments %}
+  <div style="border-bottom:1px solid #eee;padding:.5rem 0">
+    <strong>{{ c.author.username }}</strong> on <em>{{ c.product.name }}</em>
+    <span class="muted">— {{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+    <p>{{ c.content }}</p>
+    <form method="post" action="{{ url_for('admin_comment_delete', cid=c.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn danger" type="submit">Remove Comment</button>
+    </form>
+  </div>
+  {% else %}<p>No comments yet.</p>{% endfor %}
+</div>
+{% endblock %}

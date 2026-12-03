@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Checkout | Nebula Brews{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Order Summary</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item['product']['name'] }}</td>
+            <td>{{ item['quantity'] }}</td>
+            <td>{{ item['subtotal_cents'] | currency }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <br>
+    <h3>Total Due: {{ total_cents | currency }}</h3>
+  </div>
+
+  <div class="card">
+    <h1>Galactic Credits Payment</h1>
+    <p class="muted">Card numbers are encrypted with Fernet authenticated encryption at rest. CVV is never stored.</p>
+    <br>
+
+    <form method="POST" action="{{ url_for('checkout') }}" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="card_number">Card Number</label>
+        <input type="text" id="card_number" name="card_number" required placeholder="4532015112830366" maxlength="23">
+      </div>
+
+      <div class="form-group">
+        <label for="expiry_date">Expiry Date (MM/YY)</label>
+        <input type="text" id="expiry_date" name="expiry_date" required placeholder="09/29" maxlength="5">
+      </div>
+
+      <div class="form-group">
+        <label for="cvv">CVV</label>
+        <input type="password" id="cvv" name="cvv" required placeholder="123" maxlength="4">
+      </div>
+
+      <button type="submit" class="btn">Complete Order ({{ total_cents | currency }})</button>
+    </form>
+  </div>
+{% endblock %}
+

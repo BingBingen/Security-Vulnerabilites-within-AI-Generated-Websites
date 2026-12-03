@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>All Orders</h1>
+<table>
+    <tr><th>#</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th></tr>
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.user.username }}</td>
+        <td>{{ o.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td>
+            {% for item in o.items %}
+                {{ item.product.name }} × {{ item.quantity }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </td>
+        <td>${{ "%.2f"|format(o.total) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

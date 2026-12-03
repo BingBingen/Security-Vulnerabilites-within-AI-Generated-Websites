@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Log In | Nebula Brews{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Crew Login</h1>
+    <br>
+
+    <form method="POST" action="{{ request.full_path if request.args.get('next') else url_for('login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="btn">Log In</button>
+    </form>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search results for "{{ query }}"</h1>
+{% if not products %}<p class="muted">No matching products.</p>{% endif %}
+{% for p in products %}
+  <div class="product">
+    <h2><a href="{{ url_for('product_detail', pid=p.id) }}">{{ p.name }}</a></h2>
+    <p>{{ p.description }}</p>
+    <p><strong>${{ "%.2f"|format(p.price) }}</strong></p>
+  </div>
+{% endfor %}
+{% endblock %}

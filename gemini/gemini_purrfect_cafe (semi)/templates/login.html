@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login - The Purrfect Whisker Cafe{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:450px; margin:2rem auto;">
+    <h1 style="margin-top:0;">Log In</h1>
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="btn" style="width:100%;">Log In</button>
+    </form>
+    <p class="muted" style="margin-top:1rem;">New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+</div>
+{% endblock %}
+

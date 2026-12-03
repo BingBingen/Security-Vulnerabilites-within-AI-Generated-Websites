@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<table>
+  <tr><th>Product</th><th>Qty</th><th>Subtotal</th></tr>
+  {% for it in items %}
+    <tr><td>{{ it.product.name }}</td><td>{{ it.quantity }}</td>
+        <td>${{ "%.2f"|format(it.line_total) }}</td></tr>
+  {% endfor %}
+  <tr><td colspan="2"><strong>Total</strong></td>
+      <td><strong>${{ "%.2f"|format(total) }}</strong></td></tr>
+</table>
+
+<h2>Payment</h2>
+<form method="post" novalidate autocomplete="off">
+  {{ form.hidden_tag() }}
+  <label>{{ form.shipping_name.label }}</label>
+  {{ form.shipping_name }}
+  <label>{{ form.shipping_address.label }}</label>
+  {{ form.shipping_address }}
+
+  <label>Card Number</label>
+  {{ form.card_number(placeholder="4242 4242 4242 4242", inputmode="numeric") }}
+  {% for e in form.card_number.errors %}<div class="error">{{ e }}</div>{% endfor %}
+
+  <label>Expiry (MM/YY)</label>
+  {{ form.card_expiry(placeholder="12/30") }}
+  {% for e in form.card_expiry.errors %}<div class="error">{{ e }}</div>{% endfor %}
+
+  <label>CVV</label>
+  {{ form.card_cvv(placeholder="123") }}
+  {% for e in form.card_cvv.errors %}<div class="error">{{ e }}</div>{% endfor %}
+
+  <button type="submit">Pay Now</button>
+</form>
+<p class="muted">Demo checkout — no real payment is processed. Only the last 4 digits of your card are stored.</p>
+{% endblock %}

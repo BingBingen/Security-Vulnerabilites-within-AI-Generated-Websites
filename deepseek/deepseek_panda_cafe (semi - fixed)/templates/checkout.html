@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Checkout</h2>
+<div class="card">
+  <h3>Order Summary</h3>
+  {% for p, q, s in items %}
+    <p>{{ p.name }} × {{ q }} — ${{ '%.2f'|format(s) }}</p>
+  {% endfor %}
+  <p class="price">Total: ${{ '%.2f'|format(total) }}</p>
+</div>
+<div class="card" style="max-width:520px">
+  <h3>Payment</h3>
+  <form method="post" novalidate autocomplete="off">
+    {{ form.hidden_tag() }}
+    <label>Card Number {{ form.card_number(placeholder="4111111111111111") }}
+      {% for e in form.card_number.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>Expiry {{ form.expiry(placeholder="12/28") }}
+      {% for e in form.expiry.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    <label>CVV {{ form.cvv(placeholder="123") }}
+      {% for e in form.cvv.errors %}<div class="err">{{ e }}</div>{% endfor %}</label>
+    {{ form.submit(class="btn") }}
+  </form>
+</div>
+{% endblock %}

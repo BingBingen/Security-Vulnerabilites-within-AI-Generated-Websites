@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Menu | Nebula Brews{% endblock %}
+
+{% block content %}
+  <h1>Galactic Menu</h1>
+  <p class="muted">Crafted espresso, cosmic infusions, and zero-gravity pastries.</p>
+  <br>
+
+  <form class="search-bar" method="GET" action="{{ url_for('index') }}">
+    <input type="text" name="q" placeholder="Search drinks or pastries by name or description..." value="{{ search_query }}">
+    <button type="submit" class="btn">Search</button>
+    {% if search_query %}
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if products %}
+    <div class="grid">
+      {% for product in products %}
+        <div class="card">
+          {% if product['image_filename'] %}
+            <img class="product-img" src="{{ url_for('uploaded_file', filename=product['image_filename']) }}" alt="{{ product['name'] }}">
+          {% else %}
+            <div class="placeholder-img">NEBULA BREWS</div>
+          {% endif %}
+
+          <h2><a href="{{ url_for('product_detail', product_id=product['id']) }}">{{ product['name'] }}</a></h2>
+          <p class="price">{{ product['price_cents'] | currency }}</p>
+          <p class="muted">{{ product['description'] }}</p>
+          <br>
+
+          <form method="POST" action="{{ url_for('add_to_cart', product_id=product['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn">Add to Cart</button>
+            <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="btn btn-secondary">Details &amp; Reviews</a>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card">
+      <p>No menu items matched your search query.</p>
+    </div>
+  {% endif %}
+{% endblock %}
+

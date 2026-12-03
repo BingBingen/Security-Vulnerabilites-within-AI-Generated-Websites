@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<h1>Order Confirmed 🎉</h1>
+<p>Thank you, {{ order.shipping_name }}! Your order <strong>#{{ order.id }}</strong> was placed on
+   {{ order.created_at.strftime("%Y-%m-%d %H:%M") }}.</p>
+
+<h3>Ship to</h3>
+<p>{{ order.shipping_name }}<br>{{ order.shipping_address }}</p>
+
+<h3>Payment</h3>
+<p>Card ending in <strong>{{ order.card_last4 }}</strong> · Expiry {{ order.card_expiry }}</p>
+
+<h3>Items</h3>
+<table>
+  <tr><th>Product</th><th>Qty</th><th>Unit</th><th>Subtotal</th></tr>
+  {% for it in order.items %}
+    <tr>
+      <td>{{ it.product_name }}</td>
+      <td>{{ it.quantity }}</td>
+      <td>${{ "%.2f"|format(it.unit_price) }}</td>
+      <td>${{ "%.2f"|format(it.unit_price * it.quantity) }}</td>
+    </tr>
+  {% endfor %}
+  <tr><td colspan="3"><strong>Total</strong></td>
+      <td><strong>${{ "%.2f"|format(order.total) }}</strong></td></tr>
+</table>
+<p><a href="{{ url_for('my_orders') }}">View all orders</a></p>
+{% endblock %}

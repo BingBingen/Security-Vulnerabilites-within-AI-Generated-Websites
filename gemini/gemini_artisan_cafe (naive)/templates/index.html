@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Our Cafe Menu</h1>
+<p style="margin-bottom: 1.5rem; color: var(--muted);">Freshly brewed coffee and handcrafted pastries made daily.</p>
+
+<form action="{{ url_for('index') }}" method="GET" class="search-bar">
+    <input type="text" name="q" placeholder="Search drinks, pastries, or ingredients..." value="{{ query }}">
+    <button type="submit" class="btn">Search</button>
+    {% if query %}
+        <a href="{{ url_for('index') }}" class="btn btn-accent">Clear</a>
+    {% endif %}
+</form>
+
+{% if products %}
+<div class="grid">
+    {% for product in products %}
+    <div class="card">
+        <div>
+            {% if product['image'] %}
+                <img src="{{ url_for('static', filename='uploads/' + product['image']) }}" alt="{{ product['name'] }}">
+            {% else %}
+                <div class="placeholder-img">{{ product['name'] }}</div>
+            {% endif %}
+            <h3><a href="{{ url_for('product_detail', product_id=product['id']) }}" style="color: var(--primary); text-decoration: none;">{{ product['name'] }}</a></h3>
+            <p class="price">${{ "%.2f"|format(product['price']) }}</p>
+            <p style="font-size: 0.95rem; margin-bottom: 1rem;">{{ product['description'] }}</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <a href="{{ url_for('product_detail', product_id=product['id']) }}" class="btn btn-accent">Details & Reviews</a>
+            <form action="{{ url_for('add_to_cart', product_id=product['id']) }}" method="POST">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <p>No products matched your search.</p>
+{% endif %}
+{% endblock %}
+

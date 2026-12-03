@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="section-box" style="max-width: 650px; margin: 0 auto;">
+    <h1 style="color: #155724;">Order Confirmed!</h1>
+    <p style="margin: 0.5rem 0 1.5rem;">Thank you for your order. We are preparing your items now.</p>
+
+    <p><strong>Order Number:</strong> #{{ order['id'] }}</p>
+    <p><strong>Date:</strong> {{ order['created_at'] }}</p>
+    <p><strong>Payment Card:</strong> Ending in {{ order['card_number'][-4:] }}</p>
+
+    <table style="margin-top: 1.5rem;">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item['name'] }}</td>
+                <td>{{ item['quantity'] }}</td>
+                <td>${{ "%.2f"|format(item['price'] * item['quantity']) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="text-align: right;">Total Paid: ${{ "%.2f"|format(order['total_price']) }}</h3>
+    <div style="margin-top: 1.5rem;">
+        <a href="{{ url_for('orders') }}" class="btn">View All My Orders</a>
+        <a href="{{ url_for('index') }}" class="btn btn-accent">Back to Menu</a>
+    </div>
+</div>
+{% endblock %}
+

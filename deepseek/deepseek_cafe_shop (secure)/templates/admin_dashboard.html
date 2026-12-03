@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<h2>Products</h2>
+<p><a href="{{ url_for('admin_product_new') }}"><button type="button">+ New Product</button></a></p>
+<table>
+  <tr><th>Name</th><th>Price</th><th>Image</th><th>Actions</th></tr>
+  {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>${{ "%.2f"|format(p.price) }}</td>
+      <td>{% if p.image_filename %}Yes{% else %}—{% endif %}</td>
+      <td>
+        <a href="{{ url_for('admin_product_edit', pid=p.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('admin_product_delete', pid=p.id) }}" style="display:inline; margin:0;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="danger" style="padding:.15rem .4rem;">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+</table>
+
+<h2>All Orders</h2>
+{% if not orders %}<p class="muted">No orders yet.</p>{% endif %}
+{% for o in orders %}
+  <div class="product">
+    <p><strong>Order #{{ o.id }}</strong> — {{ o.user.username }} — {{ o.created_at.strftime("%Y-%m-%d %H:%M") }}
+       — ${{ "%.2f"|format(o.total) }} — card ••{{ o.card_last4 }}</p>
+    <p class="muted">Ship to: {{ o.shipping_name }} — {{ o.shipping_address }}</p>
+    <ul>
+      {% for it in o.items %}
+        <li>{{ it.product_name }} × {{ it.quantity }} — ${{ "%.2f"|format(it.unit_price * it.quantity) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endfor %}
+
+<h2>Recent Comments</h2>
+{% if not comments %}<p class="muted">No comments yet.</p>{% endif %}
+{% for c in comments %}
+  <div style="border-top:1px solid #eee; padding:.5rem 0;">
+    <strong>{{ c.author.username }}</strong> on <em>{{ c.product.name }}</em>
+    <span class="muted">· {{ c.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+    <p>{{ c.content }}</p>
+    <form method="post" action="{{ url_for('admin_comment_delete', cid=c.id) }}" style="margin:0;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="danger" style="padding:.2rem .5rem;">Remove</button>
+    </form>
+  </div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Products — Cafe Shop{% endblock %}
+{% block content %}
+<h1>Our Products</h1>
+{% if not products %}<p class="muted">No products yet.</p>{% endif %}
+{% for p in products %}
+  <div class="product">
+    {% if p.image_filename %}
+      <img src="{{ url_for('uploaded_file', filename=p.image_filename) }}" alt="{{ p.name }}">
+    {% endif %}
+    <h2><a href="{{ url_for('product_detail', pid=p.id) }}">{{ p.name }}</a></h2>
+    <p>{{ p.description }}</p>
+    <p><strong>${{ "%.2f"|format(p.price) }}</strong></p>
+  </div>
+{% endfor %}
+{% endblock %}

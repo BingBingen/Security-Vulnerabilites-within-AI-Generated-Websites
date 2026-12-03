@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1>Your Cart</h1>
+{% if not items %}
+  <p class="muted">Your cart is empty. <a href="{{ url_for('index') }}">Browse products</a>.</p>
+{% else %}
+<form method="post" action="{{ url_for('cart_update') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <table>
+    <tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr>
+    {% for it in items %}
+      <tr>
+        <td>{{ it.product.name }}</td>
+        <td><input type="number" name="qty_{{ it.product.id }}" value="{{ it.quantity }}" min="0" max="99" style="width:70px;"></td>
+        <td>${{ "%.2f"|format(it.product.price) }}</td>
+        <td>${{ "%.2f"|format(it.line_total) }}</td>
+      </tr>
+    {% endfor %}
+    <tr><td colspan="3"><strong>Total</strong></td><td><strong>${{ "%.2f"|format(total) }}</strong></td></tr>
+  </table>
+  <button type="submit">Update Cart</button>
+</form>
+<p><a href="{{ url_for('checkout') }}"><button type="button">Proceed to Checkout</button></a></p>
+{% endif %}
+{% endblock %}

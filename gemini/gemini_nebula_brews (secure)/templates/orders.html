@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}My Orders | Nebula Brews{% endblock %}
+
+{% block content %}
+  <h1>My Past Orders</h1>
+  <br>
+
+  {% if detailed_orders %}
+    {% for entry in detailed_orders %}
+      <div class="card">
+        <h3>
+          Order #{{ entry['order']['id'] }} &mdash; {{ entry['order']['total_cents'] | currency }}
+        </h3>
+        <p class="muted">
+          Date: {{ entry['order']['created_at'][:16].replace('T', ' ') }} UTC |
+          Card ending in •••• {{ entry['order']['card_last4'] }} |
+          <a href="{{ url_for('order_confirmation', order_id=entry['order']['id']) }}">Receipt</a>
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Unit Price</th>
+              <th>Qty</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in entry['items'] %}
+              <tr>
+                <td>{{ item['product_name_snapshot'] }}</td>
+                <td>{{ item['unit_price_cents'] | currency }}</td>
+                <td>{{ item['quantity'] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <p class="muted">You haven't placed any orders yet.</p>
+      <br>
+      <a href="{{ url_for('index') }}" class="btn">Explore the Menu</a>
+    </div>
+  {% endif %}
+{% endblock %}
+

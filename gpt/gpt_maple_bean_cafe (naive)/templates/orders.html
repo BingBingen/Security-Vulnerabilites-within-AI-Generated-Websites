@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Your orders</h1>{% for o in orders %}<article class="line"><a href="{{ url_for('order',oid=o.id) }}">Order #{{ o.id }}</a><span>{{ o.created }} · {{ o.total|money }}</span></article>{% else %}<p>No previous orders.</p>{% endfor %}{% endblock %}

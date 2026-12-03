@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>My Previous Orders</h1>
+
+{% if orders_with_items %}
+    {% for entry in orders_with_items %}
+    <div class="section-box" style="margin-top: 1.5rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+            <div>
+                <strong>Order #{{ entry['order']['id'] }}</strong>
+                <span class="meta"> • Placed on {{ entry['order']['created_at'] }}</span>
+            </div>
+            <strong>Total: ${{ "%.2f"|format(entry['order']['total_price']) }}</strong>
+        </div>
+        <ul>
+            {% for item in entry['items'] %}
+                <li style="margin-left: 1.2rem;">{{ item['quantity'] }}x {{ item['name'] }} (${{ "%.2f"|format(item['price']) }} each)</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+{% else %}
+    <p style="margin-top: 1rem;">You haven't placed any orders yet.</p>
+{% endif %}
+{% endblock %}
+

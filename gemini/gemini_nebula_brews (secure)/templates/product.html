@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }} | Nebula Brews{% endblock %}
+
+{% block content %}
+  <div class="card">
+    {% if product['image_filename'] %}
+      <img class="product-img" src="{{ url_for('uploaded_file', filename=product['image_filename']) }}" alt="{{ product['name'] }}">
+    {% else %}
+      <div class="placeholder-img">NEBULA BREWS</div>
+    {% endif %}
+
+    <h1>{{ product['name'] }}</h1>
+    <p class="price">{{ product['price_cents'] | currency }}</p>
+    <p>{{ product['description'] }}</p>
+    <br>
+
+    <form method="POST" action="{{ url_for('add_to_cart', product_id=product['id']) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" value="1" min="1" max="20">
+      </div>
+      <button type="submit" class="btn">Add to Cart</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Crew Logs &amp; Comments</h2>
+    <br>
+
+    {% if current_user %}
+      <form method="POST" action="{{ url_for('product_detail', product_id=product['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-group">
+          <label for="content">Leave a comment as {{ current_user['username'] }}</label>
+          <textarea id="content" name="content" rows="3" maxlength="1000" required placeholder="Share your tasting notes..."></textarea>
+        </div>
+        <button type="submit" class="btn">Post Comment</button>
+      </form>
+      <br>
+    {% else %}
+      <p class="muted"><a href="{{ url_for('login', next=url_for('product_detail', product_id=product['id'])) }}">Log in</a> to leave a comment on this item.</p>
+      <br>
+    {% endif %}
+
+    {% if comments %}
+      {% for comment in comments %}
+        <div class="card">
+          <strong>{{ comment['username'] }}</strong>
+          {% if comment['is_admin'] %}
+            <span class="badge-admin">Commander</span>
+          {% endif %}
+          <span class="muted"> &bull; {{ comment['created_at'][:16].replace('T', ' ') }} UTC</span>
+          <p>{{ comment['content'] }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No transmissions yet. Be the first to review this item!</p>
+    {% endif %}
+  </div>
+{% endblock %}
+

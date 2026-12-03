@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Cafe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index') }}" class="brand">Artisan Cafe</a>
+        <nav>
+            <a href="{{ url_for('index') }}">Menu</a>
+            <a href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('orders') }}">My Orders</a>
+                <a href="{{ url_for('profile') }}">Profile ({{ session.get('username') }})</a>
+                {% if session.get('is_admin') %}
+                    <a href="{{ url_for('admin') }}" style="color: #f3c68f;">Admin Dashboard</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
+

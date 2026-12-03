@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if mode == "edit" else "New" }} Product{% endblock %}
+{% block content %}
+<h1>{{ "Edit" if mode == "edit" else "New" }} Product</h1>
+<form method="post" enctype="multipart/form-data" novalidate>
+  {{ form.hidden_tag() }}
+  <label>{{ form.name.label }}</label>
+  {{ form.name }}
+  <label>{{ form.description.label }}</label>
+  {{ form.description(rows=4) }}
+  <label>{{ form.price.label }}</label>
+  {{ form.price(step="0.01") }}
+  <label>{{ form.image.label }}</label>
+  {{ form.image(accept="image/*") }}
+  {% if mode == "edit" and product.image_filename %}
+    <p class="muted">Current: {{ product.image_filename }}</p>
+  {% endif %}
+  <button type="submit">Save</button>
+  <a href="{{ url_for('admin_dashboard') }}"><button type="button" style="background:#888;">Cancel</button></a>
+</form>
+{% endblock %}

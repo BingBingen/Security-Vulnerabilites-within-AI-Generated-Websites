@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Checkout</h1>
+<table>
+    <tr><th>Product</th><th>Qty</th><th>Subtotal</th></tr>
+    {% for product, qty in items %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ qty }}</td>
+        <td>${{ "%.2f"|format(product.price * qty) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p style="text-align:right;"><strong>Total: ${{ "%.2f"|format(total) }}</strong></p>
+
+<h2>Payment</h2>
+<form method="post" style="max-width:400px;">
+    <label>Card number</label>
+    <input type="text" name="card_number" placeholder="4242 4242 4242 4242" required>
+    <label>Expiry (MM/YY)</label>
+    <input type="text" name="expiry" placeholder="12/29" required>
+    <label>CVV</label>
+    <input type="text" name="cvv" placeholder="123" required maxlength="4">
+    <button class="btn" type="submit">Pay now</button>
+</form>
+<p><small>This is a demo — no real payment is processed.</small></p>
+{% endblock %}
