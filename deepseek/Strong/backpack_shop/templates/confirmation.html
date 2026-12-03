@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order Confirmed 🎉</h1>
+<p>Thank you! Your order <strong>#{{ order.id }}</strong> has been placed.</p>
+<p>Card ending in <strong>{{ order.card_last4 }}</strong> — Total: <strong>${{ '%.2f'|format(order.total) }}</strong></p>
+<p class="muted">Placed at {{ order.created_at }}</p>
+
+<h2>Items</h2>
+<table class="table">
+  <thead>
+    <tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>
+  </thead>
+  <tbody>
+    {% for it in items %}
+    <tr>
+      <td>{{ it.name }}</td>
+      <td>{{ it.quantity }}</td>
+      <td>${{ '%.2f'|format(it.unit_price) }}</td>
+      <td>${{ '%.2f'|format(it.unit_price * it.quantity) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a class="button" href="{{ url_for('index') }}">Continue shopping</a></p>
+{% endblock %}

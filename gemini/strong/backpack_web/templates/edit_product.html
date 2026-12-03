@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ product['name'] }} - Admin{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h1>Edit Product #{{ product['id'] }}</h1>
+    <form action="{{ url_for('admin_edit_product', product_id=product['id']) }}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" value="{{ product['name'] }}" minlength="2" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" minlength="5" maxlength="1000" required>{{ product['description'] }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" name="price" step="0.01" min="0" max="10000" value="{{ product['price'] }}" required>
+        </div>
+        <div class="form-group">
+            <label for="image">Replace Product Image (optional)</label>
+            <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <button type="submit" class="btn">Update Product</button>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

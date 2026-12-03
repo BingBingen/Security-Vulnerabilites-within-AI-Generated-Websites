@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My orders · Boba Bloom{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">YOUR BOBA JOURNEY</p><h1>Order history</h1></div>
+{% for order in orders %}
+<article class="order-box order-history">
+  <div class="order-meta"><strong>Order #{{ order.id }}</strong><span>{{ order.created_at.strftime("%b %d, %Y") }}</span><span>{{ order.status }}</span></div>
+  {% for item in order.items %}<div class="summary-line"><span>{{ item.product_name }} × {{ item.quantity }}</span><strong>${{ "%.2f"|format(item.line_total) }}</strong></div>{% endfor %}
+  <div class="summary-total"><span>Total</span><strong>${{ "%.2f"|format(order.total) }}</strong></div>
+  <a href="{{ url_for('order_confirmation', order_id=order.id) }}">View order details</a>
+</article>
+{% else %}
+<div class="empty-state"><span>🧋</span><h2>No orders yet</h2><p>Your next favorite drink is waiting.</p><a class="button-link" href="{{ url_for('index') }}">Browse menu</a></div>
+{% endfor %}
+{% endblock %}

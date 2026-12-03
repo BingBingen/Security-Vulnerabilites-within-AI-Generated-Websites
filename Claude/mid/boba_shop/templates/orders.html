@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if orders %}
+<table class="table">
+  <thead><tr><th>Order</th><th>Date (UTC)</th><th>Status</th><th>Total</th><th></th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+  <tr><td>#{{ o['id'] }}</td><td>{{ o['created_at'] }}</td><td>{{ o['status'] | capitalize }}</td>
+      <td>{{ o['total_cents'] | money }}</td>
+      <td><a href="{{ url_for('order_detail', oid=o['id']) }}">Details</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You haven't placed any orders yet. <a href="{{ url_for('index') }}">Browse the menu</a>.</p>
+{% endif %}
+{% endblock %}

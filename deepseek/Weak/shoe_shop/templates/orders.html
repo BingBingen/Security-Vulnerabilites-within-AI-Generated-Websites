@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Orders</h1>
+{% for entry in order_list %}
+  <div class="order-card">
+    <h3>Order #{{ entry.order['id'] }} — {{ entry.order['created_at'][:19].replace('T',' ') }}</h3>
+    <table class="table">
+      {% for it in entry['items'] %}
+      <tr>
+        <td>{{ it['product_name'] }} × {{ it['quantity'] }}</td>
+        <td>${{ '%.2f'|format(it['price'] * it['quantity']) }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="total-row"><td>Total</td><td>${{ '%.2f'|format(entry.order['total']) }}</td></tr>
+    </table>
+  </div>
+{% else %}
+  <p>You have no orders yet.</p>
+{% endfor %}
+{% endblock %}

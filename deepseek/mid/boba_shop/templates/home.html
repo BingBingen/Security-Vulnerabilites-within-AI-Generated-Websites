@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Our Menu</h1>
+<div class="grid">
+  {% for p in products %}
+    <div class="card">
+      <h2><a href="{{ url_for('product', pid=p.id) }}">{{ p.name }}</a></h2>
+      <p>{{ p.description }}</p>
+      <p class="price">${{ '%.2f' % p.price }}</p>
+      <form method="post" action="{{ url_for('add_to_cart', pid=p.id) }}">
+        <button type="submit">Add to Cart</button>
+      </form>
+      <a href="{{ url_for('product', pid=p.id) }}" class="more">View &amp; Comment &rarr;</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

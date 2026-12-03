@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Checkout{% endblock %}
+{% block content %}<p class="eyebrow">ONE LAST STEP</p><h1>Checkout</h1>
+<div class="checkout-layout"><section class="form-card wide"><h2>Demo payment details</h2><div class="notice">Demo checkout only. No real charge is made. Card number, expiry, and CVV are used for this request only and are not saved.</div>
+<form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<label>Name on card</label><input name="card_name" autocomplete="cc-name" required>
+<label>Card number</label><input name="card_number" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" required minlength="13" maxlength="23">
+<div class="two-fields"><div><label>Expiry date</label><input name="expiry" autocomplete="cc-exp" placeholder="MM/YY" required></div><div><label>CVV</label><input name="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" required minlength="3" maxlength="4"></div></div>
+<button class="full-button">Place order · {{ total|money }}</button></form></section>
+<aside class="order-summary"><h2>Order summary</h2>{% for item in items %}<div class="summary-line"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>{{ item.subtotal|money }}</strong></div>{% endfor %}<div class="summary-total"><span>Total</span><strong>{{ total|money }}</strong></div></aside></div>{% endblock %}

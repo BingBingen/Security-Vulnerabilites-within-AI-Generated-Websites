@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Shop shoes | Sole & Style{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">FIND YOUR NEXT FAVORITE</p><h1>Good shoes.<br><em>Great days.</em></h1>
+  <p>Everyday essentials and standout styles, made to move with you.</p></div>
+  <div class="hero-art"><span>STEP<br>INTO<br>STYLE.</span></div>
+</section>
+<form class="search" method="get" action="{{ url_for('index') }}">
+  <input name="q" value="{{ term }}" placeholder="Search shoes by name or description">
+  <button>Search</button>
+  {% if term %}<a href="{{ url_for('index') }}">Clear</a>{% endif %}
+</form>
+<div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>{% if term %}Search results{% else %}Shop all shoes{% endif %}</h2></div><span>{{ products|length }} styles</span></div>
+<div class="product-grid">
+{% for product in products %}
+  <article class="product-card">
+    <a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-image">
+      {% if product.image_filename %}<img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="{{ product.name }}">
+      {% else %}<div class="shoe-placeholder"><span>SS</span></div>{% endif %}
+    </a>
+    <div class="product-info">
+      <div><h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3><p>{{ product.description|truncate(95) }}</p></div>
+      <div class="product-buy"><strong>${{ "%.2f"|format(product.price) }}</strong>
+        <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="quantity" value="1">
+          <button class="small-button">Add +</button>
+        </form>
+      </div>
+    </div>
+  </article>
+{% else %}<p>No products found. Try another search.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Menu · Boba Bloom Café{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">A LITTLE JOY IN EVERY SIP</p>
+    <h1>Your next favorite<br><span>boba is waiting.</span></h1>
+    <p>Handcrafted teas, creamy classics, and chewy pearls made for happy moments.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">🧋</div>
+</section>
+<section class="section-heading">
+  <div><p class="eyebrow">FRESHLY SHAKEN</p><h2>Our menu</h2></div>
+  <form class="search" method="get" action="{{ url_for('index') }}">
+    <label class="sr-only" for="q">Search products</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Search drinks..." maxlength="100">
+    <button type="submit">Search</button>
+  </form>
+</section>
+{% if products %}
+<div class="product-grid">
+  {% for product in products %}
+  <article class="product-card">
+    <a class="product-image" href="{{ url_for('product_detail', product_id=product.id) }}">
+      {% if product.image_filename %}
+        <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="{{ product.name }}">
+      {% else %}
+        <span aria-hidden="true">🧋</span>
+      {% endif %}
+    </a>
+    <div class="product-info">
+      <h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+      <p>{{ product.description }}</p>
+      <div class="product-bottom">
+        <strong>${{ "%.2f"|format(product.price) }}</strong>
+        <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="small-button" type="submit">Add to cart +</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><span>🔎</span><h3>No drinks found</h3><p>Try another name or description.</p><a href="{{ url_for('index') }}">See the full menu</a></div>
+{% endif %}
+{% endblock %}

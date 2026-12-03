@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('home') }}">&larr; Back to menu</a>
+<h1>{{ product.name }}</h1>
+<p>{{ product.description }}</p>
+<p class="price">${{ '%.2f' % product.price }}</p>
+<form method="post" action="{{ url_for('add_to_cart', pid=product.id) }}">
+  <button type="submit">Add to Cart</button>
+</form>
+<hr>
+<h2>Comments</h2>
+{% if current_user.is_authenticated %}
+  <form method="post" class="form">
+    <label>Leave a comment
+      <textarea name="content" rows="3" required></textarea>
+    </label>
+    <button type="submit">Post Comment</button>
+  </form>
+{% else %}
+  <p><a href="{{ url_for('login') }}">Log in</a> to leave a comment.</p>
+{% endif %}
+{% if comments %}
+  <ul class="comments">
+    {% for c in comments %}
+      <li>
+        <strong>{{ c.author.username }}</strong>
+        <span class="time">{{ c.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+        <p>{{ c.content }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No comments yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ 'Edit' if product else 'Add' }} product{% endblock %}
+{% block content %}<div class="form-wrap wide"><p class="eyebrow">STORE MANAGEMENT</p><h1>{{ 'Edit product' if product else 'Add a product' }}</h1>
+<form method="post" enctype="multipart/form-data" class="panel"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Product name<input name="name" required maxlength="120" value="{{ product.name if product else '' }}"></label>
+<label>Description<textarea name="description" rows="5" required>{{ product.description if product else '' }}</textarea></label>
+<label>Price (USD)<input type="number" name="price" min="0" step="0.01" required value="{{ '%.2f'|format(product.price) if product else '' }}"></label>
+<label>Product image <small>PNG, JPG, GIF, or WEBP · max 5 MB</small><input type="file" name="image" accept=".png,.jpg,.jpeg,.gif,.webp"></label>
+<button class="wide-button">Save product</button></form></div>{% endblock %}

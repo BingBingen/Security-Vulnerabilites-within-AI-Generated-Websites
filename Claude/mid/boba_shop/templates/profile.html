@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>My profile</h1>
+  <form method="post">
+    {{ csrf() }}
+    <label>Username <input name="username" value="{{ username }}" required minlength="3" maxlength="30" autocomplete="username"></label>
+    <label>Email <input type="email" name="email" value="{{ email }}" required maxlength="254" autocomplete="email"></label>
+    <label>New password (leave blank to keep current) <input type="password" name="new_password" maxlength="128" autocomplete="new-password"></label>
+    <label>Confirm new password <input type="password" name="confirm" maxlength="128" autocomplete="new-password"></label>
+    <hr>
+    <label>Current password (required to save changes) <input type="password" name="current_password" required maxlength="128" autocomplete="current-password"></label>
+    <button type="submit">Save changes</button>
+  </form>
+</section>
+{% endblock %}

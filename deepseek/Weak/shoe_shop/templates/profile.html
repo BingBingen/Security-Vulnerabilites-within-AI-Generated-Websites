@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Profile</h1>
+<form method="post" class="form">
+  <label>Username <input type="text" name="username" value="{{ user['username'] }}" required></label>
+  <label>Email <input type="email" name="email" value="{{ user['email'] }}" required></label>
+  <label>New Password (leave blank to keep current)
+    <input type="password" name="password" placeholder="••••••">
+  </label>
+  <button type="submit">Save Changes</button>
+</form>
+{% endblock %}

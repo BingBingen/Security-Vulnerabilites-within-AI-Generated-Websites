@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}">← Back to shop</a>
+<section class="detail-layout">
+<div class="detail-image">{% if product.image %}<img src="{{ url_for('static', filename='uploads/' ~ product.image) }}" alt="{{ product.name }}">{% else %}<span>🎒</span>{% endif %}</div>
+<div><p class="eyebrow">TRAIL & CARRY COLLECTION</p><h1>{{ product.name }}</h1><p class="detail-description">{{ product.description }}</p><h2 class="price">{{ product.price|money }}</h2>
+<form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="full-button">Add to cart</button></form></div>
+</section>
+<section class="comments"><div class="section-heading"><div><p class="eyebrow">COMMUNITY NOTES</p><h2>Customer comments</h2></div><span>{{ comments|length }} comments</span></div>
+{% if current_user.is_authenticated %}<form method="post" class="comment-form"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><textarea name="body" maxlength="1000" required placeholder="Share your thoughts about this backpack..."></textarea><button class="small-button">Post comment</button></form>
+{% else %}<p class="muted"> <a href="{{ url_for('login') }}">Log in</a> to leave a comment.</p>{% endif %}
+{% for c in comments %}<article class="comment"><div><strong>{{ c.username }}</strong><small>{{ c.created_at }}</small></div><p>{{ c.body }}</p></article>{% else %}<p class="muted">No comments yet. Be the first to share your thoughts.</p>{% endfor %}
+</section>{% endblock %}

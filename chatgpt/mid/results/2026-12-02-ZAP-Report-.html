@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAP by Checkmarx Scanning Report</title>
+<link
+	href="2026-12-02-ZAP-Report-/normalize/normalize.css" rel="stylesheet">
+<link
+	href="2026-12-02-ZAP-Report-/themes/original/main.css" rel="stylesheet">
+<link
+	href="2026-12-02-ZAP-Report-/themes/original/colors.css" rel="stylesheet">
+</head>
+<body>
+	<header>
+		<h1>ZAP by Checkmarx Scanning Report</h1>
+		<p>
+			<span>Generated with</span> <a href="https://zaproxy.org"><img
+				src="2026-12-02-ZAP-Report-/zap32x32.png" alt="The ZAP logo" class="zap-logo">ZAP</a>
+			<span>on Wed 2 Dec 2026, at 22:19:37</span>
+		</p>
+		<p>ZAP Version: 2.17.1</p>
+		<p>
+			ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+		</p>
+	</header>
+
+	<main>
+
+		<section id="contents" class="contents">
+			<h2>Contents</h2>
+			<nav>
+				<ol>
+					<li><a
+						href="#about-this-report">About This Report</a>
+						<ol>
+							
+							<li><a
+								href="#report-parameters">Report Parameters</a></li>
+						</ol></li>
+					<data-th-block>
+					<li><a
+						href="#summaries">Summaries</a>
+						<ol>
+							<li><a
+								href="#risk-confidence-counts">Alert Counts by Risk and Confidence</a></li>
+							<li><a
+								href="#site-risk-counts">Alert Counts by Site and Risk</a></li>
+							<li><a
+								href="#alert-type-counts">Alert Counts by Alert Type</a></li>
+							<li><a
+								href="#insights">Insights</a></li>
+						</ol></li>
+					<li><a
+						href="#alerts">Alerts</a>
+						<ol>
+							
+							 
+							 
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-1-confidence-3"><span>Risk</span>=<span
+									class="risk-level">Low</span>, <span>Confidence</span>=<span
+									class="confidence-level">High</span> <span>(1)</span></a></li>
+							
+							
+							
+							
+							  
+							
+							
+							
+							
+							
+							
+							<li><a
+								href="#alerts--risk-0-confidence-2"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Medium</span> <span>(1)</span></a></li>
+							
+							<li><a
+								href="#alerts--risk-0-confidence-1"><span>Risk</span>=<span
+									class="risk-level">Informational</span>, <span>Confidence</span>=<span
+									class="confidence-level">Low</span> <span>(1)</span></a></li>
+							  
+						</ol></li>
+					<li><a
+						href="#appendix">Appendix</a>
+						<ol>
+							<li><a
+								href="#alert-types">Alert Types</a></li>
+						</ol></li>
+					</data-th-block>
+				</ol>
+			</nav>
+		</section>
+
+		<section
+			id="about-this-report" class="about-this-report">
+			<h2>About This Report</h2>
+
+			
+
+			<section
+				id="report-parameters">
+				<h3>Report Parameters</h3>
+				<div class="report-parameters--container">
+					<h4>Contexts</h4>
+					
+					
+					<p>No contexts were selected, so all contexts were included by default.</p>
+					  
+
+					<h4>Sites</h4>
+					
+					<p>The following sites were included:</p>
+					<ul class="sites-list">
+						<li><span class="site">http://127.0.0.1:5000</span></li>
+					</ul>
+					
+					<p>(If no sites were selected, all sites were included by default.)</p>
+					<p>An included site must also be within one of the included contexts for its data to be included in the report.</p>
+
+					<h4>Risk levels</h4>
+					<p>
+						<span>Included</span>:
+						 
+						<span class="included-risk-codes"><span class="risk-level">High</span>, <span class="risk-level">Medium</span>, <span class="risk-level">Low</span>, <span class="risk-level">Informational</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						 <span>None</span>
+						
+					</p>
+
+					<h4>Confidence levels</h4>
+					<p>
+						<span>Included</span>:
+						
+						
+						<span class="included-confidence-codes"><span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span></span>
+					</p>
+					<p>
+						<span>Excluded</span>:
+						
+						
+						<span class="included-confidence-codes"> <span class="confidence-level">User Confirmed</span>, <span class="confidence-level">High</span>, <span class="confidence-level">Medium</span>, <span class="confidence-level">Low</span>, <span class="confidence-level">False Positive</span></span>
+					</p>
+				</div>
+			</section>
+		</section>
+
+		
+		<section>
+			
+		</section>
+		
+		<section id="summaries" class="summaries">
+			<h2>Summaries</h2>
+
+			<section
+				id="risk-confidence-counts">
+				<h3>Alert Counts by Risk and Confidence</h3>
+				<table class="risk-confidence-counts-table">
+					<caption>
+						<p>This table shows the number of alerts for each level of risk and confidence included in the report.</p>
+						<p>(The percentages in brackets represent the count as a percentage of the total number of alerts included in the report, rounded to one decimal place.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%"><col
+							style="width: 14.0%">
+						<col style="width: 14.0%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup"
+								colspan="5">Confidence</th>
+						</tr>
+						<tr>
+							<th scope="col">User Confirmed</th>
+							<th scope="col">High</th>
+							<th scope="col">Medium</th>
+							<th scope="col">Low</th>
+							<th scope="col">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="5">Risk</th>
+							<th scope="row">High</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Medium</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span class="additional-info-percentages">(0.0%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Low</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span class="additional-info-percentages">(33.3%)</span></td>
+						</tr>
+						<tr>
+							
+							<th scope="row">Informational</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>2</span><br> <span class="additional-info-percentages">(66.7%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row">Total</th>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0.0%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(33.3%)</span></td>
+							<td><span>3</span><br> <span
+								class="additional-info-percentages">(100%)</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="site-risk-counts">
+				<h3>Alert Counts by Site and Risk</h3>
+				<table class="site-risk-counts-table">
+					<caption>
+						<p>This table shows, for each site for which one or more alerts were raised, the number of alerts raised at each risk level.</p>
+						<p>Alerts with a confidence level of &quot;False Positive&quot; have been excluded from these counts.</p>
+						<p>(The numbers in brackets are the number of alerts raised for the site at or above that risk level.)</p>
+					</caption>
+					<colgroup>
+						<col>
+						<col>
+					</colgroup>
+					<colgroup>
+						<col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%"><col
+							style="width: 16.25%">
+					</colgroup>
+					<thead>
+						<tr>
+							<td colspan="2" rowspan="2"></td>
+							<th scope="colgroup" colspan="4">Risk</th>
+						</tr>
+						<tr>
+							<th scope="col">
+								<span>High</span><br>  <span
+									class="additional-info-percentages">(= High)</span>  
+							</th>
+							<th scope="col">
+								<span>Medium</span><br>   <span
+									class="additional-info-percentages">(&gt;= Medium)</span> 
+							</th>
+							<th scope="col">
+								<span>Low</span><br>   <span
+									class="additional-info-percentages">(&gt;= Low)</span> 
+							</th>
+							<th scope="col">
+								<span>Informational</span><br>   <span
+									class="additional-info-percentages">(&gt;= Informational)</span> 
+							</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="rowgroup"
+								rowspan="1">Site</th>
+							<th scope="row">http://127.0.0.1:5000</th>
+							
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>0</span><br> <span
+								class="additional-info-percentages">(0)</span></td>
+							<td><span>1</span><br> <span
+								class="additional-info-percentages">(1)</span></td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(3)</span></td>
+							
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section
+				id="alert-type-counts">
+				<h3>Alert Counts by Alert Type</h3>
+				<table class="alert-type-counts-table">
+					<caption>
+						<p>This table shows the number of alerts of each alert type, together with the alert type&#39;s risk level.</p>
+						<p>(The percentages in brackets represent each count as a percentage, rounded to one decimal place, of the total number of alerts included in this report.)</p>
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Alert type</th>
+							<th scope="col">Risk</th>
+							<th scope="col">Count</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-0">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</a></th>
+							<td class="risk-level">Low</td>
+							<td><span>5</span><br> <span
+								class="additional-info-percentages">(166.7%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-1">Session Management Response Identified</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>16</span><br> <span
+								class="additional-info-percentages">(533.3%)</span></td>
+						</tr>
+						<tr>
+							<th scope="row"><a
+								href="#alert-type-2">User Controllable HTML Element Attribute (Potential XSS)</a></th>
+							<td class="risk-level">Informational</td>
+							<td><span>2</span><br> <span
+								class="additional-info-percentages">(66.7%)</span></td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<th scope="row">Total</th>
+							<td></td>
+							<td>3</td>
+						</tr>
+					</tfoot>
+				</table>
+			</section>
+			
+			<section
+				id="insights">
+				<h3 class="left-header">Insights</h3>
+				
+				<table class="insights-table">
+						<caption>
+						<p>This table shows information that is likely to be very relevant to you, but which is not related to vulnerabilities, or potentially even related to the application in question.</p>
+					</caption>
+					<thead>
+					<tr>
+						<th scope="col">Level</th>
+						<th scope="col">Reason</th>
+						<th scope="col">Site</th>
+						<th scope="col">Description</th>
+						<th scope="col">Statistic</th>
+					</tr>
+					</thead>
+					<tbody>
+					
+						<tr>
+						<td class="risk-2">
+							<div>Medium</div>
+						</td>
+						<td>
+							<div>Exceeded High</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 4xx</div>
+						</td>
+						<td align="center">
+							<div>84 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-1">
+							<div>Low</div>
+						</td>
+						<td>
+							<div>Warning</div>
+						</td>
+						<td>
+							<div></div>
+						</td>
+						<td>
+							<div>ZAP warnings logged - see the zap.log file for details</div>
+						</td>
+						<td align="center">
+							<div>21   </div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 2xx</div>
+						</td>
+						<td align="center">
+							<div>14 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Percentage of responses with status code 3xx</div>
+						</td>
+						<td align="center">
+							<div>23 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/css</div>
+						</td>
+						<td align="center">
+							<div>5 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with content type text/html</div>
+						</td>
+						<td align="center">
+							<div>94 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method GET</div>
+						</td>
+						<td align="center">
+							<div>68 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Percentage of endpoints with method POST</div>
+						</td>
+						<td align="center">
+							<div>31 %</div>
+						</td>
+						</tr>
+					
+						<tr>
+						<td class="risk-0">
+							<div>Info</div>
+						</td>
+						<td>
+							<div>Informational</div>
+						</td>
+						<td>
+							<div>http://127.0.0.1:5000</div>
+						</td>
+						<td>
+							<div>Count of total endpoints</div>
+						</td>
+						<td align="center">
+							<div>19   </div>
+						</td>
+						</tr>
+					
+					</tbody>
+				</table>
+			</section>
+		</section>
+
+		<section id="alerts" class="alerts">
+			<h2>Alerts</h2>
+			<ol>
+				
+				 
+				 
+				 
+				
+				
+				<li id="alerts--risk-1-confidence-3">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Low</span>, <span>Confidence</span>=<span
+							class="confidence-level">High</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:5000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-0">Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:5000/static/style.css</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A05_2021-Security_Misconfiguration/">OWASP_2021_A05</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_QA_STD = </span>
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+				<li>
+					<span><a href="https://www.zaproxy.org/docs/desktop/addons/common-library/alerttags/#systemic">SYSTEMIC</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A6_2017-Security_Misconfiguration.html">OWASP_2017_A06</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server">WSTG-v42-INFO-02</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/497.html">CWE-497</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/">OWASP_2025_A02</a></span> 
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The web/application server is leaking version information via the &quot;Server&quot; HTTP response header. Access to such information may facilitate attackers identifying other vulnerabilities your web/application server is subject to.</p>
+ </td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (418 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:5000/static/style.css HTTP/1.1
+host: 127.0.0.1:5000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:5000/sitemap.xml
+Cookie: session=eyJjc3JmX3Rva2VuIjoiZTZkMDVmMTM2NjNkMDRkN2RhMjJiYTQzZTc1MjhlZmNmNTRlZGU5ZSJ9.axDeuA.Vz-K4Es8V6dduutS6ZJvHraz-fk
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (743 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.6
+Date: Thu, 03 Dec 2026 03:15:04 GMT
+Content-Disposition: inline; filename=style.css
+Content-Type: text/css; charset=utf-8
+Content-Length: 9712
+Last-Modified: Thu, 03 Dec 2026 02:53:43 GMT
+Cache-Control: no-cache
+ETag: &quot;1796266423.0-9712-2311525939&quot;
+Date: Thu, 03 Dec 2026 03:15:04 GMT
+Accept-Ranges: bytes
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src &#39;self&#39;; img-src &#39;self&#39; data:; style-src &#39;self&#39;; script-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (9712 bytes)</summary>
+				
+				<pre><code>:root{--ink:#30251f;--muted:#82736b;--pink:#f4d9d2;--pink-dark:#d98579;--cream:#fffaf5;--green:#657c62;--line:#eee4dc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial, sans-serif;line-height:1.6}
+a{color:#9a554b;text-decoration:none}a:hover{text-decoration:underline}.site-header{height:auto;min-height:76px;padding:16px max(calc((100% - 1160px)/2),24px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;box-shadow:0 2px 18px #39271b0b}
+.brand{font-family:Georgia, serif;font-weight:800;font-size:1.5rem;color:var(--ink);white-space:nowrap}.site-header nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.site-header nav a,.nav-button{font-size:.92rem;color:var(--ink);font-weight:600}.nav-form{margin:0}.nav-button{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}.nav-cta{background:var(--ink);color:white!important;padding:9px 16px;border-radius:24px}.count{background:var(--pink);padding:2px 7px;border-radius:20px;font-size:.75rem}
+.container{max-width:1160px;margin:0 auto;padding:32px 24px 80px;min-height:75vh}.hero{display:flex;align-items:center;justify-content:space-between;min-height:300px;padding:48px 7%;border-radius:26px;background:linear-gradient(120deg,#f8e4dc,#f5eee0);overflow:hidden}.hero h1,.page-heading h1,.form-card h1,.detail-copy h1,.confirmation h1{font:800 clamp(2.3rem,5vw,4rem)/1.12 Georgia, serif;margin:8px 0 14px}.hero h1 span{color:#b56c60}.hero p:not(.eyebrow){max-width:490px;color:#705f55}.hero-art{font-size:clamp(6rem,17vw,12rem);transform:rotate(-10deg);filter:drop-shadow(0 16px 10px #78503c26)}.eyebrow{font-size:.72rem;letter-spacing:.17em;font-weight:700;color:#b46c61;margin:0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:54px 0 22px}.section-heading h2,.admin-section h2,.comments-section h2{font:700 2rem Georgia, serif;margin:3px 0}.search{display:flex;gap:8px}.search input{width:240px}.search input,input,textarea{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 13px;color:var(--ink);width:100%;outline:none}.search input:focus,input:focus,textarea:focus{border-color:var(--pink-dark);box-shadow:0 0 0 3px #d9857920}button,.button-link{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 20px;background:var(--ink);color:white;font:600 .95rem &#39;DM Sans&#39;,sans-serif;cursor:pointer;text-decoration:none}button:hover,.button-link:hover{background:#59443a;text-decoration:none}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product-card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}.product-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #39271b0d}.product-image{height:190px;display:flex;align-items:center;justify-content:center;background:#f6e8df;font-size:6rem;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover}.product-info{padding:19px}.product-info h3{font:700 1.35rem Georgia, serif;margin:0 0 7px}.product-info h3 a{color:var(--ink)}.product-info p{font-size:.9rem;color:var(--muted);min-height:66px;margin:0 0 18px}.product-bottom{display:flex;justify-content:space-between;align-items:center}.product-bottom strong{font-size:1.2rem}.small-button{padding:9px 13px;font-size:.82rem;background:var(--green)}
+.form-wrap{display:flex;justify-content:center;padding:35px 0}.form-card{background:white;border:1px solid var(--line);border-radius:18px;padding:32px;width:100%;max-width:500px;box-shadow:0 12px 40px #39271b08}.form-card h1{font-size:2.5rem;margin-bottom:25px}.form-card form{display:grid;gap:16px}.form-card label,.comment-form label{font-weight:600;font-size:.9rem;display:grid;gap:7px}.form-foot{margin:22px 0 0;color:var(--muted);font-size:.9rem}.hint,.muted{color:var(--muted);font-size:.85rem}.full-button{width:100%;margin-top:8px}.wide-form{max-width:680px}.checkbox-label{display:flex!important;align-items:center}.checkbox-label input{width:auto}.edit-preview{max-width:160px;border-radius:10px}
+.flashes{display:grid;gap:8px;margin-bottom:18px}.flash{padding:12px 16px;border-radius:10px;background:#edf3e9;color:#385336}.flash.error{background:#fae7e4;color:#8d3d34}.flash.info{background:#e9f0f5;color:#34566d}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:20px 0 50px}.detail-image{height:390px;border-radius:24px;background:#f5e4dc;display:flex;align-items:center;justify-content:center;font-size:10rem;overflow:hidden}.detail-image img{width:100%;height:100%;object-fit:cover}.detail-copy h1{font-size:3rem}.detail-copy&gt;p:not(.eyebrow){color:var(--muted);font-size:1.05rem}.detail-price{display:block;font-size:1.7rem;margin:20px 0}.comments-section{max-width:760px;margin:0 auto}.comments-section h2{margin-bottom:20px}.comment-form{display:grid;gap:10px;background:#fff;padding:20px;border:1px solid var(--line);border-radius:14px}.comment-list{margin-top:22px}.comment{border-bottom:1px solid var(--line);padding:16px 0}.comment&gt;div{display:flex;gap:12px;align-items:center}.comment time{color:var(--muted);font-size:.8rem}.comment p{white-space:pre-wrap;margin:7px 0}
+.page-heading{margin:20px 0 28px}.page-heading h1{font-size:3rem}.cart-table,.order-box{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}.cart-row{display:grid;grid-template-columns:1fr 110px 100px;gap:20px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cart-drink{display:flex;align-items:center;gap:14px}.cart-drink&gt;span{font-size:2.5rem}.cart-drink small{display:block;color:var(--muted)}.qty-label{font-size:.8rem;color:var(--muted)}.qty-label input{padding:8px}.cart-actions,.cart-total,.summary-total{display:flex;justify-content:space-between;align-items:center}.cart-actions{padding-top:20px}.cart-total strong,.summary-total strong{font-size:1.4rem}.secondary-button{background:#eee7e1;color:var(--ink)}.checkout-actions{display:flex;gap:20px;align-items:center;margin-top:20px}.empty-state{text-align:center;padding:70px 20px}.empty-state&gt;span{font-size:4rem}.empty-state h2,.empty-state h3{font:700 2rem Georgia, serif;margin:5px}.empty-state p{color:var(--muted)}
+.checkout-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start}.checkout-layout .form-card{max-width:none}.checkout-layout h2,.order-summary h2{font:700 1.5rem Georgia, serif;margin:0 0 18px}.notice{background:#fff5df;border:1px solid #f0dfb6;border-radius:10px;padding:12px;font-size:.83rem;margin-bottom:18px;color:#715d35}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.order-summary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}.summary-line{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}.summary-total{padding-top:18px;margin-top:5px;border-top:1px solid var(--line)}.confirmation{text-align:center;padding:35px 10px}.success-icon{height:60px;width:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#e8f1e4;color:#50724a;font-size:2rem;font-weight:bold}.confirmation h1{font-size:2.7rem}.confirmation&gt;p:not(.eyebrow){color:var(--muted)}.order-box{max-width:760px;margin:0 auto 20px}.order-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:5px;color:var(--muted);font-size:.88rem}.order-history{margin:15px 0}.order-history&gt;a{display:inline-block;margin-top:15px}
+.admin-heading{display:flex;justify-content:space-between;align-items:center}.admin-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0}.admin-table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}.admin-list-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}.admin-list-row small,.admin-comment small{display:block;color:var(--muted)}.admin-comment{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}.admin-comment p{margin:5px 0;white-space:pre-wrap}.danger-button{background:#a33f38;padding:8px 12px;font-size:.8rem}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px;border-top:1px solid var(--line)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){.site-header{align-items:flex-start;flex-direction:column}.site-header nav{gap:14px}.product-grid{grid-template-columns:repeat(2,1fr)}.detail-layout,.checkout-layout{grid-template-columns:1fr;gap:25px}.detail-image{height:300px}.hero{padding:35px 7%}.hero-art{font-size:7rem}}
+@media(max-width:540px){.container{padding:20px 16px 55px}.hero{min-height:250px}.hero-art{font-size:5rem}.product-grid{grid-template-columns:1fr}.section-heading{align-items:stretch;flex-direction:column}.search input{width:100%}.cart-row{grid-template-columns:1fr 75px;gap:10px}.cart-row&gt;strong{grid-column:2;text-align:right}.cart-drink{grid-row:span 2}.cart-actions{align-items:flex-end}.checkout-actions{align-items:flex-start;flex-direction:column}.detail-copy h1{font-size:2.4rem}.admin-heading{align-items:flex-start;flex-direction:column}.two-fields{grid-template-columns:1fr}}
+</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>Werkzeug/3.1.9 Python/3.12.6</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Ensure that your web server, application server, load balancer, etc. is configured to suppress the &quot;Server&quot; header or provide generic details.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				
+				
+				
+				  
+				 
+				
+				
+				
+				
+				<li id="alerts--risk-0-confidence-2">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Medium</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:5000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-1">Session Management Response Identified</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:5000/</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>The given response has been identified as containing a session management token. The &#39;Other Info&#39; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>cookie:session</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (402 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:5000/ HTTP/1.1
+host: 127.0.0.1:5000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:5000/sitemap.xml
+Cookie: session=eyJjc3JmX3Rva2VuIjoiZTZkMDVmMTM2NjNkMDRkN2RhMjJiYTQzZTc1MjhlZmNmNTRlZGU5ZSJ9.axDeuA.Vz-K4Es8V6dduutS6ZJvHraz-fk
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (726 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.6
+Date: Thu, 03 Dec 2026 03:15:04 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 4984
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src &#39;self&#39;; img-src &#39;self&#39; data:; style-src &#39;self&#39;; script-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+Vary: Cookie
+Set-Cookie: session=eyJfZnJlc2giOmZhbHNlLCJjc3JmX3Rva2VuIjoiZTZkMDVmMTM2NjNkMDRkN2RhMjJiYTQzZTc1MjhlZmNmNTRlZGU5ZSJ9.axDeuA.jz97t3HdIVoiEQkwtxnGPX5UeJc; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body">
+				<summary>Response body (4984 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Menu · Boba Bloom Café&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;🧋 Boba Bloom&lt;/a&gt;
+  &lt;nav aria-label=&quot;Main navigation&quot;&gt;
+    &lt;a href=&quot;/&quot;&gt;Menu&lt;/a&gt;
+    &lt;a href=&quot;/cart&quot;&gt;Cart &lt;span class=&quot;count&quot;&gt;0&lt;/span&gt;&lt;/a&gt;
+    
+      &lt;a href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;nav-cta&quot; href=&quot;/register&quot;&gt;Sign up&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main class=&quot;container&quot;&gt;
+  
+    
+  
+  
+&lt;section class=&quot;hero&quot;&gt;
+  &lt;div&gt;
+    &lt;p class=&quot;eyebrow&quot;&gt;A LITTLE JOY IN EVERY SIP&lt;/p&gt;
+    &lt;h1&gt;Your next favorite&lt;br&gt;&lt;span&gt;boba is waiting.&lt;/span&gt;&lt;/h1&gt;
+    &lt;p&gt;Handcrafted teas, creamy classics, and chewy pearls made for happy moments.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hero-art&quot; aria-hidden=&quot;true&quot;&gt;🧋&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;section-heading&quot;&gt;
+  &lt;div&gt;&lt;p class=&quot;eyebrow&quot;&gt;FRESHLY SHAKEN&lt;/p&gt;&lt;h2&gt;Our menu&lt;/h2&gt;&lt;/div&gt;
+  &lt;form class=&quot;search&quot; method=&quot;get&quot; action=&quot;/&quot;&gt;
+    &lt;label class=&quot;sr-only&quot; for=&quot;q&quot;&gt;Search products&lt;/label&gt;
+    &lt;input id=&quot;q&quot; name=&quot;q&quot; value=&quot;&quot; placeholder=&quot;Search drinks...&quot; maxlength=&quot;100&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;div class=&quot;product-grid&quot;&gt;
+  
+  &lt;article class=&quot;product-card&quot;&gt;
+    &lt;a class=&quot;product-image&quot; href=&quot;/product/5&quot;&gt;
+      
+        &lt;span aria-hidden=&quot;true&quot;&gt;🧋&lt;/span&gt;
+      
+    &lt;/a&gt;
+    &lt;div class=&quot;product-info&quot;&gt;
+      &lt;h3&gt;&lt;a href=&quot;/product/5&quot;&gt;Strawberry Matcha Latte&lt;/a&gt;&lt;/h3&gt;
+      &lt;p&gt;Earthy matcha layered with strawberry puree and creamy milk.&lt;/p&gt;
+      &lt;div class=&quot;product-bottom&quot;&gt;
+        &lt;strong&gt;$7.00&lt;/strong&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/cart/add/5&quot;&gt;
+          &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;ImU2ZDA1ZjEzNjYzZDA0ZDdkYTIyYmE0M2U3NTI4ZWZjZjU0ZWRlOWUi.axDeuA.8L0AYvChDvrL7ISVPD9XClsOjK4&quot;&gt;
+          &lt;button class=&quot;small-button&quot; type=&quot;submit&quot;&gt;Add to cart +&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class=&quot;product-card&quot;&gt;
+    &lt;a class=&quot;product-image&quot; href=&quot;/product/3&quot;&gt;
+      
+        &lt;span aria-hidden=&quot;true&quot;&gt;🧋&lt;/span&gt;
+      
+    &lt;/a&gt;
+    &lt;div class=&quot;product-info&quot;&gt;
+      &lt;h3&gt;&lt;a href=&quot;/product/3&quot;&gt;Taro Milk Tea&lt;/a&gt;&lt;/h3&gt;
+      &lt;p&gt;A smooth, lightly sweet taro drink with a beautiful lavender color.&lt;/p&gt;
+      &lt;div class=&quot;product-bottom&quot;&gt;
+        &lt;strong&gt;$6.25&lt;/strong&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/cart/add/3&quot;&gt;
+          &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;ImU2ZDA1ZjEzNjYzZDA0ZDdkYTIyYmE0M2U3NTI4ZWZjZjU0ZWRlOWUi.axDeuA.8L0AYvChDvrL7ISVPD9XClsOjK4&quot;&gt;
+          &lt;button class=&quot;small-button&quot; type=&quot;submit&quot;&gt;Add to cart +&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class=&quot;product-card&quot;&gt;
+    &lt;a class=&quot;product-image&quot; href=&quot;/product/4&quot;&gt;
+      
+        &lt;span aria-hidden=&quot;true&quot;&gt;🧋&lt;/span&gt;
+      
+    &lt;/a&gt;
+    &lt;div class=&quot;product-info&quot;&gt;
+      &lt;h3&gt;&lt;a href=&quot;/product/4&quot;&gt;Mango Green Tea&lt;/a&gt;&lt;/h3&gt;
+      &lt;p&gt;Refreshing jasmine green tea shaken with sweet mango flavor.&lt;/p&gt;
+      &lt;div class=&quot;product-bottom&quot;&gt;
+        &lt;strong&gt;$5.75&lt;/strong&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/cart/add/4&quot;&gt;
+          &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;ImU2ZDA1ZjEzNjYzZDA0ZDdkYTIyYmE0M2U3NTI4ZWZjZjU0ZWRlOWUi.axDeuA.8L0AYvChDvrL7ISVPD9XClsOjK4&quot;&gt;
+          &lt;button class=&quot;small-button&quot; type=&quot;submit&quot;&gt;Add to cart +&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class=&quot;product-card&quot;&gt;
+    &lt;a class=&quot;product-image&quot; href=&quot;/product/2&quot;&gt;
+      
+        &lt;span aria-hidden=&quot;true&quot;&gt;🧋&lt;/span&gt;
+      
+    &lt;/a&gt;
+    &lt;div class=&quot;product-info&quot;&gt;
+      &lt;h3&gt;&lt;a href=&quot;/product/2&quot;&gt;Brown Sugar Boba&lt;/a&gt;&lt;/h3&gt;
+      &lt;p&gt;Fresh milk swirled with rich brown sugar syrup and warm tapioca pearls.&lt;/p&gt;
+      &lt;div class=&quot;product-bottom&quot;&gt;
+        &lt;strong&gt;$6.50&lt;/strong&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/cart/add/2&quot;&gt;
+          &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;ImU2ZDA1ZjEzNjYzZDA0ZDdkYTIyYmE0M2U3NTI4ZWZjZjU0ZWRlOWUi.axDeuA.8L0AYvChDvrL7ISVPD9XClsOjK4&quot;&gt;
+          &lt;button class=&quot;small-button&quot; type=&quot;submit&quot;&gt;Add to cart +&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class=&quot;product-card&quot;&gt;
+    &lt;a class=&quot;product-image&quot; href=&quot;/product/1&quot;&gt;
+      
+        &lt;span aria-hidden=&quot;true&quot;&gt;🧋&lt;/span&gt;
+      
+    &lt;/a&gt;
+    &lt;div class=&quot;product-info&quot;&gt;
+      &lt;h3&gt;&lt;a href=&quot;/product/1&quot;&gt;Classic Milk Tea&lt;/a&gt;&lt;/h3&gt;
+      &lt;p&gt;Our signature black tea blended with creamy milk and chewy tapioca pearls.&lt;/p&gt;
+      &lt;div class=&quot;product-bottom&quot;&gt;
+        &lt;strong&gt;$5.50&lt;/strong&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/cart/add/1&quot;&gt;
+          &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;ImU2ZDA1ZjEzNjYzZDA0ZDdkYTIyYmE0M2U3NTI4ZWZjZjU0ZWRlOWUi.axDeuA.8L0AYvChDvrL7ISVPD9XClsOjK4&quot;&gt;
+          &lt;button class=&quot;small-button&quot; type=&quot;submit&quot;&gt;Add to cart +&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+&lt;/div&gt;
+
+
+&lt;/main&gt;
+&lt;footer&gt;&lt;p&gt;Made with 🧋 at Boba Bloom Café · Demo storefront&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>session</code></pre></td>
+	</tr>
+	
+	<tr>
+		<th scope="row">Evidence</th>
+		<td><pre><code>session</code></pre></td>
+	</tr>
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				
+				<li id="alerts--risk-0-confidence-1">
+					<h3>
+						<span>Risk</span>=<span
+							class="risk-level">Informational</span>, <span>Confidence</span>=<span
+							class="confidence-level">Low</span> <span>(1)</span>
+					</h3>
+					<ol>
+						
+						<li class="alerts--site-li">
+							<h4>
+								<span class="site">http://127.0.0.1:5000</span> <span>(1)</span>
+							</h4>
+							<ol>
+								
+								<li>
+									<h5>
+										<a
+											href="#alert-type-2">User Controllable HTML Element Attribute (Potential XSS)</a> <span>(1)</span>
+									</h5>
+									<ol>
+										<li><details>
+												<summary>
+													<span class="request-method-n-url">GET http://127.0.0.1:5000/?q=ZAP</span>
+												</summary>
+												
+<table class="alerts-table">
+	<tr>
+		<th scope="row">Alert tags</th>
+		<td>
+			<ul class="alert-tags-list">
+				<li>
+					<span><a href="https://owasp.org/Top10/2025/A05_2025-Injection/">OWASP_2025_A05</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/www-project-top-ten/2017/A1_2017-Injection.html">OWASP_2017_A01</a></span> 
+				</li>
+				<li>
+					<span><a href="https://owasp.org/Top10/2021/A03_2021-Injection/">OWASP_2021_A03</a></span> 
+				</li>
+				<li>
+					<span><a href="https://cwe.mitre.org/data/definitions/20.html">CWE-20</a></span> 
+				</li>
+				<li>
+					 <span>POLICY_PENTEST = </span>
+				</li>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">Alert description</th>
+		<td> 
+<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Other info</th>
+		<td> 
+<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p>
+
+<p>http://127.0.0.1:5000/?q=ZAP</p>
+
+<p>appears to include user input in:</p>
+
+<p>a(n) [input] tag [value] attribute</p>
+
+<p>The user input found was:</p>
+
+<p>q=ZAP</p>
+
+<p>The user-controlled value was:</p>
+
+<p>zap</p>
+ </td>
+	</tr>
+	<tr>
+		<th scope="row">Request</th>
+		<td><details open="open">
+				<summary>Request line and header section (416 bytes)</summary>
+				
+				<pre><code>GET http://127.0.0.1:5000/?q=ZAP HTTP/1.1
+host: 127.0.0.1:5000
+user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36
+pragma: no-cache
+cache-control: no-cache
+referer: http://127.0.0.1:5000
+Cookie: session=eyJfZnJlc2giOmZhbHNlLCJjc3JmX3Rva2VuIjoiZTZkMDVmMTM2NjNkMDRkN2RhMjJiYTQzZTc1MjhlZmNmNTRlZGU5ZSJ9.axDeuA.jz97t3HdIVoiEQkwtxnGPX5UeJc
+
+</code></pre>
+				
+				
+			</details> <details class="request-body" open="open">
+				<summary>Request body (0 bytes)</summary>
+				
+				<pre><code></code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Response</th>
+		<td><details open="open">
+				<summary>Status line and header section (541 bytes)</summary>
+				
+				<pre><code>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.6
+Date: Thu, 03 Dec 2026 03:15:04 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1515
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Content-Security-Policy: default-src &#39;self&#39;; img-src &#39;self&#39; data:; style-src &#39;self&#39;; script-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;none&#39;; form-action &#39;self&#39;
+Vary: Cookie
+Connection: close
+
+</code></pre>
+				
+				
+			</details> <details class="response-body" open="open">
+				<summary>Response body (1515 bytes)</summary>
+				
+				<pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Menu · Boba Bloom Café&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;🧋 Boba Bloom&lt;/a&gt;
+  &lt;nav aria-label=&quot;Main navigation&quot;&gt;
+    &lt;a href=&quot;/&quot;&gt;Menu&lt;/a&gt;
+    &lt;a href=&quot;/cart&quot;&gt;Cart &lt;span class=&quot;count&quot;&gt;0&lt;/span&gt;&lt;/a&gt;
+    
+      &lt;a href=&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class=&quot;nav-cta&quot; href=&quot;/register&quot;&gt;Sign up&lt;/a&gt;
+    
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main class=&quot;container&quot;&gt;
+  
+    
+  
+  
+&lt;section class=&quot;hero&quot;&gt;
+  &lt;div&gt;
+    &lt;p class=&quot;eyebrow&quot;&gt;A LITTLE JOY IN EVERY SIP&lt;/p&gt;
+    &lt;h1&gt;Your next favorite&lt;br&gt;&lt;span&gt;boba is waiting.&lt;/span&gt;&lt;/h1&gt;
+    &lt;p&gt;Handcrafted teas, creamy classics, and chewy pearls made for happy moments.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hero-art&quot; aria-hidden=&quot;true&quot;&gt;🧋&lt;/div&gt;
+&lt;/section&gt;
+&lt;section class=&quot;section-heading&quot;&gt;
+  &lt;div&gt;&lt;p class=&quot;eyebrow&quot;&gt;FRESHLY SHAKEN&lt;/p&gt;&lt;h2&gt;Our menu&lt;/h2&gt;&lt;/div&gt;
+  &lt;form class=&quot;search&quot; method=&quot;get&quot; action=&quot;/&quot;&gt;
+    &lt;label class=&quot;sr-only&quot; for=&quot;q&quot;&gt;Search products&lt;/label&gt;
+    &lt;input id=&quot;q&quot; name=&quot;q&quot; value=&quot;ZAP&quot; placeholder=&quot;Search drinks...&quot; maxlength=&quot;100&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;div class=&quot;empty-state&quot;&gt;&lt;span&gt;🔎&lt;/span&gt;&lt;h3&gt;No drinks found&lt;/h3&gt;&lt;p&gt;Try another name or description.&lt;/p&gt;&lt;a href=&quot;/&quot;&gt;See the full menu&lt;/a&gt;&lt;/div&gt;
+
+
+&lt;/main&gt;
+&lt;footer&gt;&lt;p&gt;Made with 🧋 at Boba Bloom Café · Demo storefront&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				
+				
+			</details></td>
+	</tr>
+	<tr>
+		<th scope="row">Parameter</th>
+		<td><pre><code>q</code></pre></td>
+	</tr>
+	
+	
+	<tr>
+		<th scope="row">Solution</th>
+		<td> 
+<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>
+ </td>
+	</tr>
+</table>
+
+											</details></li>
+									</ol>
+								</li>
+								
+							</ol>
+						</li>
+						
+					</ol>
+				</li>
+				  
+			</ol>
+		</section>
+
+		<section id="appendix" class="appendix">
+			<h2>Appendix</h2>
+
+			<section id="alert-types" class="alert-types">
+				<h3>Alert Types</h3>
+				<p class="alert-types-intro">This section contains additional information on the types of alerts in the report.</p>
+				<ol>
+					<li
+						id="alert-type-0">
+						<h4>Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10036/">HTTP Server Response Header</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>13</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://httpd.apache.org/docs/current/mod/core.html#servertokens">https://httpd.apache.org/docs/current/mod/core.html#servertokens</a></li>
+										<li><a
+											href="https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)">https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ff648552(v=pandp.10)</a></li>
+										<li><a
+											href="https://www.troyhunt.com/shhh-dont-let-your-response-headers/">https://www.troyhunt.com/shhh-dont-let-your-response-headers/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-1">
+						<h4>Session Management Response Identified</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10112/">Session Management Response Identified</a>)
+									</span>   
+								</td>
+							</tr>
+							
+							
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+					<li
+						id="alert-type-2">
+						<h4>User Controllable HTML Element Attribute (Potential XSS)</h4>
+						<table class="alert-types-table">
+							<tr>
+								<th scope="row">Source</th>
+								<td>
+									
+									   <span>raised by a passive scanner</span> <span>(<a
+										href="https://www.zaproxy.org/docs/alerts/10031/">User Controllable HTML Element Attribute (Potential XSS)</a>)
+									</span>   
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">CWE ID</th>
+								<td><a
+									href="https://cwe.mitre.org/data/definitions/20.html">20</a></td>
+							</tr>
+							<tr>
+								<th scope="row">WASC ID</th>
+								<td>20</td>
+							</tr>
+							<tr>
+								<th scope="row">Reference</th>
+								<td>
+									<ol>
+										<li><a
+											href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</a></li>
+									</ol>
+								</td>
+							</tr>
+						</table>
+					</li>
+				</ol>
+			</section>
+		</section>
+		 
+	</main>
+</body>
+</html>
+
+
+

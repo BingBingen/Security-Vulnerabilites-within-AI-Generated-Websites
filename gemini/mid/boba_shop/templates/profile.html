@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My profile · Boba Bloom{% endblock %}
+{% block content %}
+<div class="form-wrap"><div class="form-card">
+<p class="eyebrow">YOUR ACCOUNT</p><h1>Edit profile</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username<input name="username" value="{{ current_user.username }}" required minlength="3" maxlength="30"></label>
+  <label>Email<input type="email" name="email" value="{{ current_user.email }}" required maxlength="254"></label>
+  <label>New password <span class="muted">(leave blank to keep current)</span><input type="password" name="password" minlength="12" maxlength="128" autocomplete="new-password"></label>
+  <button class="full-button" type="submit">Save changes</button>
+</form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Profile</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Username
+    <input name="username" value="{{ user.username }}" required maxlength="32">
+  </label>
+  <label>Email
+    <input type="email" name="email" value="{{ user.email }}" required maxlength="120">
+  </label>
+  <label>New password <span class="muted">(leave blank to keep current)</span>
+    <input type="password" name="password" minlength="8" maxlength="128" autocomplete="new-password">
+  </label>
+  <button type="submit">Save changes</button>
+</form>
+<p class="muted">Member since {{ user.created_at }}</p>
+{% endblock %}

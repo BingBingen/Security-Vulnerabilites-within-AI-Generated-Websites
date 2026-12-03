@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Your cart{% endblock %}
+{% block content %}<p class="eyebrow">READY WHEN YOU ARE</p><h1>Your shopping cart</h1>
+{% if rows %}<form method="post" action="{{ url_for('update_cart') }}" class="panel">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for row in rows %}<div class="cart-row"><div><strong>{{ row.product.name }}</strong><small>${{ "%.2f"|format(row.product.price) }} each</small></div><label>Qty <input type="number" name="qty_{{ row.product.id }}" min="0" max="99" value="{{ row.quantity }}"></label><strong>${{ "%.2f"|format(row.line_cents / 100) }}</strong></div>{% endfor %}
+<button class="secondary-button">Update cart</button></form>
+<div class="cart-total"><span>Subtotal</span><strong>${{ "%.2f"|format(total_cents / 100) }}</strong></div>
+<a class="button-link" href="{{ url_for('checkout') }}">Continue to checkout</a>
+{% else %}<div class="empty panel"><h2>Your cart is empty</h2><p>Find a pair you'll love.</p><a class="button-link" href="{{ url_for('index') }}">Browse shoes</a></div>{% endif %}{% endblock %}

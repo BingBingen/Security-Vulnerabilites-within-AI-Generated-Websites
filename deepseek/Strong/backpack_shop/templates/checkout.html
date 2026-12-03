@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Checkout</h1>
+<p class="price">Total due: ${{ '%.2f'|format(total) }}</p>
+<form method="post" autocomplete="off">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label>Card number <input name="card_number" required pattern="[0-9 ]{13,23}" maxlength="23" placeholder="4242 4242 424

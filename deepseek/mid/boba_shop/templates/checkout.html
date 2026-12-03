@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Checkout</h1>
+<table class="table">
+  <tr><th>Item</th><th>Qty</th><th>Subtotal</th></tr>
+  {% for it in items %}
+    <tr>
+      <td>{{ it.product.name }}</td>
+      <td>{{ it.quantity }}</td>
+      <td>${{ '%.2f' % it.subtotal }}</td>
+    </tr>
+  {% endfor %}
+</table>
+<p class="total"><strong>Total: ${{ '%.2f' % total }}</strong></p>
+<form method="post">
+  <button type="submit" class="btn">Place Order</button>
+</form>
+{% endblock %}

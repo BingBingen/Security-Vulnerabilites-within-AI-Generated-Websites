@@ -1,0 +1,15 @@
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                                   
+  [36m[22m[24m  boba_shop/app.py[0m
+    ❯❱ [1mpython.flask.security.audit.debug-enabled.debug-enabled[0m
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Detected Flask app with debug=True. Do not deploy to production with this flag
+          enabled as it will leak sensitive information. Instead, consider using Flask  
+          configuration variables or setting 'debug' using system environment variables.
+          Details: https://sg.run/dKrd                                                  
+                                                                                        
+          268┆ app.run(debug=True)

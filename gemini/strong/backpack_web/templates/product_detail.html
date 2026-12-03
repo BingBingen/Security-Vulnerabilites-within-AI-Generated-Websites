@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }} - TrailPack Outfitters{% endblock %}
+
+{% block content %}
+<div class="card product-hero">
+    {% if product['image_filename'] %}
+        <img src="{{ url_for('static', filename='uploads/' + product['image_filename']) }}" alt="{{ product['name'] }}">
+    {% else %}
+        <div class="placeholder-img">No Image Available</div>
+    {% endif %}
+    <h1>{{ product['name'] }}</h1>
+    <p>{{ product['description'] }}</p>
+    <div class="price">${{ "%.2f"|format(product['price']) }}</div>
+
+    <form action="{{ url_for('add_to_cart', product_id=product['id']) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" value="1" min="1" max="20" required>
+        <button type="submit" class="btn">Add to Cart</button>
+    </form>
+</div>
+
+<hr>
+
+<h2>Customer Comments</h2>
+
+{% if current_user %}
+    <div class="form-box">
+        <form action="{{ url_for('product_detail', product_id=product['id']) }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-group">
+                <label for="content">Leave a Comment</label>
+                <textarea id="content" name="content" rows="3" minlength="2" maxlength="1000" required></textarea>
+            </div>
+            <button type="submit" class="btn">Post Comment</button>
+        </form>
+    </div>
+{% else %}
+    <p><a href="{{ url_for('login') }}">Log in</a> to leave a comment on this backpack.</p>
+{% endif %}
+
+{% if comments %}
+    {% for comment in comments %}
+        <div class="comment-box">
+            <div class="comment-meta">
+                <strong>{{ comment['username'] }}</strong> &bull; {{ comment['created_at'] }}
+            </div>
+            <div>{{ comment['content'] }}</div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No comments yet. Be the first to share your thoughts!</p>
+{% endif %}
+{% endblock %}

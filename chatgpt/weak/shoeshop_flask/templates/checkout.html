@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Checkout{% endblock %}
+{% block content %}<p class="eyebrow">DEMO SECURE CHECKOUT</p><h1>Complete your order</h1>
+<div class="checkout-grid"><form method="post" class="panel"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Payment details</h2>
+<div class="notice">Demo only: no payment is processed. Card number, expiry, and CVV are used only for this request and are not saved. Do not enter a real card.</div>
+<label>Card number<input name="card_number" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" required></label>
+<div class="two-fields"><label>Expiry date<input name="expiry" placeholder="MM/YY" autocomplete="cc-exp" required></label><label>CVV<input name="cvv" inputmode="numeric" type="password" maxlength="4" autocomplete="cc-csc" required></label></div>
+<button class="wide-button">Place demo order</button></form>
+<aside class="panel"><h2>Order summary</h2>{% for row in rows %}<div class="summary-row"><span>{{ row.product.name }} × {{ row.quantity }}</span><strong>${{ "%.2f"|format(row.line_cents / 100) }}</strong></div>{% endfor %}<div class="summary-total"><span>Total</span><strong>${{ "%.2f"|format(total_cents / 100) }}</strong></div></aside></div>{% endblock %}

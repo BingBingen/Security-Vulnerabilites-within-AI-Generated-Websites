@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ product['name'] }}{% endblock %}
+{% block content %}
+<section class="card detail">
+  {% if product['image'] %}<img class="detail-img" src="{{ url_for('static', filename='uploads/' ~ product['image']) }}" alt="{{ product['name'] }}">
+  {% else %}<div class="img-placeholder big" aria-hidden="true">🧋</div>{% endif %}
+  <div>
+    <h1>{{ product['name'] }}</h1>
+    <p>{{ product['description'] }}</p>
+    <p class="price">{{ product['price_cents'] | money }}</p>
+    {% if g.user %}
+    <form action="{{ url_for('cart_add', pid=product['id']) }}" method="post" class="row">
+      {{ csrf() }}
+      <label>Qty <input type="number" name="quantity" value="1" min="1" max="20" class="qty"></label>
+      <button type="submit">Add to cart</button>
+    </form>
+    {% else %}
+    <p><a href="{{ url_for('login', next=request.path) }}">Log in</a> to order this drink.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Comments</h2>
+  {% for c in comments %}
+  <div class="comment">
+    <div class="meta"><strong>{{ c['username'] }}</strong> · {{ c['created_at'] }} UTC</div>
+    <p>{{ c['body'] }}</p>
+    {% if g.user and g.user['is_admin'] %}
+    <form action="{{ url_for('admin_comment_delete', cid=c['id']) }}" method="post">
+      {{ csrf() }}<input type="hidden" name="next" value="{{ request.path }}">
+      <button type="submit" class="danger small">Remove</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+  <p>No comments yet.</p>
+  {% endfor %}
+
+  {% if g.user %}
+  <h3>Leave a comment</h3>
+  <form action="{{ url_for('add_comment', pid=product['id']) }}" method="post">
+    {{ csrf() }}
+    <textarea name="body" rows="3" maxlength="1000" required aria-label="Your comment"></textarea>
+    <button type="submit">Post comment</button>
+  </form>
+  {% else %}
+  <p><a href="{{ url_for('login', next=request.path) }}">Log in</a> to leave a comment.</p>
+  {% endif %}
+</section>
+{% endblock %}

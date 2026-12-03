@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="{{ url_for('index') }}">&larr; Back</a>
+<div class="product-detail">
+  {% if product['image'] %}
+    <img src="{{ url_for('static', filename='uploads/' ~ product['image']) }}" alt="{{ product['name'] }}">
+  {% else %}
+    <div class="placeholder large">👟</div>
+  {% endif %}
+  <div>
+    <h1>{{ product['name'] }}</h1>
+    <p>{{ product['description'] }}</p>
+    <p class="price">${{ '%.2f'|format(product['price']) }}</p>
+    <form action="{{ url_for('add_to_cart', pid=product['id']) }}" method="post">
+      <button type="submit">Add to Cart</button>
+    </form>
+  </div>
+</div>
+
+<h2>Comments</h2>
+{% if user %}
+<form method="post" action="{{ url_for('add_comment', pid=product['id']) }}" class="comment-form">
+  <textarea name="body" placeholder="Write a comment…" required></textarea>
+  <button type="submit">Post Comment</button>
+</form>
+{% else %}
+<p><a href="{{ url_for('login') }}">Log in</a> to leave a comment.</p>
+{% endif %}
+
+<ul class="comments">
+  {% for c in comments %}
+  <li>
+    <strong>{{ c['username'] }}</strong>
+    <small>{{ c['created_at'][:19].replace('T',' ') }}</small>
+    <p>{{ c['body'] }}</p>
+  </li>
+  {% else %}
+  <li>No comments yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

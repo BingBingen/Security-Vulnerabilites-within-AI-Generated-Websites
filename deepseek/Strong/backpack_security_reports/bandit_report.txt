@@ -1,0 +1,52 @@
+Run started:2026-12-03 21:49:37.153229+00:00
+
+Test results:
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: backpack_shop/app.py:233:4
+232	        )
+233	    except Exception:
+234	        pass
+235	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: backpack_shop/app.py:415:26
+414	        placeholders = ",".join(["?"] * len(ids))
+415	        rows = query_db(f"SELECT * FROM products WHERE id IN ({placeholders})", ids)
+416	        prod_map = {r["id"]: r for r in rows}
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: backpack_shop/app.py:489:26
+488	        placeholders = ",".join(["?"] * len(ids))
+489	        rows = query_db(f"SELECT * FROM products WHERE id IN ({placeholders})", ids)
+490	        prod_map = {r["id"]: r for r in rows}
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 663
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 2
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 2
+		Medium: 0
+		High: 1
+Files skipped (0):

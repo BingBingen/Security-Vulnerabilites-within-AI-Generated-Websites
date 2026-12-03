@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Your profile{% endblock %}
+{% block content %}<div class="form-wrap"><p class="eyebrow">ACCOUNT SETTINGS</p><h1>Your profile</h1>
+<form method="post" class="panel"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username<input name="username" value="{{ current_user.username }}" required maxlength="40"></label>
+<label>Email<input type="email" name="email" value="{{ current_user.email }}" required></label>
+<label>New password <small>(leave blank to keep your current password)</small><input type="password" name="password" minlength="8" autocomplete="new-password"></label>
+<button class="wide-button">Save changes</button></form></div>{% endblock %}

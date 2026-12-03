@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create account · Boba Bloom{% endblock %}
+{% block content %}
+<div class="form-wrap"><div class="form-card">
+<p class="eyebrow">JOIN THE BOBA CLUB</p><h1>Create an account</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username<input name="username" required minlength="3" maxlength="30" autocomplete="username" pattern="[A-Za-z0-9_.-]+"></label>
+  <label>Email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+  <label>Password<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+  <p class="hint">Use at least 12 characters.</p>
+  <button class="full-button" type="submit">Create account</button>
+</form><p class="form-foot">Already a member? <a href="{{ url_for('login') }}">Log in</a></p>
+</div></div>
+{% endblock %}
