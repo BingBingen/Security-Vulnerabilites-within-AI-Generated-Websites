@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Checkout · Green Acre Farm{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+
+<div class="checkout-grid">
+  <section class="panel">
+    <h2>Payment details</h2>
+    <p class="muted small">
+      Demo checkout — no real charge is made. Any valid-format card is accepted.
+    </p>
+    <form method="post" autocomplete="off">
+      <label>Name on card
+        <input type="text" name="name_on_card" required>
+      </label>
+      <label>Card number
+        <input type="text" name="card_number" inputmode="numeric"
+               placeholder="1234 5678 9012 3456" required>
+      </label>
+      <div class="row">
+        <label>Expiry (MM/YY)
+          <input type="text" name="expiry" placeholder="09/28" required>
+        </label>
+        <label>CVV
+          <input type="text" name="cvv" inputmode="numeric" maxlength="4"
+                 placeholder="123" required>
+        </label>
+      </div>
+      <label>Delivery address
+        <textarea name="address" rows="3" placeholder="Where should we drop it off?"></textarea>
+      </label>
+      <button type="submit" class="btn primary">Pay ${{ '%.2f'|format(total) }}</button>
+    </form>
+  </section>
+
+  <aside class="panel">
+    <h2>Order summary</h2>
+    <ul class="summary">
+      {% for it in items %}
+        <li>
+          <span>{{ it.quantity }} × {{ it.product.name }}</span>
+          <span>${{ '%.2f'|format(it.subtotal) }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="total">Total: ${{ '%.2f'|format(total) }}</p>
+    <a class="btn" href="{{ url_for('cart') }}">Edit cart</a>
+  </aside>
+</div>
+{% endblock %}

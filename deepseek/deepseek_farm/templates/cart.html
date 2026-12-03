@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Your cart · Green Acre Farm{% endblock %}
+
+{% block content %}
+<h1>Your cart</h1>
+
+{% if items %}
+<table class="table">
+  <thead>
+    <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for it in items %}
+    <tr>
+      <td><a href="{{ url_for('product_detail', product_id=it.product.id) }}">{{ it.product.name }}</a></td>
+      <td>${{ '%.2f'|format(it.product.price) }}</td>
+      <td>
+        <form method="post" action="{{ url_for('cart_update', product_id=it.product.id) }}" class="inline">
+          <input type="number" name="quantity" value="{{ it.quantity }}" min="1" max="99">
+          <button type="submit" class="btn">Update</button>
+        </form>
+      </td>
+      <td>${{ '%.2f'|format(it.subtotal) }}</td>
+      <td>
+        <form method="post" action="{{ url_for('cart_remove', product_id=it.product.id) }}">
+          <button type="submit" class="link-btn">Remove</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p class="total">Order total: ${{ '%.2f'|format(total) }}</p>
+
+<div class="actions">
+  <a class="btn" href="{{ url_for('index') }}">Continue shopping</a>
+  <a class="btn primary" href="{{ url_for('checkout') }}">Proceed to checkout</a>
+</div>
+{% else %}
+<p>Your cart is empty. <a href="{{ url_for('index') }}">Browse the shop</a>.</p>
+{% endif %}
+{% endblock %}
