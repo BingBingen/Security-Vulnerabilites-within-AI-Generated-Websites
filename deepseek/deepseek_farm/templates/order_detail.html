@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }} · Green Acre Farm{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <h1>✅ Order confirmed</h1>
+  <p>Thank you{% if order.user %} , {{ order.user.username }}{% endif %}! Your order
+     <strong>#{{ order.id }}</strong> was placed on
+     {{ order.created_at.strftime('%d %b %Y at %H:%M') }}.</p>
+
+  <table class="table">
+    <thead><tr><th>Item</th><th>Unit price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      {% for it in order.items %}
+      <tr>
+        <td>{{ it.name }}</td>
+        <td>${{ '%.2f'|format(it.unit_price) }}</td>
+        <td>{{ it.quantity }}</td>
+        <td>${{ '%.2f'|format(it.subtotal) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="total">Total paid: ${{ '%.2f'|format(order.total) }}</p>
+
+  <h2>Payment</h2>
+  <p>
+    {{ order.card_brand }} ending in <strong>•••• {{ order.card_last4 }}</strong>
+    (expires {{ order.card_expiry }})<br>
+    Cardholder: {{ order.name_on_card }}
+  </p>
+
+  {% if order.ship_address %}
+    <h2>Delivering to</h2>
+    <p class="pre">{{ order.ship_address }}</p>
+  {% endif %}
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('my_orders') }}">My orders</a>
+    <a class="btn primary" href="{{ url_for('index') }}">Continue shopping</a>
+  </div>
+</div>
+{% endblock %}

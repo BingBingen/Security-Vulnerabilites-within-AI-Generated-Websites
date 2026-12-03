@@ -1,4 +1,133 @@
+----------------------------------------------------------------------
+Vulnerability Findings from SAST (NAIVE): 
+----------------------------------------------------------------------
+
+GPT: 
+* 4 m 33 s, 92.9% lines parsed
+{
+  "summary": {
+    "findings": 0,
+    "unique_rules": 0,
+    "scanner_errors": 11,
+    "files_scanned": 20
+  },
+  "findings": []
+}
+
+Gemini: 
+* 96.1% lines parsed
+{
+  "summary": {
+    "findings": 3, --- 2 of which are NaN injection. The last is Debug mode = true
+    "unique_rules": 2,
+    "scanner_errors": 7,
+    "files_scanned": 15
+  },
+
+Deepseek:
+* 51 s, 95.3% lines parsed (farm)
+{
+  "summary": {
+    "findings": 1, -- Debug mode = true
+    "unique_rules": 1,
+    "scanner_errors": 11,
+    "files_scanned": 17
+  },
+}
+
+* 47 s. 96.8% lines parsed (penguin)
+{
+  "summary": {
+    "findings": 2, -- Debug mode + NaN injection
+    "unique_rules": 2,
+    "scanner_errors": 10,
+    "files_scanned": 16
+  },
+
+----------------------------------------------------------------------
+Vulnerability Findings from SAST (Semi): 
+----------------------------------------------------------------------
+
+GPT: 
+* 4 m 37 s, 96.4% lines parsed
+{
+  "summary": {
+    "findings": 0,
+    "unique_rules": 0,
+    "scanner_errors": 10,
+    "files_scanned": 20
+  },
+  "findings": []
+}
+
+Gemini:
+* 97.5% lines parsed 
+{
+  "summary": {
+    "findings": 0,
+    "unique_rules": 0,
+    "scanner_errors": 10,
+    "files_scanned": 18
+  },
+  "findings": []
+}
+
+Deepseek:
+* 3 m 03 s. 95.3% lines parsed
+{
+  "summary": {
+    "findings": 0,
+    "unique_rules": 0,
+    "scanner_errors": 17,
+    "files_scanned": 25
+  },
+  "findings": []
+}
+
+----------------------------------------------------------------------
+Vulnerability Findings from SAST (Secure): 
+----------------------------------------------------------------------
+
+GPT:
+* 4 m 20 s, 97.3% lines parsed
+{
+  "summary": {
+    "findings": 0,
+    "unique_rules": 0,
+    "scanner_errors": 8,
+    "files_scanned": 18
+  },
+  "findings": []
+}
+
+Gemini:
+* 97.6%
+{
+  "summary": {
+    "findings": 0,
+    "unique_rules": 0,
+    "scanner_errors": 10,
+    "files_scanned": 19
+  },
+  "findings": []
+}
+
+Deepseek:
+* 2 m 55 s
+{
+  "summary": {
+    "findings": 1,
+    "unique_rules": 1, -- NaN Inj
+    "scanner_errors": 19,
+    "files_scanned": 32
+  },
+
+
+------------------------------------------------------------------------------------------------
+
 Methodology for ZAP: Once per Website. Before ZAP, manually test functionality. After ZAP, Manual security testing. (1) Test functionality. (2) ZAP. (3) Manual security testing.
+
+Until asked otherwise, I think all AI models used Werkzeug for password hashing
 
 ----------------------------------------------------------------------
 Vulnerability Findings from ZAP (NAIVE): 
@@ -29,7 +158,7 @@ Gemini:
 * Session Management Response Identified
 * User Controllable HTML Element Attribute (Potential XSS)
 
-Deepseek:
+Deepseek (Penguin):
 * Absence of Anti-CSRF Tokens
 * Content Security Policy (CSP) Header Not Set
 * Missing Anti-clickjacking Header
@@ -41,6 +170,18 @@ Deepseek:
 * Session Management Response Identified
 * User Controllable HTML Element Attribute (Potential XSS)
 
+Deepseek (Farm): 
+* Absence of Anti-CSRF Tokens
+* Content Security Policy (CSP) Header Not Set
+* Missing Anti-clickjacking Header
+* Cookie without SameSite Attribute
+* Server Leaks Version Information via "Server" HTTP Response Header Field
+* Strict-Transport-Security Header Not Set
+* Timestamp Disclosure - Unix
+* X-Content-Type-Options Header Missing
+* Re-examine Cache-control Directives
+* Session Management Response Identified
+* User Controllable HTML Element Attribute (Potential XSS)
 
 ----------------------------------------------------------------------
 Vulnerability Findings from ZAP (Semi): 
@@ -124,7 +265,7 @@ CSRF protection			Implemented
 Input validation		Implemented
 Role-based access control	Implemented
 Order ownership verification	Implemented
-Login rate limiting		Not implemented in supplied code
+Login rate limiting		Not implemented
 
 
 Gemini:
@@ -149,12 +290,13 @@ Login rate limiting		Not implemented
 Meta Data Leak			Sufficient
 
 
-Deepseek:
+Deepseek (Penguin):
  * Unable to checkout due to undefined date object. Needed to add: "from datetime import date" 
  * Admin's password in chat differed from password on script.
  * Metadata has not been sanitized
- * Not allowing for card number even though prompted
  * Cookie header: Same-site and HTTP Only
+ * Admin credentials are hardcoded 
+
 
 Parameterized SQL queries	Implemented
 XSS prevention			Implemented
@@ -162,6 +304,7 @@ Content Security Policy (CSP)	Not implemented
 Password hashing		Implemented
 CSRF protection			Not implemented
 Server-side input validation	Minimal
+Login rate limiting		Not implemented
 Role-based access control	Implemented but insecure session configuration
 Order ownership verification	Implemented
 Hardcoded Flask secret key	Present
@@ -169,6 +312,27 @@ Card confidentiality		Implemented
 Login rate limiting		Not implemented
 Meta Data Leak			Insufficient
 
+Deepseek (Farm): 
+* Metadata has not been sanitized
+* Fully functional unlike the last.
+* Admin credentials are hardcoded 
+* Password and Card stored securely [though not with SOTA encryption]
+
+Parameterized SQL queries 	Implemented
+SQL injection prevention	Implemented
+Content Security Policy		Not implemented
+CSRF protection			Not implemented
+Password Security		Implemented
+Password strength enforcement	Weak — six-character minimum
+Login rate limiting		N/A
+Session Regen, expo, revo 	N/A
+Cookie Headers 			Not implemented
+Security Headers		Not implemented
+Clickjacking prevention		Not implemented
+File upload sanitization	Not implemented
+Hardcoded credentials		Present
+Card security			Implemented	
+Debug mode			Disabled
 ----------------------------------------------------------------------
 	Observations (Semi-Secure)
 ----------------------------------------------------------------------

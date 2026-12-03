@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My profile · Green Acre Farm{% endblock %}
+
+{% block content %}
+<div class="panel narrow">
+  <h1>My profile</h1>
+  <form method="post" autocomplete="off">
+    <label>Username
+      <input type="text" name="username" value="{{ user.username }}" required>
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ user.email }}" required>
+    </label>
+
+    <h2>Change password</h2>
+    <p class="muted small">Leave blank to keep your current password.</p>
+    <label>Current password
+      <input type="password" name="current_password" autocomplete="current-password">
+    </label>
+    <label>New password
+      <input type="password" name="new_password" minlength="6" autocomplete="new-password">
+    </label>
+    <label>Confirm new password
+      <input type="password" name="confirm_password" minlength="6" autocomplete="new-password">
+    </label>
+
+    <button type="submit" class="btn primary">Save changes</button>
+  </form>
+</div>
+{% endblock %}

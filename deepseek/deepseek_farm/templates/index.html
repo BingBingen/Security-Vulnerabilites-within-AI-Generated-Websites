@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{% if query %}Search: {{ query }}{% else %}Shop{% endif %} · Green Acre Farm{% endblock %}
+
+{% block content %}
+<h1>{% if query %}Results for “{{ query }}”{% else %}Fresh from the farm{% endif %}</h1>
+
+{% if query %}
+  <p class="muted"><a href="{{ url_for('index') }}">← Clear search</a></p>
+{% endif %}
+
+{% if not products %}
+  <p>No products matched your search.</p>
+{% else %}
+<div class="grid">
+  {% for p in products %}
+  <article class="card">
+    <a href="{{ url_for('product_detail', product_id=p.id) }}">
+      {% if p.image_filename %}
+        <img src="{{ url_for('static', filename='uploads/' ~ p.image_filename) }}"
+             alt="{{ p.name }}">
+      {% else %}
+        <div class="placeholder">🧺</div>
+      {% endif %}
+      <h3>{{ p.name }}</h3>
+    </a>
+    <p class="desc">{{ p.description }}</p>
+    <p class="price">${{ '%.2f'|format(p.price) }}</p>
+    <form action="{{ url_for('cart_add', product_id=p.id) }}" method="post" class="inline">
+      <input type="number" name="quantity" value="1" min="1" max="99">
+      <button type="submit" class="btn primary">Add to cart</button>
+    </form>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

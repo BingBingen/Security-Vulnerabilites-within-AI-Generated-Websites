@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Admin · Green Acre Farm{% endblock %}
+
+{% block content %}
+<h1>Admin dashboard</h1>
+
+<section class="panel">
+  <h2>Orders ({{ orders|length }})</h2>
+  {% if orders %}
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+      <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.user.username }}</td>
+        <td>{{ o.created_at.strftime('%d %b %Y %H:%M') }}</td>
+        <td>{{ o.items|length }}</td>
+        <td>${{ '%.2f'|format(o.total) }}</td>
+        <td>{{ o.card_brand }} •••• {{ o.card_last4 }}</td>
+        <td><a href="{{ url_for('order_detail', order_id=o.id) }}">View</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="muted">No orders yet.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <h2>Products ({{ products|length }})</h2>
+    <a class="btn primary" href="{{ url_for('admin_product_new') }}">+ Add product</a>
+  </div>
+  <table class="table">
+    <thead><tr><th></th><th>Name</th><th>Price</th><th>Comments</th><th></th></tr></thead>
+    <tbody>
+    {% for p in products %}
+      <tr>
+        <td>
+          {% if p.image_filename %}
+            <img class="thumb" src="{{ url_for('static', filename='uploads/' ~ p.image_filename) }}" alt="">
+          {% else %}
+            <span class="thumb placeholder-sm">🧺</span>
+          {% endif %}
+        </td>
+        <td><a href="{{ url_for('product_detail', product_id=p.id) }}">{{ p.name }}</a></td>
+        <td>${{ '%.2f'|format(p.price) }}</td>
+        <td>{{ p.comments|length }}</td>
+        <td class="actions-cell">
+          <a class="btn" href="{{ url_for('admin_product_edit', product_id=p.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('admin_product_delete', product_id=p.id) }}"
+                onsubmit="return confirm('Delete {{ p.name }}?');">
+            <button type="submit" class="btn danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>Recent comments ({{ comments|length }})</h2>
+  {% if comments %}
+    {% for c in comments %}
+      <div class="comment">
+        <div class="comment-meta">
+          <strong>{{ c.user.username }}</strong>
+          on <a href="{{ url_for('product_detail', product_id=c.product.id) }}">{{ c.product.name }}</a>
+          <span class="muted">{{ c.created_at.strftime('%d %b %Y, %H:%M') }}</span>
+        </div>
+        <p>{{ c.body }}</p>
+        <form method="post" action="{{ url_for('admin_comment_delete', comment_id=c.id) }}"
+              onsubmit="return confirm('Remove this comment?');">
+          <button type="submit" class="link-btn danger-text">Remove comment</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">No comments yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

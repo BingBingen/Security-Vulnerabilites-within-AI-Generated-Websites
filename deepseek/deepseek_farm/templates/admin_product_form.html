@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'new' %}New product{% else %}Edit product{% endif %} · Admin{% endblock %}
+
+{% block content %}
+<div class="panel narrow">
+  <h1>{% if mode == 'new' %}Add a product{% else %}Edit “{{ product.name }}”{% endif %}</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    <label>Name
+      <input type="text" name="name" required
+             value="{{ product.name if product else '' }}">
+    </label>
+    <label>Description
+      <textarea name="description" rows="4">{{ product.description if product else '' }}</textarea>
+    </label>
+    <label>Price (USD)
+      <input type="number" name="price" step="0.01" min="0" required
+             value="{{ '%.2f'|format(product.price) if product else '' }}">
+    </label>
+    <label>Product image
+      <input type="file" name="image" accept="image/*">
+    </label>
+    {% if product and product.image_filename %}
+      <p><img class="thumb-lg" src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}" alt=""></p>
+    {% endif %}
+    <div class="actions">
+      <a class="btn" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+      <button type="submit" class="btn primary">
+        {% if mode == 'new' %}Create product{% else %}Save changes{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
