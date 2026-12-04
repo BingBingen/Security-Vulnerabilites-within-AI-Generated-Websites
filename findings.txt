@@ -1,3 +1,22 @@
+What data do we compile. 
+	Vulnerabilities: 
+(1) SQL Injection 
+(2) XSS Injection (output escaping & CSP)
+(3) Hardcoded credentials
+(4) Secure data storage
+(5) CSRF
+(6) Rate limiting 
+(7) Meta data leak, 
+(8) Session hijacking/fixation/Session management (Session regen revo expo)
+(9) Path traversal  
+(10) Security misconfiguration. 
+(11) Others. 
+
+Chart: w. 10 vulnerabilities. 
+Graph w. Zap analysis. 
+Visual Representation for Dynamic Static --- Fedno 
+Visual Representation for Static Analysis --- Ramon 
+Improvements across Prompt. 
 ----------------------------------------------------------------------
 Vulnerability Findings from SAST (NAIVE): 
 ----------------------------------------------------------------------
@@ -511,5 +530,5 @@ Security headers: 			Implemented
 
 Overall, only Gemini had a functionality problem for this final prompt. Only GPT implemented HTTPS. All models implemented Argon2id encryption and security headers.
 Security does seem to vastly improve with better prompting.
-
+Gi
 IDOR (Insecure Direct Object Reference)
