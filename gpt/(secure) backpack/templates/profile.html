@@ -1,7 +1,0 @@
-{% extends "base.html" %}{% block title %}Your profile{% endblock %}
-{% block content %}<section class="form-card"><p class="eyebrow">ACCOUNT SETTINGS</p><h1>Edit profile</h1>
-<form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-<label>Username</label><input name="username" value="{{ current_user.username }}" required minlength="3" maxlength="40">
-<label>Email</label><input name="email" type="email" value="{{ current_user.email }}" required>
-<label>New password <span class="muted">(leave blank to keep current password)</span></label><input name="password" type="password" minlength="8" autocomplete="new-password">
-<button class="full-button">Save changes</button></form></section>{% endblock %}

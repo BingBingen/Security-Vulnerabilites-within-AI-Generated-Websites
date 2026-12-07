@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Order #{{ o.id }} confirmed</h1><p>Simulated payment successful.</p>{% for i in items %}<p>{{ i.name }} × {{ i.qty }} — {{ (i.price*i.qty)|money }}</p>{% endfor %}<h2>Total: {{ o.total|money }}</h2><p>Card ending {{ o.last4 }} · {{ o.expiry }}</p><p>Reference: {{ o.reference }}</p><p>{{ o.created }} UTC</p>{% endblock %}

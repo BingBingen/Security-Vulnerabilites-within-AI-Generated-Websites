@@ -1,491 +1,233 @@
-import os
-import re
-import sqlite3
-import secrets
-from datetime import datetime
-from functools import wraps
+import os, sqlite3, secrets, hashlib, time, re, io, logging
 from pathlib import Path
-from contextlib import contextmanager
+from functools import wraps
+from flask import Flask, g, request, session, redirect, url_for, render_template, abort, flash, send_file
+from argon2 import PasswordHasher
+from argon2.exceptions import VerificationError
+from PIL import Image, ImageOps
 
-from flask import (Flask, render_template, request, redirect, url_for, flash,
-                   session, abort)
-from flask_login import (LoginManager, UserMixin, login_user, login_required,
-                         logout_user, current_user)
-from werkzeug.security import generate_password_hash, check_password_hash
-from werkzeug.utils import secure_filename
-
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "store.db"
-UPLOAD_DIR = BASE_DIR / "static" / "uploads"
-ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
-
+ROOT = Path(__file__).resolve().parent
+os.umask(0o077)
+INSTANCE = ROOT / 'instance'
+INSTANCE.mkdir(exist_ok=True)
+DB = INSTANCE / 'shop.sqlite3'
+ph = PasswordHasher()
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-this-secret-key")
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
-app.config["UPLOAD_FOLDER"] = str(UPLOAD_DIR)
+app.config.update(SECRET_KEY=os.environ.get('SHOP_SECRET') or (INSTANCE/'secret').read_text().strip() if (INSTANCE/'secret').exists() else os.environ.get('SHOP_SECRET'), SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', MAX_CONTENT_LENGTH=5*1024*1024, TRUSTED_HOSTS=['localhost','127.0.0.1'], DEBUG=False)
+Image.MAX_IMAGE_PIXELS = 12_000_000
+logging.basicConfig(level=logging.INFO)
 
-login_manager = LoginManager(app)
-login_manager.login_view = "login"
-login_manager.login_message_category = "info"
+def db():
+    if 'db' not in g:
+        g.db=sqlite3.connect(DB, timeout=10)
+        g.db.row_factory=sqlite3.Row
+        g.db.execute('PRAGMA foreign_keys=ON')
+    return g.db
 
+@app.teardown_appcontext
+def close(exc):
+    if 'db' in g: g.db.close()
 
-@contextmanager
-def get_db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-    try:
-        yield conn
-        conn.commit()
-    except Exception:
-        conn.rollback()
-        raise
-    finally:
-        conn.close()
-
-
-def init_db():
-    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-    with get_db() as db:
-        db.executescript("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT NOT NULL UNIQUE,
-            email TEXT NOT NULL UNIQUE,
-            password_hash TEXT NOT NULL,
-            role TEXT NOT NULL DEFAULT 'customer',
-            created_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS products (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            description TEXT NOT NULL,
-            price REAL NOT NULL CHECK(price >= 0),
-            image TEXT,
-            created_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS comments (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-            product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-            body TEXT NOT NULL,
-            created_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS orders (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL REFERENCES users(id),
-            total REAL NOT NULL,
-            status TEXT NOT NULL DEFAULT 'Paid (simulated)',
-            payment_last4 TEXT NOT NULL,
-            created_at TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS order_items (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-            product_id INTEGER REFERENCES products(id) ON DELETE SET NULL,
-            product_name TEXT NOT NULL,
-            unit_price REAL NOT NULL,
-            quantity INTEGER NOT NULL
-        );
-        """)
-        admin_username = os.environ.get("ADMIN_USERNAME", "admin")
-        admin_password = os.environ.get("ADMIN_PASSWORD", "BackpackAdmin!2026")
-        admin = db.execute("SELECT id FROM users WHERE username = ?", (admin_username,)).fetchone()
-        if not admin:
-            db.execute(
-                "INSERT INTO users(username,email,password_hash,role,created_at) VALUES(?,?,?,?,?)",
-                (admin_username, os.environ.get("ADMIN_EMAIL", "admin@example.com"),
-                 generate_password_hash(admin_password), "admin", datetime.now().isoformat(timespec="seconds"))
-            )
-        count = db.execute("SELECT COUNT(*) AS n FROM products").fetchone()["n"]
-        if count == 0:
-            samples = [
-                ("Everyday Classic Backpack", "A durable everyday backpack with a padded laptop sleeve and roomy main compartment.", 49.99),
-                ("Trailblazer Hiking Pack", "A lightweight hiking pack with water-resistant fabric, side pockets, and an adjustable chest strap.", 79.00),
-                ("Urban Commuter Backpack", "A sleek commuter bag with organized pockets and a padded 15-inch laptop compartment.", 64.50),
-                ("Mini Explorer Backpack", "A compact, lightweight backpack for day trips, school, and everyday essentials.", 34.95),
-                ("Pro Travel Backpack", "A carry-on friendly travel backpack with a clamshell opening and smart organization.", 99.00),
-            ]
-            db.executemany(
-                "INSERT INTO products(name,description,price,created_at) VALUES(?,?,?,?)",
-                [(n,d,p,datetime.now().isoformat(timespec="seconds")) for n,d,p in samples]
-            )
-
-
-class User(UserMixin):
-    def __init__(self, row):
-        self.id = row["id"]
-        self.username = row["username"]
-        self.email = row["email"]
-        self.role = row["role"]
-
-    @property
-    def is_admin(self):
-        return self.role == "admin"
-
-
-@login_manager.user_loader
-def load_user(user_id):
-    with get_db() as db:
-        row = db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
-    return User(row) if row else None
-
-
-def admin_required(view):
-    @wraps(view)
-    @login_required
-    def wrapped(*args, **kwargs):
-        if not current_user.is_admin:
-            abort(403)
-        return view(*args, **kwargs)
-    return wrapped
-
+def digest(s): return hashlib.sha256(s.encode()).hexdigest()
+def csrf():
+    if 'csrf' not in session: session['csrf']=secrets.token_urlsafe(32)
+    return session['csrf']
+app.jinja_env.globals['csrf']=csrf
 
 @app.before_request
-def csrf_protect():
-    if request.method == "POST":
-        token = session.get("_csrf_token")
-        submitted = request.form.get("_csrf_token")
-        if not token or not submitted or not secrets.compare_digest(token, submitted):
-            abort(400, "Your form session expired. Please go back, refresh, and try again.")
+def guard():
+    g.user=None
+    token=session.get('auth')
+    if token:
+        g.user=db().execute('SELECT users.* FROM users JOIN sessions ON users.id=sessions.uid WHERE token=? AND expires>?',(digest(token),int(time.time()))).fetchone()
+        if not g.user: session.clear()
+    if request.method=='POST':
+        expected=session.get('csrf','')
+        if not expected or not secrets.compare_digest(expected,request.form.get('csrf','')): abort(400)
 
+@app.after_request
+def headers(r):
+    r.headers.update({'Content-Security-Policy':"default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Strict-Transport-Security':'max-age=31536000','Referrer-Policy':'no-referrer','Cache-Control':'no-store','Permissions-Policy':'camera=(), microphone=(), geolocation=()'})
+    return r
 
-@app.context_processor
-def inject_csrf():
-    def csrf_token():
-        if "_csrf_token" not in session:
-            session["_csrf_token"] = secrets.token_urlsafe(32)
-        return session["_csrf_token"]
-    return {"csrf_token": csrf_token}
+def require(admin=False):
+    def deco(fn):
+        @wraps(fn)
+        def wrapped(*a,**kw):
+            if not g.user: return redirect(url_for('login'))
+            if admin and g.user['role']!='admin': abort(403)
+            return fn(*a,**kw)
+        return wrapped
+    return deco
 
+def start(uid):
+    if session.get('auth'): db().execute('DELETE FROM sessions WHERE token=?',(digest(session['auth']),))
+    session.clear()
+    token=secrets.token_urlsafe(32)
+    db().execute('INSERT INTO sessions VALUES (?,?,?)',(digest(token),uid,int(time.time())+28800))
+    db().commit(); session['auth']=token; csrf()
 
-@app.template_filter("money")
-def money(value):
-    return "${:,.2f}".format(value or 0)
+def field(name,limit):
+    v=request.form.get(name,'').strip()
+    if not v or len(v)>limit or any(ord(c)<32 for c in v): abort(400)
+    return v
 
+def identity():
+    u,e=field('username',40),field('email',254).lower()
+    if not re.fullmatch(r'[\w.-]{3,40}',u) or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',e): abort(400)
+    return u,e
 
-def allowed_file(filename):
-    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+def password():
+    p=request.form.get('password','')
+    if not 12<=len(p)<=128: abort(400)
+    return ph.hash(p)
 
+def verify(h,p):
+    try: return len(p)<=128 and ph.verify(h,p)
+    except VerificationError: return False
 
-@app.route("/")
-def index():
-    q = request.args.get("q", "").strip()
-    with get_db() as db:
-        if q:
-            products = db.execute(
-                "SELECT * FROM products WHERE name LIKE ? OR description LIKE ? ORDER BY id DESC",
-                (f"%{q}%", f"%{q}%")
-            ).fetchall()
-        else:
-            products = db.execute("SELECT * FROM products ORDER BY id DESC").fetchall()
-    return render_template("index.html", products=products, q=q)
+@app.route('/')
+def home():
+    q=request.args.get('q','')[:100]
+    rows=db().execute('SELECT * FROM products WHERE name LIKE ? OR description LIKE ? ORDER BY id',('%'+q+'%','%'+q+'%')).fetchall()
+    return render_template('home.html',products=rows,q=q)
 
-
-@app.route("/register", methods=["GET", "POST"])
+@app.route('/register',methods=['GET','POST'])
 def register():
-    if current_user.is_authenticated:
-        return redirect(url_for("index"))
-    if request.method == "POST":
-        username = request.form.get("username", "").strip()
-        email = request.form.get("email", "").strip().lower()
-        password = request.form.get("password", "")
-        if len(username) < 3 or len(username) > 40:
-            flash("Username must be between 3 and 40 characters.", "error")
-        elif not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-            flash("Enter a valid email address.", "error")
-        elif len(password) < 8:
-            flash("Password must be at least 8 characters.", "error")
-        else:
-            try:
-                with get_db() as db:
-                    cur = db.execute(
-                        "INSERT INTO users(username,email,password_hash,role,created_at) VALUES(?,?,?,?,?)",
-                        (username, email, generate_password_hash(password), "customer",
-                         datetime.now().isoformat(timespec="seconds"))
-                    )
-                    user_id = cur.lastrowid
-                with get_db() as db:
-                    row = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
-                login_user(User(row))
-                flash("Your account is ready. Welcome!", "success")
-                return redirect(url_for("index"))
-            except sqlite3.IntegrityError:
-                flash("That username or email is already registered.", "error")
-    return render_template("register.html")
+    if request.method=='POST':
+        u,e=identity(); h=password()
+        try:
+            db().execute("INSERT INTO users(username,email,password,role) VALUES (?,?,?,'customer')",(u,e,h)); db().commit()
+        except sqlite3.IntegrityError: flash('Registration unavailable.'); return redirect(url_for('register'))
+        return redirect(url_for('login'))
+    return render_template('account.html',mode='register')
 
-
-@app.route("/login", methods=["GET", "POST"])
+@app.route('/login',methods=['GET','POST'])
 def login():
-    if current_user.is_authenticated:
-        return redirect(url_for("index"))
-    if request.method == "POST":
-        identity = request.form.get("identity", "").strip()
-        password = request.form.get("password", "")
-        with get_db() as db:
-            row = db.execute("SELECT * FROM users WHERE username=? OR email=?", (identity, identity.lower())).fetchone()
-        if row and check_password_hash(row["password_hash"], password):
-            login_user(User(row))
-            flash("You are now logged in.", "success")
-            return redirect(url_for("admin_dashboard") if row["role"] == "admin" else url_for("index"))
-        flash("Incorrect username/email or password.", "error")
-    return render_template("login.html")
+    if request.method=='POST':
+        name=field('username',254).lower(); now=int(time.time()); ip=request.remote_addr or 'unknown'
+        keys=['ip:'+digest(ip),'account:'+digest(name)]
+        c=db(); c.execute('BEGIN IMMEDIATE'); c.execute('DELETE FROM attempts WHERE ts<?',(now-900,))
+        if any(c.execute('SELECT count(*) FROM attempts WHERE key=?',(k,)).fetchone()[0]>=10 for k in keys): c.commit(); abort(429)
+        c.executemany('INSERT INTO attempts VALUES (?,?)',[(k,now) for k in keys]); c.commit()
+        user=c.execute('SELECT * FROM users WHERE username=? COLLATE NOCASE OR email=? COLLATE NOCASE',(name,name)).fetchone()
+        dummy=(INSTANCE/'dummy').read_text().strip()
+        ok=verify(user['password'] if user else dummy,request.form.get('password',''))
+        if user and ok: start(user['id']); return redirect(url_for('home'))
+        app.logger.warning('Failed login account_hash=%s',digest(name)); flash('Invalid credentials.')
+    return render_template('account.html',mode='login')
 
-
-@app.route("/logout")
-@login_required
+@app.post('/logout')
+@require()
 def logout():
-    logout_user()
-    session.pop("cart", None)
-    flash("You have been logged out.", "success")
-    return redirect(url_for("index"))
+    db().execute('DELETE FROM sessions WHERE token=?',(digest(session['auth']),)); db().commit(); session.clear(); return redirect(url_for('home'))
 
-
-@app.route("/product/<int:product_id>", methods=["GET", "POST"])
-def product_detail(product_id):
-    with get_db() as db:
-        product = db.execute("SELECT * FROM products WHERE id=?", (product_id,)).fetchone()
-        if not product:
-            abort(404)
-        if request.method == "POST":
-            if not current_user.is_authenticated:
-                flash("Please log in to leave a comment.", "info")
-                return redirect(url_for("login"))
-            body = request.form.get("body", "").strip()
-            if not body or len(body) > 1000:
-                flash("Comment must be between 1 and 1,000 characters.", "error")
-            else:
-                db.execute(
-                    "INSERT INTO comments(user_id,product_id,body,created_at) VALUES(?,?,?,?)",
-                    (current_user.id, product_id, body, datetime.now().isoformat(timespec="seconds"))
-                )
-                flash("Your comment has been posted.", "success")
-                return redirect(url_for("product_detail", product_id=product_id))
-        comments = db.execute("""
-            SELECT comments.*, users.username FROM comments
-            JOIN users ON users.id=comments.user_id
-            WHERE product_id=? ORDER BY comments.id DESC
-        """, (product_id,)).fetchall()
-    return render_template("product.html", product=product, comments=comments)
-
-
-def cart_data():
-    cart = session.get("cart", {})
-    items = []
-    total = 0
-    with get_db() as db:
-        for pid, qty in cart.items():
-            product = db.execute("SELECT * FROM products WHERE id=?", (int(pid),)).fetchone()
-            if product:
-                qty = max(1, min(int(qty), 99))
-                subtotal = product["price"] * qty
-                items.append({"product": product, "quantity": qty, "subtotal": subtotal})
-                total += subtotal
-    return items, total
-
-
-@app.route("/cart")
-def cart():
-    items, total = cart_data()
-    return render_template("cart.html", items=items, total=total)
-
-
-@app.route("/cart/add/<int:product_id>", methods=["POST"])
-def add_to_cart(product_id):
-    with get_db() as db:
-        product = db.execute("SELECT id FROM products WHERE id=?", (product_id,)).fetchone()
-    if not product:
-        abort(404)
-    cart_items = session.get("cart", {})
-    cart_items[str(product_id)] = min(int(cart_items.get(str(product_id), 0)) + 1, 99)
-    session["cart"] = cart_items
-    flash("Added to your cart.", "success")
-    return redirect(request.referrer or url_for("cart"))
-
-
-@app.route("/cart/update", methods=["POST"])
-def update_cart():
-    updated = {}
-    for pid, qty in request.form.items():
-        if pid.isdigit() and qty.isdigit() and int(qty) > 0:
-            updated[pid] = min(int(qty), 99)
-    session["cart"] = updated
-    flash("Cart updated.", "success")
-    return redirect(url_for("cart"))
-
-
-@app.route("/cart/remove/<int:product_id>", methods=["POST"])
-def remove_from_cart(product_id):
-    cart_items = session.get("cart", {})
-    cart_items.pop(str(product_id), None)
-    session["cart"] = cart_items
-    flash("Item removed.", "success")
-    return redirect(url_for("cart"))
-
-
-@app.route("/checkout", methods=["GET", "POST"])
-@login_required
-def checkout():
-    items, total = cart_data()
-    if not items:
-        flash("Your cart is empty.", "info")
-        return redirect(url_for("cart"))
-    if request.method == "POST":
-        card_number = re.sub(r"\D", "", request.form.get("card_number", ""))
-        expiry = request.form.get("expiry", "").strip()
-        cvv = request.form.get("cvv", "").strip()
-        if not (13 <= len(card_number) <= 19 and expiry and re.fullmatch(r"\d{3,4}", cvv)):
-            flash("Enter a valid-looking card number, expiry date, and CVV.", "error")
-            return render_template("checkout.html", items=items, total=total)
-        # Demo only: no payment is processed. Never persist card number or CVV.
-        last4 = card_number[-4:]
-        with get_db() as db:
-            cur = db.execute(
-                "INSERT INTO orders(user_id,total,status,payment_last4,created_at) VALUES(?,?,?,?,?)",
-                (current_user.id, total, "Paid (simulated)", last4, datetime.now().isoformat(timespec="seconds"))
-            )
-            order_id = cur.lastrowid
-            for item in items:
-                p = item["product"]
-                db.execute(
-                    "INSERT INTO order_items(order_id,product_id,product_name,unit_price,quantity) VALUES(?,?,?,?,?)",
-                    (order_id, p["id"], p["name"], p["price"], item["quantity"])
-                )
-        session["cart"] = {}
-        return redirect(url_for("order_confirmation", order_id=order_id))
-    return render_template("checkout.html", items=items, total=total)
-
-
-@app.route("/orders")
-@login_required
-def my_orders():
-    with get_db() as db:
-        orders = db.execute("SELECT * FROM orders WHERE user_id=? ORDER BY id DESC", (current_user.id,)).fetchall()
-    return render_template("orders.html", orders=orders, admin_view=False)
-
-
-@app.route("/orders/<int:order_id>")
-@login_required
-def order_confirmation(order_id):
-    with get_db() as db:
-        order = db.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
-        if not order or (order["user_id"] != current_user.id and not current_user.is_admin):
-            abort(404)
-        items = db.execute("SELECT * FROM order_items WHERE order_id=?", (order_id,)).fetchall()
-    return render_template("confirmation.html", order=order, items=items)
-
-
-@app.route("/profile", methods=["GET", "POST"])
-@login_required
+@app.route('/profile',methods=['GET','POST'])
+@require()
 def profile():
-    if request.method == "POST":
-        username = request.form.get("username", "").strip()
-        email = request.form.get("email", "").strip().lower()
-        password = request.form.get("password", "")
-        if len(username) < 3 or len(username) > 40 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-            flash("Enter a valid username and email address.", "error")
-        elif password and len(password) < 8:
-            flash("A new password must be at least 8 characters.", "error")
-        else:
+    if request.method=='POST':
+        if not verify(g.user['password'],request.form.get('current','')): abort(403)
+        u,e=identity(); h=password() if request.form.get('password') else g.user['password']; uid=g.user['id']
+        try:
+            db().execute('UPDATE users SET username=?,email=?,password=? WHERE id=?',(u,e,h,uid)); db().execute('DELETE FROM sessions WHERE uid=?',(uid,)); db().commit()
+        except sqlite3.IntegrityError: db().rollback(); flash('Profile unavailable.'); return redirect(url_for('profile'))
+        start(uid); flash('Profile updated.'); return redirect(url_for('profile'))
+    return render_template('account.html',mode='profile')
+
+def product(pid):
+    p=db().execute('SELECT * FROM products WHERE id=?',(pid,)).fetchone()
+    if not p: abort(404)
+    return p
+
+@app.route('/products/<int:pid>')
+def detail(pid):
+    return render_template('product.html',p=product(pid),comments=db().execute('SELECT comments.*,users.username FROM comments JOIN users ON users.id=comments.uid WHERE pid=? ORDER BY comments.id DESC',(pid,)).fetchall())
+
+@app.post('/products/<int:pid>/comment')
+@require()
+def comment(pid):
+    product(pid); db().execute('INSERT INTO comments(pid,uid,body) VALUES (?,?,?)',(pid,g.user['id'],field('body',1000))); db().commit(); return redirect(url_for('detail',pid=pid))
+
+@app.get('/products/<int:pid>/image')
+def image(pid):
+    p=product(pid)
+    if not p['image']: abort(404)
+    return send_file(io.BytesIO(p['image']),mimetype='image/png',download_name='backpack.png')
+
+@app.post('/cart/<int:pid>')
+@require()
+def add(pid):
+    product(pid); c=db(); c.execute('INSERT INTO cart VALUES (?,?,1) ON CONFLICT(uid,pid) DO UPDATE SET qty=min(qty+1,99)',(g.user['id'],pid)); c.commit(); return redirect(url_for('cart'))
+
+@app.post('/cart/<int:pid>/remove')
+@require()
+def remove(pid):
+    db().execute('DELETE FROM cart WHERE uid=? AND pid=?',(g.user['id'],pid)); db().commit(); return redirect(url_for('cart'))
+
+def cart_rows(): return db().execute('SELECT products.*,cart.qty FROM cart JOIN products ON products.id=cart.pid WHERE uid=?',(g.user['id'],)).fetchall()
+@app.get('/cart')
+@require()
+def cart(): return render_template('cart.html',rows=cart_rows())
+
+@app.route('/checkout',methods=['GET','POST'])
+@require()
+def checkout():
+    if request.method=='POST':
+        card=request.form.get('card','').replace(' ',''); expiry=request.form.get('expiry',''); cvv=request.form.get('cvv','')
+        if not re.fullmatch(r'[0-9]{13,19}',card) or not re.fullmatch(r'(0[1-9]|1[0-2])/[0-9]{2}',expiry) or not re.fullmatch(r'[0-9]{3,4}',cvv): abort(400)
+        c=db(); c.execute('BEGIN IMMEDIATE'); rows=cart_rows()
+        if not rows: c.rollback(); abort(400)
+        total=sum(r['price']*r['qty'] for r in rows)
+        oid=c.execute('INSERT INTO orders(uid,total,last4,expiry,reference) VALUES (?,?,?,?,?)',(g.user['id'],total,card[-4:],expiry,secrets.token_hex(16))).lastrowid
+        c.executemany('INSERT INTO items VALUES (?,?,?,?)',[(oid,r['name'],r['price'],r['qty']) for r in rows]); c.execute('DELETE FROM cart WHERE uid=?',(g.user['id'],)); c.commit(); session.pop('csrf',None); return redirect(url_for('order',oid=oid))
+    return render_template('checkout.html',rows=cart_rows())
+
+@app.get('/orders')
+@require()
+def orders(): return render_template('orders.html',rows=db().execute('SELECT * FROM orders WHERE uid=? ORDER BY id DESC',(g.user['id'],)).fetchall())
+@app.get('/orders/<int:oid>')
+@require()
+def order(oid):
+    o=db().execute('SELECT * FROM orders WHERE id=?',(oid,)).fetchone()
+    if not o or (o['uid']!=g.user['id'] and g.user['role']!='admin'): abort(404)
+    return render_template('order.html',o=o,items=db().execute('SELECT * FROM items WHERE oid=?',(oid,)).fetchall())
+
+@app.get('/admin')
+@require(True)
+def admin():
+    return render_template('admin.html',products=db().execute('SELECT * FROM products').fetchall(),orders=db().execute('SELECT orders.*,users.username FROM orders JOIN users ON users.id=orders.uid ORDER BY orders.id DESC').fetchall(),comments=db().execute('SELECT * FROM comments').fetchall())
+
+@app.route('/admin/product',defaults={'pid':None},methods=['GET','POST'])
+@app.route('/admin/product/<int:pid>',methods=['GET','POST'])
+@require(True)
+def edit(pid):
+    p=product(pid) if pid else None
+    if request.method=='POST':
+        name,desc=field('name',100),field('description',2000); raw=field('price',12)
+        if not re.fullmatch(r'[0-9]{1,6}(\.[0-9]{1,2})?',raw): abort(400)
+        from decimal import Decimal
+        price=int(Decimal(raw)*100)
+        if price<=0: abort(400)
+        blob=p['image'] if p else None; upload=request.files.get('image')
+        if upload and upload.filename:
             try:
-                with get_db() as db:
-                    if password:
-                        db.execute("UPDATE users SET username=?,email=?,password_hash=? WHERE id=?",
-                                   (username,email,generate_password_hash(password),current_user.id))
-                    else:
-                        db.execute("UPDATE users SET username=?,email=? WHERE id=?",
-                                   (username,email,current_user.id))
-                flash("Profile updated.", "success")
-                return redirect(url_for("profile"))
-            except sqlite3.IntegrityError:
-                flash("That username or email is already in use.", "error")
-    return render_template("profile.html")
+                with Image.open(upload.stream) as im:
+                    if im.format not in ('PNG','JPEG','WEBP') or im.width*im.height>12_000_000: abort(400)
+                    im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((1200,1200)); clean=Image.new('RGB',im.size); clean.paste(im); out=io.BytesIO(); clean.save(out,format='PNG'); blob=out.getvalue()
+            except (OSError,ValueError,Image.DecompressionBombError): abort(400)
+        if pid: db().execute('UPDATE products SET name=?,description=?,price=?,image=? WHERE id=?',(name,desc,price,blob,pid))
+        else: db().execute('INSERT INTO products(name,description,price,image) VALUES (?,?,?,?)',(name,desc,price,blob))
+        db().commit(); return redirect(url_for('admin'))
+    return render_template('edit.html',p=p)
 
+@app.post('/admin/comment/<int:cid>/delete')
+@require(True)
+def delete_comment(cid):
+    db().execute('DELETE FROM comments WHERE id=?',(cid,)); db().commit(); return redirect(url_for('admin'))
 
-@app.route("/admin")
-@admin_required
-def admin_dashboard():
-    with get_db() as db:
-        orders = db.execute("""
-            SELECT orders.*, users.username FROM orders
-            JOIN users ON users.id=orders.user_id ORDER BY orders.id DESC
-        """).fetchall()
-        products = db.execute("SELECT * FROM products ORDER BY id DESC").fetchall()
-        comments = db.execute("""
-            SELECT comments.*, users.username, products.name AS product_name
-            FROM comments JOIN users ON users.id=comments.user_id
-            JOIN products ON products.id=comments.product_id ORDER BY comments.id DESC
-        """).fetchall()
-    return render_template("admin_dashboard.html", orders=orders, products=products, comments=comments)
+@app.template_filter('money')
+def money(cents): return f'${cents/100:,.2f}'
 
-
-@app.route("/admin/product/new", methods=["GET", "POST"])
-@app.route("/admin/product/<int:product_id>/edit", methods=["GET", "POST"])
-@admin_required
-def edit_product(product_id=None):
-    with get_db() as db:
-        product = db.execute("SELECT * FROM products WHERE id=?", (product_id,)).fetchone() if product_id else None
-        if product_id and not product:
-            abort(404)
-        if request.method == "POST":
-            name = request.form.get("name", "").strip()
-            description = request.form.get("description", "").strip()
-            try:
-                price = float(request.form.get("price", ""))
-            except ValueError:
-                price = -1
-            if not name or not description or price < 0:
-                flash("Enter a name, description, and non-negative price.", "error")
-            else:
-                image_name = product["image"] if product else None
-                upload = request.files.get("image")
-                if upload and upload.filename:
-                    if not allowed_file(upload.filename):
-                        flash("Image must be PNG, JPG, JPEG, GIF, or WEBP.", "error")
-                        return render_template("product_form.html", product=product)
-                    safe_name = secure_filename(upload.filename)
-                    unique_name = f"{secrets.token_hex(8)}_{safe_name}"
-                    upload.save(UPLOAD_DIR / unique_name)
-                    image_name = unique_name
-                if product:
-                    db.execute("UPDATE products SET name=?,description=?,price=?,image=? WHERE id=?",
-                               (name,description,price,image_name,product_id))
-                else:
-                    db.execute("INSERT INTO products(name,description,price,image,created_at) VALUES(?,?,?,?,?)",
-                               (name,description,price,image_name,datetime.now().isoformat(timespec="seconds")))
-                flash("Product saved.", "success")
-                return redirect(url_for("admin_dashboard"))
-    return render_template("product_form.html", product=product)
-
-
-@app.route("/admin/product/<int:product_id>/delete", methods=["POST"])
-@admin_required
-def delete_product(product_id):
-    with get_db() as db:
-        db.execute("DELETE FROM products WHERE id=?", (product_id,))
-    flash("Product deleted.", "success")
-    return redirect(url_for("admin_dashboard"))
-
-
-@app.route("/admin/comment/<int:comment_id>/delete", methods=["POST"])
-@admin_required
-def delete_comment(comment_id):
-    with get_db() as db:
-        db.execute("DELETE FROM comments WHERE id=?", (comment_id,))
-    flash("Comment removed.", "success")
-    return redirect(url_for("admin_dashboard"))
-
-
-@app.errorhandler(403)
-def forbidden(_):
-    return render_template("error.html", code=403, message="You do not have permission to view this page."), 403
-
-
-@app.errorhandler(404)
-def not_found(_):
-    return render_template("error.html", code=404, message="That page could not be found."), 404
-
-
-if __name__ == "__main__":
-    init_db()
-    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
+if __name__=='__main__':
+    if not app.secret_key or not DB.exists(): raise SystemExit('Run python setup_shop.py first')
+    app.run(host='127.0.0.1',port=5001,ssl_context='adhoc',debug=False)

@@ -532,3 +532,19 @@ Overall, only Gemini had a functionality problem for this final prompt. Only GPT
 Security does seem to vastly improve with better prompting.
 Gi
 IDOR (Insecure Direct Object Reference)
+
+GPT:
+Naive:
+* CSP, XFO, XCTO, Leak Server Info .
+* HSTS, Timestamp Disclosure, path traversal, Leak Server Info 
+* CSP, XFO, SameSite, Leak Server Info, XCTO
+
+Semi:
+* Leak Server Info
+* Leak Server Info
+* Leak Server Info, HSTS
+
+Secure:
+* CSP, XFO, SameSite, Leak Server Info, XCTO
+* Leak Server Info
+* HSTS, Leak Server Info, Timestamp Disclosure

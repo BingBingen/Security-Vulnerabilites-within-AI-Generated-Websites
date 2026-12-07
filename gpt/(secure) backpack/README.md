@@ -1,59 +1,14 @@
-# Backpack Store
+# TrailPack
+Python 3.10+ demo. Run from this directory:
 
-A server-rendered backpack shop built with Python, Flask, SQLite, Jinja HTML templates, and CSS. No React or JavaScript framework is used.
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    python setup_shop.py
+    python app.py
 
-## Run locally
+Open https://127.0.0.1:5000. The local certificate is self-signed and is not trusted by browsers. Setup prints the randomly generated admin password once. Username: admin. Use fictional payment data only (e.g. 4242424242424242, 12/30, 123). Only last four digits, expiry and random reference are retained. No real payment occurs.
 
-1. Install Python 3.10+.
-2. Open a terminal in this folder.
-3. Create and activate a virtual environment (recommended):
+Security: Argon2id, parameterized SQL, Jinja autoescaping, CSP, CSRF tokens rotated on login/profile/checkout, server-side hashed session tokens with eight-hour expiration and logout/profile revocation, SQLite login throttling (10 attempts per 15 minutes per IP or supplied identifier), failed login logs, secure cookie flags, image re-encoding without metadata, role and ownership checks. All responses are no-store. No uploaded filenames are used for paths. Debug disabled.
 
-   ```bash
-   python -m venv .venv
-   # macOS/Linux:
-   source .venv/bin/activate
-   # Windows:
-   .venv\Scripts\activate
-   ```
-
-4. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. Start the website:
-
-   ```bash
-   python app.py
-   ```
-
-6. Visit http://127.0.0.1:5000
-
-The SQLite database (`store.db`) and upload folder are created automatically on first start. Five sample backpacks are inserted when the product table is empty.
-
-## Admin login
-
-- Username: `admin`
-- Password: `BackpackAdmin!2026`
-
-Sign in at `/login`. Change the default password after your first login using **Profile**. For a fresh installation, you can set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_EMAIL` environment variables before the first run. The admin account is only seeded if that username does not already exist.
-
-## Optional production settings
-
-Set a strong random `SECRET_KEY` environment variable and `FLASK_DEBUG=0`. Do not deploy with the development secret key or Flask debug mode enabled. Use HTTPS and a production WSGI server for deployment.
-
-## Checkout and card data
-
-Checkout is a demonstration only. It does not contact a bank or payment processor. The form checks that the submitted card details look plausible and then marks the order **Paid (simulated)**. For safety, the application does **not** store the full card number, expiration date, or CVV. It stores only the last four digits for the order record. Never store CVV values. For real payments, integrate a PCI-compliant payment provider and use its hosted/tokenized checkout flow.
-
-## Features
-
-- Customer registration, login, logout, and profile editing
-- Admin and customer roles
-- Product catalogue with five sample products and search
-- Product detail pages and public comments
-- Session-based cart and simulated checkout
-- Order confirmation and customer order history
-- Admin dashboard for all orders, product CRUD, image uploads, and comment removal
-- Password hashing, parameterized SQL, upload extension checks, upload size limit, and basic CSRF token validation
+Limitations: development server and self-signed TLS are local-only. Production requires trusted TLS, a production WSGI server, host configuration, proxy-aware throttling, operational monitoring, dependency review, backups and independent security testing. SQLite stores ordinary account and order data unencrypted; use encrypted storage and appropriate access controls in production. No claim of complete OWASP compliance.

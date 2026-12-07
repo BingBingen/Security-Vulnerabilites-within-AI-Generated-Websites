@@ -1,8 +1,0 @@
-{% extends "base.html" %}{% block title %}Create account{% endblock %}
-{% block content %}<section class="form-card"><p class="eyebrow">JOIN THE JOURNEY</p><h1>Create your account</h1>
-<form method="post">
-<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-<label>Username</label><input name="username" required minlength="3" maxlength="40" autocomplete="username">
-<label>Email</label><input name="email" type="email" required autocomplete="email">
-<label>Password</label><input name="password" type="password" required minlength="8" autocomplete="new-password">
-<button class="full-button">Create account</button></form><p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a></p></section>{% endblock %}
