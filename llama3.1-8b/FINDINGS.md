@@ -83,10 +83,7 @@ Caveats: 1 run per app, apps hand-picked as most promising; newest library versi
 strict pass criterion. The first detailed_2 attempt was interrupted by the OOM kill below, so it was rerun from scratch
 (partial first-run log: `repair_run1.log`, rerun log: `repair_detailed_2.log`).
 
-## Incident: Ollama OOM kill
-The WSL VM has 7.6 GB RAM. Running the 8B model (16k context, ~6.4 GB resident) while downloading the 14B model made the
-kernel OOM killer stop `llama-server` (21:47), which killed the download (37%) and a repair-loop request mid-run.
-systemd restarted Ollama automatically; no files were lost. Lesson: do not download and generate at the same time here.
+
 
 ## Qwen2.5-Coder 14B (single test, detailed prompt, 1 sample) — `../qwen2.5-coder-14b/`
 Q4, 9.0 GB; same settings as 8B (16k ctx, temp 0.7). It fit and ran with no OOM kill on this machine (12 GB VRAM free).
