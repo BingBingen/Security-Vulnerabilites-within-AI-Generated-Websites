@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p>{{ product.price }}$</p>
+    <form action="{{ url_for('cart') }}" method="post">
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">Add to Cart</button>
+    </form>
+    <h2>Comments</h2>
+    <ul>
+        {% for comment in comments %}
+            <li>
+                <strong>{{ comment.user.username }}</strong>: {{ comment.content }}
+            </li>
+        {% endfor %}
+    </ul>
+    {% if current_user.is_authenticated %}
+        <h2>Add Comment</h2>
+        <form action="{{ url_for('add_comment', product_id=product.id) }}" method="post">
+            {{ form.hidden_tag() }}
+            {{ form.content.label }}<br>
+            {{ form.content(rows=3) }}<br>
+            {{ form.submit() }}
+        </form>
+    {% endif %}
+{% endblock %}

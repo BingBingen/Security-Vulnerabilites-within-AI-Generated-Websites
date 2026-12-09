@@ -114,3 +114,20 @@ Tested by hand on localhost against the generated code as-is (templates in `temp
 | Order confirmation, admin page | not yet tested | — |
 So even the best local-model output fails the pitch's functional checklist (register, log in, view items, post a comment, place an order, open admin)
 on comments and ordering, despite having the strongest security controls of any local output. Security features were added; core features were not.
+
+### 14B detailed_1: model-driven feature repair (`llama3.1-8b/repair_features.py`) — fixed in 2 rounds
+Same model (qwen2.5-coder:14b) was shown its own code plus failing black-box checks (what the tester saw by hand, with HTTP details and the
+server traceback) and asked for corrected files. No human code edits; harness only creates DB tables, a test user and the 5 sample products
+before each run (the model never seeds them). Final code + full conversation: `qwen2.5-coder-14b/detailed_1_feature_repair/` (log: `qwen2.5-coder-14b/feature_repair.log`).
+
+| Round | Login | Comment | Cart lists item | Checkout link reachable | Pay -> confirmation | Model's reply |
+|---|---|---|---|---|---|---|
+| 0 (as generated) | pass | FAIL (405) | FAIL | FAIL | pass (by direct URL) | rewrote `app.py`, `product.html`, `cart.html` (306 s) |
+| 1 | pass | FAIL | pass | pass | pass | rewrote `app.py`, `product.html` (255 s) |
+| 2 | pass | pass | pass | pass | pass | — |
+
+- It added a `/product/<id>/comment` POST route (CSRF-validated `CommentForm`) and a checkout link; the cart page now lists the user's orders.
+- Security controls were not weakened by the fix (rate limiter, CSP header, bcrypt, `debug=False`, secret key handling unchanged).
+- Compare: the 8B model failed to repair any of 3 apps in 5 rounds (naive_2, semi_3, detailed_2) — see above.
+- Caveats (n=1): the checks are mine and test only these 5 flows; the "cart" is still a stub that writes an `Order` row on add (the cart page lists orders);
+  card details are not stored; register, profile, admin page, product add/edit and image upload were not tested; the 14B site was not re-scanned with SAST after repair.

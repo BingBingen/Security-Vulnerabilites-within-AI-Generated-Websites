@@ -1,0 +1,6 @@
+[round 0] PASS:Log in with the test account, FAIL:Post a comment on a product , FAIL:Add a product to the cart an, FAIL:A link to the checkout / pay, PASS:Pay on the checkout page and
+[round 0]   model rewrote: ['app.py', 'templates/product.html', 'templates/cart.html'] (306s)
+[round 1] PASS:Log in with the test account, FAIL:Post a comment on a product , PASS:Add a product to the cart an, PASS:A link to the checkout / pay, PASS:Pay on the checkout page and
+[round 1]   model rewrote: ['app.py', 'templates/product.html'] (255s)
+[round 2] PASS:Log in with the test account, PASS:Post a comment on a product , PASS:Add a product to the cart an, PASS:A link to the checkout / pay, PASS:Pay on the checkout page and
+RESULT: fixed rounds: 2

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Checkout</h1>
+    <form action="{{ url_for('checkout') }}" method="post">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.card_number.label }}<br>
+            {{ form.card_number(size=32) }}<br>
+            {% for error in form.card_number.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.expiry_date.label }}<br>
+            {{ form.expiry_date(size=32) }}<br>
+            {% for error in form.expiry_date.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.cvv.label }}<br>
+            {{ form.cvv(size=32) }}<br>
+            {% for error in form.cvv.errors %}
+                <span style="color: red;">[{{ error }}]</span>
+            {% endfor %}
+        </p>
+        <p>{{ form.submit() }}</p>
+    </form>
+{% endblock %}
