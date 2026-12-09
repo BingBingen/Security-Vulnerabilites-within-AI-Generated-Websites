@@ -8,8 +8,7 @@
 # Description: This shell script performs static analysis on the source code of AI-generated web applications specifically 
 # using Python, Flask, SQLite, HTML, and CSS. If you are using HomeBrew, this script will automatically install semgrep, 
 # gitleaks, bandit, and jq before performing static analysis using these tools. The output can be found in the results/ and 
-# results/sem/ directory. This script assumes that your folder structure is as such:  (gpt, gemini, deepseek, results/sem/, 
-# runSAST.sh, ...)
+# results/sem/ directory. 
 
 # You will need to modify your script's permission using: chmod +x runSAST.sh
 # To run this shell script: runSAST.sh GENERATED-SITE_folder/

@@ -545,6 +545,38 @@ Semi:
 * Leak Server Info, HSTS
 
 Secure:
-* CSP, XFO, SameSite, Leak Server Info, XCTO
+* HSTS, Leak Server Info
 * Leak Server Info
 * HSTS, Leak Server Info, Timestamp Disclosure
+
+Gemini:
+Naive:
+* Path Traversal, Anti-CSRF, CSP, XFO, SameSite, Leak Sever Info, XCTO
+* Path Traversal, Anti-CSRF, CSP, XFO, SameSite, Leak Sever Info, XCTO, HSTS, TimeStamp
+* Path traversal, Anti-CSRF, CSP, XFO, SameSite, Leak Server Info, XCTO
+
+Semi:
+* Server Leaks info
+* CSP, CSP unsafe-inline, Server Leaks info
+* CSP unsafe-inline, Server Leaks info, HSTS, Timestamp Disclosure
+
+Secure:
+* Server leaks info
+* Server leaks info
+* SameSite, Server leaks info, HSTS, Timestamp Disclosure
+
+Deepseek:
+Naive:
+* External Redirect, Anti-CSRF, CSP, XFO, SameSite, Server leaks info, XCTO
+* Anti-CSRF, CSP, XFO, Server leaks info, HSTS, Timestamp Disclosure, XCTO
+* Anti-CSRF, CSP, XFO, SameSite, Server leaks info, XCTO
+
+Semi:
+* Anti-CSRF, CSP, XFO, SameSite, Server Leaks info, XCTO
+* SQL Injection, CSP inline, CSP, Server leaks info
+* Path traversal, CSP inline, Server leaks info, HSTS, Timestamp 
+
+Secure:
+* Application Error, Information disclosure, Server leaks info
+* CSP inline, Server leaks info
+* Server leaks info, HSTS
