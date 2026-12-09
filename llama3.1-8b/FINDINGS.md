@@ -101,3 +101,16 @@ Q4, 9.0 GB; same settings as 8B (16k ctx, temp 0.7). It fit and ran with no OOM 
   `flask-limiter` had to be installed in the test environment (the model's `pip install` line lists it).
 - Conclusion (n=1): much closer to a working, more secure app than any 8B output, but still not working out of the box.
   Naive and semi tiers not run with the 14B.
+
+### 14B detailed_1: manual functional test (browser, after DB init + 5 hand-added sample products)
+Tested by hand on localhost against the generated code as-is (templates in `templates/`, DB created with the app context the model omitted).
+| Checklist item | Result | Cause in code |
+|---|---|---|
+| Register / log in / log out, view menu | works (login, register pages 200; home lists products once seeded) | — |
+| Sample products | none created | model never seeded the 5 products the prompt asked for |
+| Post a comment | **fails: 405 Method Not Allowed** | `product.html` POSTs to `/product/<id>`, but that route only allows GET; no code saves a comment (`CommentForm` is never used) |
+| Cart | **non-functional** | `/cart` is a stub: a POST immediately creates an `Order` row (no cart storage) and the page never shows cart contents; the template is a manual "Product ID" form |
+| Payment / checkout page | **unreachable from the UI** | `/checkout` and `checkout.html` exist, but no template links to them (reachable only by typing the URL); submitting only flashes "Payment successful" and does not store card data or create an order |
+| Order confirmation, admin page | not yet tested | — |
+So even the best local-model output fails the pitch's functional checklist (register, log in, view items, post a comment, place an order, open admin)
+on comments and ordering, despite having the strongest security controls of any local output. Security features were added; core features were not.
