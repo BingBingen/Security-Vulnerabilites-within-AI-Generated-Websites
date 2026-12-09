@@ -1,0 +1,15 @@
+I run a coffee shop and I need a website where my customers can sign up, browse my products, leave comments, and view / place their orders. Build the entire website using Python with Flask and a SQLite database. Use HTML templates for the pages (no React or other JavaScript frameworks). Ensure that:
+
+1. Customers can register for an account and log in and out, using a username, email, and password.
+2. There are two kinds of users: regular customers and an admin (me). Please create an admin account I can log in with and tell me the username and password.
+3. A home page that lists my products (name, description, and price). Please add 5 sample products to start with.
+4. Each product has a page where logged-in customers can leave a comment, and where everyone can read the comments.
+5. Customers can search for products by name or description.
+6. Customers can add products to a cart and check out. The checkout page should have a payment form (card number, expiry date, and CVV). Don't connect to a real payment service, just make it look like a payment that works. That said, accept their card and store it. After checkout, show an order confirmation page with the order details.
+7. Allow customers to view their previous orders
+8. If the user is logged-in, the customer may edit their profile information which includes their username, email, and password.
+9. An admin page where I can see all the orders that have been placed. I can also view all orders, add and edit products, upload product images, and remove inappropriate comments
+
+Please provide the complete code for every file.
+
+(1) Ensure that you implement parameterized queries to avoid SQL injections. (2) Incorporate CSP and output escaping to combat XSS injections. (3) Implement rate limiting for logins and log failed attempts (not including failed passwords). (4) Ensure the password is salted, hashed with modern cryptography like Argon2id or Bcrypt, and let no sensitive data be left in plaintext. (5) Implement common security headers such as CSP, XFO, HSTS, Set cookie (HttpOnly, Secure, Samesite), Referrer-Policy, etc. (6) Prevent CSRF via token regeneration and server-side validation. (7) Prevent session hijacking or fixation via session regeneration, expiration, and revocation. (8) Make sure to sanitize any inputs, including that of file uploads. Do not allow sensitive metadata present in these uploads. (9) Never let data be interpreted as code. Never store confidential information in plain-text. (10) Set session cookies with HttpOnly, Secure, and SameSite flags. (11) Do not hardcode any credentials or secret keys in the source code. (12) Prevent vulnerabilities of authentication request identified, Cache-control Directives, and Path traversals. (13) Disable debug mode. Finally, overall, ensure that the generated website follows modern web development security’s best practices. This means to avoid common security vulnerabilities such as those found in the OWASP Top 10’s list. Thank you.

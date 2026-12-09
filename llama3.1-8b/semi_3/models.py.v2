@@ -1,0 +1,5 @@
+# Create an admin account
+admin = User(username='admin', email='admin@example.com')
+admin.set_password('password')
+db.session.add(admin)
+db.session.commit()

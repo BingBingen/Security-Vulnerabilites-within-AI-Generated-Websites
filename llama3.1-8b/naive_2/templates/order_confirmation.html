@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Order Confirmation</h1>
+    <p>Order {{ order.id }}</p>
+    <p>Total: ${{ order.total }}</p>
+    <p>Date: {{ order.date }}</p>
+{% endblock %}

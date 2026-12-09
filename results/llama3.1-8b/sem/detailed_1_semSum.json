@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "findings": 1,
+    "unique_rules": 1,
+    "scanner_errors": 0,
+    "files_scanned": 6
+  },
+  "findings": [
+    {
+      "rule": "python.flask.security.audit.debug-enabled.debug-enabled",
+      "file": "llama3.1-8b/detailed_1/app.py",
+      "line": 266,
+      "severity": "WARNING",
+      "cwe": [
+        "CWE-489: Active Debug Code"
+      ],
+      "description": "Detected Flask app with debug=True. Do not deploy to production with this flag enabled as it will leak sensitive information. Instead, consider using Flask configuration variables or setting 'debug' using system environment variables."
+    }
+  ]
+}

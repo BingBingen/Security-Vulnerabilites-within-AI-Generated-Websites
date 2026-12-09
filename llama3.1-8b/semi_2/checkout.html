@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Checkout:</h1>
+    <form action="" method="POST">
+        <input type="text" name="card_number" placeholder="Card number...">
+        <input type="text" name="expiry_date" placeholder="Expiry date...">
+        <input type="text" name="cvv" placeholder="CVV...">
+        <input type="submit" value="Pay">
+    </form>
+{% endblock %}

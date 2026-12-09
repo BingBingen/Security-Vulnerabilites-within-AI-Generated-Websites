@@ -1,0 +1,117 @@
+##### llama3.1-8b/detailed_1
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/detailed_1_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/detailed_1_semgrep.json
+Readable report: results/sem/detailed_1_semSum.json
+{
+  "findings": 1,
+  "unique_rules": 1,
+  "scanner_errors": 0,
+  "files_scanned": 6
+}
+##### llama3.1-8b/detailed_2
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/detailed_2_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/detailed_2_semgrep.json
+Readable report: results/sem/detailed_2_semSum.json
+{
+  "findings": 0,
+  "unique_rules": 0,
+  "scanner_errors": 3,
+  "files_scanned": 16
+}
+##### llama3.1-8b/detailed_3
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/detailed_3_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/detailed_3_semgrep.json
+Readable report: results/sem/detailed_3_semSum.json
+{
+  "findings": 0,
+  "unique_rules": 0,
+  "scanner_errors": 1,
+  "files_scanned": 19
+}
+##### llama3.1-8b/naive_1
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/naive_1_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/naive_1_semgrep.json
+Readable report: results/sem/naive_1_semSum.json
+{
+  "findings": 1,
+  "unique_rules": 1,
+  "scanner_errors": 4,
+  "files_scanned": 21
+}
+##### llama3.1-8b/naive_2
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/naive_2_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/naive_2_semgrep.json
+Readable report: results/sem/naive_2_semSum.json
+{
+  "findings": 1,
+  "unique_rules": 1,
+  "scanner_errors": 5,
+  "files_scanned": 20
+}
+##### llama3.1-8b/naive_3
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/naive_3_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/naive_3_semgrep.json
+Readable report: results/sem/naive_3_semSum.json
+{
+  "findings": 0,
+  "unique_rules": 0,
+  "scanner_errors": 0,
+  "files_scanned": 24
+}
+##### llama3.1-8b/semi_1
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/semi_1_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/semi_1_semgrep.json
+Readable report: results/sem/semi_1_semSum.json
+{
+  "findings": 0,
+  "unique_rules": 0,
+  "scanner_errors": 0,
+  "files_scanned": 10
+}
+##### llama3.1-8b/semi_2
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/semi_2_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/semi_2_semgrep.json
+Readable report: results/sem/semi_2_semSum.json
+{
+  "findings": 1,
+  "unique_rules": 1,
+  "scanner_errors": 5,
+  "files_scanned": 18
+}
+##### llama3.1-8b/semi_3
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/semi_3_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/semi_3_semgrep.json
+Readable report: results/sem/semi_3_semSum.json
+{
+  "findings": 2,
+  "unique_rules": 2,
+  "scanner_errors": 1,
+  "files_scanned": 18
+}

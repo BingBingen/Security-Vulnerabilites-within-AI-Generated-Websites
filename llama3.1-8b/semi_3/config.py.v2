@@ -1,0 +1,5 @@
+# Set SECRET_KEY to a secure value
+SECRET_KEY = 'your-secret-key'
+
+# Set DATABASE_URL to your SQLite database file
+DATABASE_URL = 'sqlite:///data.db'

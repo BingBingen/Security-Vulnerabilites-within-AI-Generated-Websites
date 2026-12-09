@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Home</h1>
+  <ul>
+    {% for product in products %}
+      <li>
+        <a href="{{ url_for('product', id=product.id) }}">{{ product.name }}</a>
+        <p>{{ product.description }}</p>
+        <p>${{ product.price }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+  <form action="{{ url_for('search') }}" method="get">
+    <input type="text" name="q" placeholder="Search...">
+    <button type="submit">Search</button>
+  </form>
+{% endblock %}

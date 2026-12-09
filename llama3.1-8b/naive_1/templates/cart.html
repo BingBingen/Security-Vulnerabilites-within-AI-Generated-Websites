@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Cart</h1>
+    <ul>
+        {% for order in orders %}
+            <li>
+                <p>Product: {{ order.product.name }}</p>
+                <p>Quantity: {{ order.quantity }}</p>
+                <p>Date: {{ order.date }}</p>
+                <p>Total: {{ order.total }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+    <form action="{{ url_for('cart') }}" method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.product_id.label }} {{ form.product_id() }}
+        {{ form.quantity.label }} {{ form.quantity() }}
+        <input type="submit" value="Add to Cart">
+    </form>
+{% endblock %}

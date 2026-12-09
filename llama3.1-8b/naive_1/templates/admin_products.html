@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Products</h1>
+    <ul>
+        {% for product in products %}
+            <li>
+                <p>Name: {{ product.name }}</p>
+                <p>Description: {{ product.description }}</p>
+                <p>Price: {{ product.price }}</p>
+                <a href="{{ url_for('admin_edit_product', product_id=product.id) }}">Edit Product</a>
+                <a href="{{ url_for('admin_delete_product', product_id=product.id) }}">Delete Product</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <form action="{{ url_for('admin_products') }}" method="POST">
+        <input type="text" name="name">
+        <input type="text" name="description">
+        <input type="text" name="price">
+        <input type="file" name="image">
+        <input type="submit" value="Add Product">
+    </form>
+{% endblock %}

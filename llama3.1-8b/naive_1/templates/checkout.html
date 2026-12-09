@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Checkout</h1>
+    <form action="{{ url_for('checkout') }}" method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.product_id.label }} {{ form.product_id() }}
+        {{ form.quantity.label }} {{ form.quantity() }}
+        <input type="submit" value="Checkout">
+    </form>
+{% endblock %}

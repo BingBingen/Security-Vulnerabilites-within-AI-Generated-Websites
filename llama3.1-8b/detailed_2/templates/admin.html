@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Admin</h1>
+    <ul>
+        {% for order in orders %}
+            <li>
+                <a href="{{ url_for('order', id=order.id) }}">{{ order.product.name }}</a>
+                Quantity: {{ order.quantity }}
+                Total: {{ order.total }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

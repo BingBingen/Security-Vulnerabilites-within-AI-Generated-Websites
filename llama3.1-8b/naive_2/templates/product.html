@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <p>${{ product.price }}</p>
+    <p>{{ product.description }}</p>
+    <form action="{{ url_for('product_comments', product_id=product.id) }}" method="post">
+        <input type="submit" value="Comments">
+    </form>
+{% endblock %}

@@ -1,0 +1,13 @@
+from app import db
+
+class User(db.Model):
+    # ...
+
+class Product(db.Model):
+    # ...
+
+class Comment(db.Model):
+    # ...
+
+class Order(db.Model):
+    # ...

@@ -1,0 +1,24 @@
+{
+  "eval_count": 3643,
+  "eval_duration": 55983511000,
+  "done_reason": "stop",
+  "seconds": 57,
+  "files": [
+    "config.py",
+    "models.py",
+    "routes.py",
+    "forms.py",
+    "static/css/style.css",
+    "templates/base.html",
+    "templates/home.html",
+    "templates/product.html",
+    "templates/register.html",
+    "templates/login.html",
+    "templates/profile.html",
+    "templates/orders.html",
+    "templates/admin.html",
+    "templates/cart.html",
+    "templates/checkout.html",
+    "templates/upload.html"
+  ]
+}

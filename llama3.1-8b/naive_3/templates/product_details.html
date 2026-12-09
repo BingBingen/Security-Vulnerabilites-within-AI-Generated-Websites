@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Product Details</h1>
+    <p>{{ product.name }} - {{ product.description }}</p>
+    <p>Price: {{ product.price }}</p>
+    <form action="{{ url_for('product.comment', id=product.id) }}" method="post">
+        <input type="text" name="comment" placeholder="Leave a comment">
+        <input type="submit" value="Comment">
+    </form>
+    <h2>Comments:</h2>
+    <ul>
+        {% for comment in product.comments %}
+            <li>{{ comment }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

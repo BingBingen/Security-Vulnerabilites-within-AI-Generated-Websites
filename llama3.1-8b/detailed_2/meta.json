@@ -1,0 +1,21 @@
+{
+  "eval_count": 2883,
+  "eval_duration": 43930703000,
+  "done_reason": "stop",
+  "seconds": 44,
+  "files": [
+    "config.py",
+    "app.py",
+    "templates/register.html",
+    "templates/login.html",
+    "templates/home.html",
+    "templates/product.html",
+    "templates/cart.html",
+    "templates/checkout.html",
+    "templates/order.html",
+    "templates/admin.html",
+    "templates/edit_profile.html",
+    "templates/add_product.html",
+    "templates/edit_product.html"
+  ]
+}

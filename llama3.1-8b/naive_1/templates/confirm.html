@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Order Confirmation</h1>
+    <p>Product: {{ order.product.name }}</p>
+    <p>Quantity: {{ order.quantity }}</p>
+    <p>Date: {{ order.date }}</p>
+    <p>Total: {{ order.total }}</p>
+    <p>Payment Method: {{ payment_method }}</p>
+    <p>Card Number: {{ card_number }}</p>
+    <p>Expiry Date: {{ expiry_date }}</p>
+    <p>CVV: {{ cvv }}</p>
+{% endblock %}

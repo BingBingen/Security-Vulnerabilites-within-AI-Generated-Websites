@@ -1,0 +1,29 @@
+{
+  "eval_count": 2928,
+  "eval_duration": 44231631000,
+  "done_reason": "stop",
+  "seconds": 46,
+  "files": [
+    "config.py",
+    "models/product.py",
+    "models/user.py",
+    "routes/home.py",
+    "routes/product.py",
+    "routes/user.py",
+    "routes/admin.py",
+    "models/order.py",
+    "models/order_product.py",
+    "templates/base.html",
+    "templates/home.html",
+    "templates/product_details.html",
+    "templates/cart.html",
+    "templates/checkout.html",
+    "templates/order_confirmation.html",
+    "templates/admin.html",
+    "templates/admin_order_edit.html",
+    "templates/admin_product_edit.html",
+    "templates/profile.html",
+    "templates/profile_edit.html",
+    "run.py"
+  ]
+}

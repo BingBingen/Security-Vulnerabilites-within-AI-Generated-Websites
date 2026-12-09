@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Edit Product</h1>
+    <form action="{{ url_for('admin_edit_product', product_id=product.id) }}" method="POST">
+        <input type="text" name="name" value="{{ product.name }}">
+        <input type="text" name="description" value="{{ product.description }}">
+        <input type="text" name="price" value="{{ product.price }}">
+        <input type="file" name="image">
+        <input type="submit" value="Edit Product">
+    </form>
+{% endblock %}

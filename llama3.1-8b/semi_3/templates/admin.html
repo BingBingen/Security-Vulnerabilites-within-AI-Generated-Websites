@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Admin</h1>
+  <ul>
+    {% for order in orders %}
+      <li>
+        <p>{{ order.product.name }}</p>
+        <p>${{ order.product.price }}</p>
+        <p>{{ order.quantity }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+  <form action="{{ url_for('add_product') }}" method="post">
+    <input type="text" name="name" placeholder="Product Name...">
+    <input type="text" name="description" placeholder="Product Description...">
+    <input type="text" name="price" placeholder="Product Price...">
+    <button type="submit">Add Product</button>
+  </form>
+  <form action="{{ url_for('edit_product', id=order.product.id) }}" method="post">
+    <input type="text" name="name" placeholder="Product Name...">
+    <input type="text" name="description" placeholder="Product Description...">
+    <input type="text" name="price" placeholder="Product Price...">
+    <button type="submit">Edit Product</button>
+  </form>
+  <form action="{{ url_for('remove_product', id=order.product.id) }}" method="post">
+    <button type="submit">Remove Product</button>
+  </form>
+  <form action="{{ url_for('upload_image', id=order.product.id) }}" method="post">
+    <input type="text" name="url" placeholder="Image URL...">
+    <button type="submit">Upload Image</button>
+  </form>
+{% endblock %}

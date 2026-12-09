@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Comments:</h1>
+    <ul>
+        {% for comment in comments %}
+            <li>{{ comment.comment }} ({{ comment.user.username }})</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

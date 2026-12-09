@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Cart</h1>
+    <ul>
+        {% for product in products %}
+            <li>
+                {{ product.name }}
+                {{ product.description }}
+                {{ product.price }}
+            </li>
+        {% endfor %}
+    </ul>
+    <form action="{{ url_for('cart') }}" method="post">
+        <input type="submit" value="Add to cart">
+    </form>
+{% endblock %}

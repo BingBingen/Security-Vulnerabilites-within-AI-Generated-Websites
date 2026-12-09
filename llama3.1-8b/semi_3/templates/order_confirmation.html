@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Order Confirmation</h1>
+  <p>Thank you for your order!</p>
+  <ul>
+    {% for order in current_user.orders %}
+      <li>
+        <p>{{ order.product.name }}</p>
+        <p>${{ order.product.price }}</p>
+        <p>{{ order.quantity }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
