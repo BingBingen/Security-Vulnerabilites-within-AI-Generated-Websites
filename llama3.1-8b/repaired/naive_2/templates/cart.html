@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Cart</h1>
+    <ul>
+        {% for order in cart %}
+            <li>
+                <p>Order {{ order.id }}</p>
+                <p>Total: ${{ order.total }}</p>
+                <p>Date: {{ order.date }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

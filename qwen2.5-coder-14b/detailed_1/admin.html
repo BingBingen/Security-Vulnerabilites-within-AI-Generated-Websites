@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Admin Panel</h1>
+    <h2>Orders</h2>
+    <ul>
+        {% for order in orders %}
+            <li>
+                <strong>{{ order.user.username }}</strong>: {{ order.product.name }} x {{ order.quantity }} = {{ order.total_price }}$
+            </li>
+        {% endfor %}
+    </ul>
+    <h2>Products</h2>
+    <ul>
+        {% for product in products %}
+            <li>
+                <strong>{{ product.name }}</strong>: {{ product.description }} - {{ product.price }}$
+                <a href="{{ url_for('edit_product', product_id=product.id) }}">Edit</a>
+                <form action="{{ url_for('upload_image', product_id=product.id) }}" method="post" enctype="multipart/form-data">
+                    <input type="file" name="image">
+                    <button type="submit">Upload Image</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('add_product') }}">Add Product</a>
+{% endblock %}

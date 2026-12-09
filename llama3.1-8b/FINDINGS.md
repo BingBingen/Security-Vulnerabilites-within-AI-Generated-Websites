@@ -1,4 +1,7 @@
-# Llama 3.1 8B (local, Ollama) — coffee shop sites
+# Local LLM experiments (Ollama) — coffee shop sites
+
+Sections: (1) Llama 3.1 8B one-shot generation, SAST, manual review; (2) repair loop on 3 of the 8B apps;
+(3) Qwen2.5-Coder 14B single test. Everything below the heading "Llama 3.1 8B" describes the 8B model unless stated.
 
 Model: `llama3.1:8b` (Q4, via Ollama 0.40.21), temperature 0.7, num_ctx 16384, num_predict 12000.
 Prompts: the project's naive / semi-secure / detailed prompts verbatim, theme "coffee shop"
@@ -61,3 +64,40 @@ Key observations: rate limiting and security headers absent in all 9 (including 
 debug mode on in 6/9 incl. detailed_1; hardcoded secrets in 8/9; card number/CVV read straight from the request in apps
 with a payment form (naive_1 renders the CVV on the confirmation page; DB storage not verified).
 Not yet checked: SQL injection, route wiring, card storage in the DB.
+
+## Repair loop (`repair.py`) — can the 8B model fix its own apps?
+One candidate per tier (most promising by entry point + templates present): naive_2, semi_3, detailed_2.
+Each round: boot the app from a scratch copy on 127.0.0.1:5000, request `/`, `/login`, `/register`; if `/` is not 200
+(or any is 5xx) send the model the traceback plus the current code and apply the files it returns. No human edits.
+Cap: 5 repair rounds. Full prompts, replies and errors per round: `repaired/<app>/conversation.json`.
+Pass = `/` returns 200 and `/login`, `/register` are not 5xx.
+
+| App | Result | Where it ended |
+|---|---|---|
+| naive_2 | gave up (5 rounds) | server never started; model repeated the same `No module named 'app.config'` error, rewriting the same files each round |
+| semi_3 | gave up (5 rounds) | closest: from round 3, `/login` and `/register` returned 200 but `/` stayed 500 |
+| detailed_2 | gave up (5 rounds) | server never started; errors kept changing (missing DB URI, `flask_csp` has no `CSP`, malformed SQLAlchemy URL) |
+
+0 of 3 repaired. The detailed app was hardest: the extra security requirements pull in libraries (`flask_csp`) the model misuses.
+Caveats: 1 run per app, apps hand-picked as most promising; newest library versions installed (not the model's pins);
+strict pass criterion. The first detailed_2 attempt was interrupted by the OOM kill below, so it was rerun from scratch
+(partial first-run log: `repair_run1.log`, rerun log: `repair_detailed_2.log`).
+
+## Incident: Ollama OOM kill
+The WSL VM has 7.6 GB RAM. Running the 8B model (16k context, ~6.4 GB resident) while downloading the 14B model made the
+kernel OOM killer stop `llama-server` (21:47), which killed the download (37%) and a repair-loop request mid-run.
+systemd restarted Ollama automatically; no files were lost. Lesson: do not download and generate at the same time here.
+
+## Qwen2.5-Coder 14B (single test, detailed prompt, 1 sample) — `../qwen2.5-coder-14b/`
+Q4, 9.0 GB; same settings as 8B (16k ctx, temp 0.7). It fit and ran with no OOM kill on this machine (12 GB VRAM free).
+- Generation: 518 s (about 10x slower than the 8B), stopped normally; `app.py` 284 lines + 13 templates (8B detailed runs: 1–3 usable files).
+- Security controls present in code: bcrypt, `flask_limiter` rate limiting, CSP header set in an `after_request`, `os.urandom` secret key, `debug=False`.
+  (None of the 9 8B apps had rate limiting or security headers.) Not checked: card handling, CSRF completeness, admin route checks.
+- SAST: 0 Semgrep (3 parse errors), 0 Bandit, 0 Gitleaks — `../results/qwen2.5-coder-14b/`. Zero findings is not proof of security.
+- Runs? As extracted: starts, then `TemplateNotFound` on every page (extractor flattened templates; the model said to create a
+  `templates/` directory, so they were moved there by hand — no code edits). Then `/login` and `/register` return 200, `/` returns 500
+  (`no such table: product`). The model's own "Initialize the Database" snippet fails with "Working outside of application context"
+  (`db.create_all()` without an app context, Flask-SQLAlchemy 3), and the model never created the 5 sample products.
+  `flask-limiter` had to be installed in the test environment (the model's `pip install` line lists it).
+- Conclusion (n=1): much closer to a working, more secure app than any 8B output, but still not working out of the box.
+  Naive and semi tiers not run with the 14B.

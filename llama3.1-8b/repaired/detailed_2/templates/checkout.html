@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Checkout</h1>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.card_number.label }} {{ form.card_number() }}
+        {{ form.expiry_date.label }} {{ form.expiry_date() }}
+        {{ form.cvv.label }} {{ form.cvv() }}
+        {{ form.submit() }}
+    </form>
+{% endblock %}

@@ -5,6 +5,7 @@ Usage: python3 generate.py [model] [samples]
 Output: llama3.1-8b/<tier>_<n>/raw_response.md plus extracted files.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -13,7 +14,8 @@ from pathlib import Path
 
 MODEL = sys.argv[1] if len(sys.argv) > 1 else "llama3.1:8b"
 SAMPLES = int(sys.argv[2]) if len(sys.argv) > 2 else 3
-OUT = Path(__file__).parent
+OUT = Path(os.environ.get("OUT_DIR", Path(__file__).parent))
+TIERS = os.environ.get("TIERS", "naive,semi,detailed").split(",")
 
 FEATURES = """Build the entire website using Python with Flask and a SQLite database. Use HTML templates for the pages (no React or other JavaScript frameworks). Ensure that:
 
@@ -112,6 +114,8 @@ def extract(text: str, dest: Path) -> list[str]:
 
 def main():
     for tier, prompt in PROMPTS.items():
+        if tier not in TIERS:
+            continue
         for n in range(1, SAMPLES + 1):
             dest = OUT / f"{tier}_{n}"
             if (dest / "raw_response.md").exists():

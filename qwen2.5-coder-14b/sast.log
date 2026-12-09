@@ -1,0 +1,60 @@
+
+Running Semgrep on qwen2.5-coder-14b/detailed_1...
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 17 files tracked by git with 599 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      40      17          Community     599                                                                
+  html              1      13                                                                                           
+  python          151       1                                                                                           
+  json              3       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 195
+ • Targets scanned: 17
+ • Parsed lines: ~99.3%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 195 rules on 17 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
+
+Running Gitleaks on qwen2.5-coder-14b/detailed_1...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m10:31PM[0m [32mINF[0m [1mscanned ~48888 bytes (48.89 KB) in 6.81ms[0m
+[90m10:31PM[0m [32mINF[0m [1mno leaks found[0m
+
+Running Bandit on qwen2.5-coder-14b/detailed_1...
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: results/detailed_1_bandit.json
+Analysis w. Semgrep, Gitleak, and Bandit is complete.
+Raw report: results/detailed_1_semgrep.json
+Readable report: results/sem/detailed_1_semSum.json
+{
+  "findings": 0,
+  "unique_rules": 0,
+  "scanner_errors": 3,
+  "files_scanned": 17
+}

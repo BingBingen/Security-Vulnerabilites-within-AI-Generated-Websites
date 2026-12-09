@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Cart</h1>
+  <ul>
+    {% for order in current_user.orders %}
+      <li>
+        <p>{{ order.product.name }}</p>
+        <p>${{ order.product.price }}</p>
+        <p>{{ order.quantity }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+  <form action="{{ url_for('checkout') }}" method="post">
+    <input type="submit">Checkout</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "eval_count": 5492,
+  "eval_duration": 469672638000,
+  "done_reason": "stop",
+  "seconds": 518,
+  "files": [
+    "app.py",
+    "base.html",
+    "home.html",
+    "product.html",
+    "register.html",
+    "login.html",
+    "profile.html",
+    "cart.html",
+    "checkout.html",
+    "order_confirmation.html",
+    "admin.html",
+    "add_product.html",
+    "edit_product.html",
+    "search.html"
+  ]
+}
